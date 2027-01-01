@@ -1,6 +1,5 @@
-// Data Proof (Snowflake Lab) — Readable First, SQL Second!
-// Clean contrast, real syntax highlighting, zero P50 confusion, zero vertical clipping,
-// zero developer changelog jargon, verified Query IDs clearly visible.
+// Data Proof (Snowflake Lab) — Interactive Timezone Flip, Playable Time-Travel Rescue & Syntax-Highlighted SQL
+// Safe DOM construction throughout (zero innerHTML injection risk, respects prefers-reduced-motion).
 
 function makeEl(tag, cls, text) {
   const el = document.createElement(tag);
@@ -9,53 +8,97 @@ function makeEl(tag, cls, text) {
   return el;
 }
 
-// Lightweight safe SQL highlighter (returns DOM nodes — zero innerHTML injection risk!)
-const SQL_KEYWORDS = /\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|BY|AS|AND|OR|DELETE|INSERT INTO|INTO|SET|CREATE|OR|REPLACE|DYNAMIC|TABLE|VIEW|WITH|LEFT JOIN|ASOF JOIN|JOIN|ON|MATCH_CONDITION|QUALIFY|OVER|PARTITION|LIMIT|DISTINCT|UNION ALL|MATCH_RECOGNIZE|MEASURES|ONE ROW PER MATCH|PATTERN|DEFINE|BEFORE|STATEMENT|YEAR|HOUR|COUNT|COUNT_IF|SUM|ROUND|NULLIF|DATEDIFF|TO_CHAR|TO_DATE|DATE_TRUNC|CONVERT_TIMEZONE|LAG|ROW_NUMBER|COALESCE|FIRST|LAST|CLASSIFIER)\b/gi;
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
-function appendHighlightedSQL(container, sql) {
+let tzRaf = null;
+let currentTz = 'IST';
+let rescueTimers = [];
+let rescueRunning = false;
+
+function stopRescueDemo() {
+  rescueTimers.forEach((t) => clearTimeout(t));
+  rescueTimers = [];
+  rescueRunning = false;
+  document.querySelectorAll('#sql-code .sql-step').forEach((s) => {
+    s.classList.remove('is-step-delete', 'is-step-check', 'is-step-restore');
+  });
+}
+
+function appendHighlightedLine(target, line) {
+  const trimmed = line.trimStart();
+  if (trimmed.startsWith('--')) {
+    target.appendChild(makeEl('span', 'tok-cmt', line));
+    return;
+  }
+  let last = 0;
+  const tokenRe = /('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|AS|AND|OR|DELETE|INSERT INTO|SET|WITH|LEFT JOIN|ASOF JOIN|ON|MATCH_CONDITION|QUALIFY|OVER|PARTITION BY|LIMIT|DISTINCT|UNION ALL|MATCH_RECOGNIZE|MEASURES|ONE ROW PER MATCH|PATTERN|DEFINE|BEFORE|STATEMENT|YEAR|HOUR|COUNT|COUNT_IF|SUM|ROUND|NULLIF|DATEDIFF|TO_CHAR|TO_DATE|DATE_TRUNC|CONVERT_TIMEZONE|LAG|ROW_NUMBER|COALESCE|FIRST|LAST|CLASSIFIER)\b/gi;
+  let match;
+  while ((match = tokenRe.exec(line)) !== null) {
+    if (match.index > last) target.append(line.slice(last, match.index));
+    if (match[1]) target.appendChild(makeEl('span', 'tok-str', match[1]));
+    else target.appendChild(makeEl('span', 'tok-kw', match[2]));
+    last = tokenRe.lastIndex;
+  }
+  if (last < line.length) target.append(line.slice(last));
+}
+
+function appendHighlightedSQL(container, sql, stepBlocks = null) {
   container.innerHTML = '';
-  sql.split('\n').forEach((line, idx, arr) => {
-    const trimmed = line.trimStart();
-    if (trimmed.startsWith('--')) {
-      container.appendChild(makeEl('span', 'tok-cmt', line));
-    } else {
-      let last = 0;
-      const tokenRe = /('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|AS|AND|OR|DELETE|INSERT INTO|SET|WITH|LEFT JOIN|ASOF JOIN|ON|MATCH_CONDITION|QUALIFY|OVER|PARTITION BY|LIMIT|DISTINCT|UNION ALL|MATCH_RECOGNIZE|MEASURES|ONE ROW PER MATCH|PATTERN|DEFINE|BEFORE|STATEMENT|YEAR|HOUR|COUNT|COUNT_IF|SUM|ROUND|NULLIF|DATEDIFF|TO_CHAR|TO_DATE|DATE_TRUNC|CONVERT_TIMEZONE|LAG|ROW_NUMBER|COALESCE|FIRST|LAST|CLASSIFIER)\b/gi;
-      let match;
-      while ((match = tokenRe.exec(line)) !== null) {
-        if (match.index > last) container.append(line.slice(last, match.index));
-        if (match[1]) container.appendChild(makeEl('span', 'tok-str', match[1]));
-        else container.appendChild(makeEl('span', 'tok-kw', match[2]));
-        last = tokenRe.lastIndex;
-      }
-      if (last < line.length) container.append(line.slice(last));
-    }
-    if (idx < arr.length - 1) container.append('\n');
+  if (!stepBlocks) {
+    sql.split('\n').forEach((line, idx, arr) => {
+      appendHighlightedLine(container, line);
+      if (idx < arr.length - 1) container.append('\n');
+    });
+    return;
+  }
+  // Wrap each logical query step in a highlightable block for the playable Time Travel demo
+  stepBlocks.forEach((blk, bIdx) => {
+    const span = makeEl('span', 'sql-step');
+    span.dataset.step = blk.step;
+    blk.text.split('\n').forEach((line, idx, arr) => {
+      appendHighlightedLine(span, line);
+      if (idx < arr.length - 1) span.append('\n');
+    });
+    container.appendChild(span);
+    if (bIdx < stepBlocks.length - 1) container.append('\n');
   });
 }
 
 function buildQueries(archive) {
   const targetRepo = archive.time_travel_demo?.rescued_row?.REPO_ID || 'ANSUJKMEHER/backup';
+  const ttBlocks = [
+    {
+      step: 'delete',
+      text: `-- Delete one row, then bring it right back
+DELETE FROM REPO_LIFECYCLE
+ WHERE REPO_ID = '${targetRepo}';
+SET delete_qid = LAST_QUERY_ID();`,
+    },
+    {
+      step: 'check',
+      text: `-- Live table now returns 0 rows
+SELECT COUNT(*) AS rows_after_delete
+  FROM REPO_LIFECYCLE
+ WHERE REPO_ID = '${targetRepo}';`,
+    },
+    {
+      step: 'restore',
+      text: `-- Restore exact row from before the DELETE
+SELECT REPO_ID, STATUS, LIFESPAN_DAYS, COMMITS
+  FROM REPO_LIFECYCLE
+       BEFORE (STATEMENT => $delete_qid)
+ WHERE REPO_ID = '${targetRepo}';`,
+    },
+  ];
   return {
     time_travel: {
       file: 'snowflake/03_time_travel_rescue.sql',
       qidKey: 'time_travel_rescue',
       title: 'Undo a Deleted Row (Time Travel)',
-      sql: `-- Delete one row, then bring it right back
-DELETE FROM REPO_LIFECYCLE
- WHERE REPO_ID = '${targetRepo}';
-SET delete_qid = LAST_QUERY_ID();
-
--- Live table now returns 0 rows
-SELECT COUNT(*) AS rows_after_delete
-  FROM REPO_LIFECYCLE
- WHERE REPO_ID = '${targetRepo}';
-
--- Restore exact row from before the DELETE
-SELECT REPO_ID, STATUS, LIFESPAN_DAYS, COMMITS
-  FROM REPO_LIFECYCLE
-       BEFORE (STATEMENT => $delete_qid)
- WHERE REPO_ID = '${targetRepo}';`,
+      blocks: ttBlocks,
+      sql: ttBlocks.map((b) => b.text).join('\n\n'),
     },
     asof_altitude: {
       file: 'snowflake/02_transform_metrics.sql',
@@ -135,7 +178,102 @@ MATCH_RECOGNIZE (
   };
 }
 
-export function renderFleetBars(archive) {
+function animateNumber(el, fromVal, toVal, suffix = '%', dur = 420) {
+  if (!el) return;
+  if (tzRaf) cancelAnimationFrame(tzRaf);
+  if (prefersReducedMotion()) {
+    el.textContent = `${toVal.toFixed(1)}${suffix}`;
+    return;
+  }
+  const start = performance.now();
+  const tick = (now) => {
+    const u = Math.max(0, Math.min(1, (now - start) / dur));
+    const eased = 1 - Math.pow(1 - u, 3);
+    const cur = fromVal + (toVal - fromVal) * eased;
+    el.textContent = `${cur.toFixed(1)}${suffix}`;
+    if (u < 1) tzRaf = requestAnimationFrame(tick);
+    else tzRaf = null;
+  };
+  tzRaf = requestAnimationFrame(tick);
+}
+
+function getLateNightStats(archive) {
+  const istPct = Number(archive?.metrics?.late_night_pct ?? 24.1);
+  const utcPct = Number(archive?.metrics?.late_night_utc_pct ?? 5.3);
+  const total = Number(archive?.metrics?.total_events ?? 619);
+  const istCount = Math.round((istPct / 100) * total);
+  const utcCount = Math.round((utcPct / 100) * total);
+  return { istPct, utcPct, total, istCount, utcCount };
+}
+
+export function setTimezoneMode(archive, mode, animate = true) {
+  currentTz = mode === 'UTC' ? 'UTC' : 'IST';
+  const { istPct, utcPct, total, istCount, utcCount } = getLateNightStats(archive);
+  const hasUtcData = Number.isFinite(archive?.metrics?.late_night_utc_pct);
+
+  document.querySelectorAll('#tz-toggle .tz-btn').forEach((btn) => {
+    const active = btn.dataset.tz === currentTz;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  const numEl = document.getElementById('tz-big-num');
+  const copyEl = document.getElementById('tz-big-copy');
+  const targetPct = currentTz === 'UTC' ? utcPct : istPct;
+  const fromPct = numEl ? (parseFloat(numEl.textContent) || (currentTz === 'UTC' ? istPct : utcPct)) : targetPct;
+
+  if (numEl) {
+    if (animate) animateNumber(numEl, fromPct, targetPct, '%');
+    else numEl.textContent = `${targetPct.toFixed(1)}%`;
+    numEl.classList.toggle('is-utc', currentTz === 'UTC');
+  }
+
+  if (copyEl) {
+    copyEl.innerHTML = '';
+    if (!hasUtcData) {
+      copyEl.textContent = 'Browser preview uses this handle’s local commit profile.';
+    } else if (currentTz === 'UTC') {
+      copyEl.append(
+        'Raw GitHub timestamps in UTC show only ',
+        makeEl('strong', '', `${utcCount} of ${total} commits`),
+        ' past 10 PM — making me look like a daytime coder. Tap ',
+        makeEl('strong', '', 'India (IST)'),
+        ' to see what actually happened.'
+      );
+    } else {
+      copyEl.append(
+        `GitHub logs in UTC (${utcPct.toFixed(1)}%, only ${utcCount} late-night). Flipping to `,
+        makeEl('strong', '', 'India time (IST)'),
+        ' shows ',
+        makeEl('strong', '', `${istCount} commits past 10 PM`),
+        ' — nearly ',
+        makeEl('strong', '', '5× higher'),
+        '.'
+      );
+    }
+  }
+
+  // Sync the first fleet comparison bar ("Late-night coding") smoothly without rebuilding the grid!
+  const firstFill = document.querySelector('#fleet-bars .fleet-row:first-child .fr-fill');
+  const firstNums = document.querySelector('#fleet-bars .fleet-row:first-child .fr-nums');
+  const firstInterp = document.querySelector('#fleet-bars .fleet-row:first-child .fr-interp');
+  if (firstFill && hasUtcData) {
+    firstFill.style.width = `${Math.max(4, targetPct)}%`;
+    firstFill.style.background = currentTz === 'UTC' ? '#64748B' : '#FF5722';
+  }
+  if (firstNums && hasUtcData) {
+    firstNums.textContent = currentTz === 'UTC'
+      ? `${utcPct.toFixed(1)}% UTC (${utcCount} of ${total})`
+      : `${istPct.toFixed(1)}% IST (${istCount} of ${total})`;
+  }
+  if (firstInterp && hasUtcData) {
+    firstInterp.textContent = currentTz === 'UTC'
+      ? `Viewing raw UTC clocks — looks like only ${utcCount} late-night commits.`
+      : `Viewing real India time (IST) — ${istCount} late-night commits vs only ${utcCount} in UTC.`;
+  }
+}
+
+export function renderFleetBars(archive, tzMode = currentTz) {
   const wrap = document.getElementById('fleet-bars');
   const disclosure = document.getElementById('cohort-disclosure');
   if (!wrap) return;
@@ -174,6 +312,9 @@ export function renderFleetBars(archive) {
     row.append(head, track, interp);
     wrap.appendChild(row);
   });
+
+  // Apply current UTC/IST state onto Surprise 01 & the first bar immediately
+  setTimezoneMode(archive, tzMode, false);
 }
 
 export function renderSnowflakeMeta(archive) {
@@ -194,7 +335,58 @@ export function renderSnowflakeMeta(archive) {
   }
 }
 
+function setSqlStepHighlight(stepName) {
+  document.querySelectorAll('#sql-code .sql-step').forEach((s) => {
+    s.classList.remove('is-step-delete', 'is-step-check', 'is-step-restore');
+    if (stepName && s.dataset.step === stepName) {
+      s.classList.add(`is-step-${stepName}`);
+    }
+  });
+}
+
+function runRescueAnimation(rowEl, badgeEl, statusEl, btnEl, repoId) {
+  stopRescueDemo();
+  rescueRunning = true;
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = 'Replaying…';
+  }
+
+  // Step 1: DELETE fires
+  rowEl.dataset.state = 'deleting';
+  badgeEl.textContent = 'DELETED';
+  statusEl.dataset.phase = 'delete';
+  statusEl.textContent = `Step 1 / 3: DELETE removed ${repoId} from REPO_LIFECYCLE.`;
+  setSqlStepHighlight('delete');
+
+  const t1 = setTimeout(() => {
+    // Step 2: Check live table (0 rows!)
+    rowEl.dataset.state = 'empty';
+    badgeEl.textContent = '0 ROWS';
+    statusEl.dataset.phase = 'check';
+    statusEl.textContent = 'Step 2 / 3: SELECT COUNT(*) → 0 rows left. Rewinding 90-day Time Travel…';
+    setSqlStepHighlight('check');
+  }, prefersReducedMotion() ? 220 : 1050);
+
+  const t2 = setTimeout(() => {
+    // Step 3: BEFORE (STATEMENT => $delete_qid) restores exact row!
+    rowEl.dataset.state = 'restored';
+    badgeEl.textContent = 'RESTORED';
+    statusEl.dataset.phase = 'restore';
+    statusEl.textContent = 'Step 3 / 3: Exact row brought back intact via BEFORE (STATEMENT => $delete_qid).';
+    setSqlStepHighlight('restore');
+    rescueRunning = false;
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = '↻ Replay Delete → Undo';
+    }
+  }, prefersReducedMotion() ? 450 : 2250);
+
+  rescueTimers.push(t1, t2);
+}
+
 export function renderQueryPanel(archive, queryKey) {
+  stopRescueDemo();
   const QUERIES = buildQueries(archive);
   const q = QUERIES[queryKey] || QUERIES.time_travel;
   const fileEl = document.getElementById('sql-filename');
@@ -203,7 +395,7 @@ export function renderQueryPanel(archive, queryKey) {
   if (!fileEl || !codeEl || !resEl) return;
 
   fileEl.textContent = q.file;
-  appendHighlightedSQL(codeEl, q.sql);
+  appendHighlightedSQL(codeEl, q.sql, q.blocks || null);
   resEl.innerHTML = '';
 
   const qids = (archive.snowflake_meta && archive.snowflake_meta.verified_query_ids) || {};
@@ -223,6 +415,38 @@ export function renderQueryPanel(archive, queryKey) {
     resEl.append(
       makeEl('p', 'res-note', `I deleted the database row for my 1-second repo (${tt.rescued_row.REPO_ID}), confirmed it vanished, then brought it right back using Snowflake's 90-day Time Travel history.`)
     );
+
+    // Interactive Playable Delete -> Time Travel Rescue Demo!
+    const demoBox = makeEl('div', 'tt-demo');
+    const demoHead = makeEl('div', 'tt-head');
+    demoHead.appendChild(makeEl('span', 'tt-table-lbl', 'REPO_LIFECYCLE · 1 ROW'));
+    const replayBtn = makeEl('button', 'tt-btn', '▶ Simulate Delete → Undo');
+    replayBtn.type = 'button';
+    replayBtn.id = 'tt-replay-btn';
+    demoHead.appendChild(replayBtn);
+
+    const rowBox = makeEl('div', 'tt-row');
+    rowBox.dataset.state = 'live';
+    const rowMain = makeEl('div', 'tt-row-main');
+    rowMain.append(
+      makeEl('strong', '', tt.rescued_row.REPO_ID),
+      makeEl('span', '', '0 commits · 1-sec repo · 2026-10-31')
+    );
+    const badge = makeEl('span', 'tt-row-badge', 'LIVE ROW');
+    rowBox.append(rowMain, badge);
+
+    const emptyMsg = makeEl('div', 'tt-empty-msg', '0 rows returned — live table is empty');
+    rowBox.appendChild(emptyMsg);
+
+    const statusLine = makeEl('div', 'tt-status', 'Press the button to watch the real 3-step SQL rescue play out.');
+    demoBox.append(demoHead, rowBox, statusLine);
+    resEl.appendChild(demoBox);
+
+    replayBtn.addEventListener('click', () => {
+      if (rescueRunning) return;
+      runRescueAnimation(rowBox, badge, statusLine, replayBtn, tt.rescued_row.REPO_ID);
+    });
+
     const grid = makeEl('div', 'diff-grid');
     const after = makeEl('div', 'diff-box is-after');
     after.append(

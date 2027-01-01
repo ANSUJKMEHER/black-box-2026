@@ -5,7 +5,7 @@
 
 import { renderFlightPath } from './flight-path.js';
 import { getFilteredIncidents, updateFilterCounts, renderStrips, openDrawer, closeDrawer } from './strips.js';
-import { renderFleetBars, renderSnowflakeMeta, renderQueryPanel } from './snowflake-lab.js';
+import { renderFleetBars, renderSnowflakeMeta, renderQueryPanel, setTimezoneMode } from './snowflake-lab.js';
 import { renderComms } from './comms.js';
 import { fetchGitHubFlight, drawBoardingPass, downloadBoardingPass, ensureCanvasFonts } from './boarding-pass.js';
 import { isAudioEnabled, setAudioEnabled, playClick, playLatch } from './audio.js';
@@ -24,6 +24,7 @@ const state = {
   openStripIdx: -1,
   commsSort: 'NEWEST',
   activeQuery: 'time_travel',
+  tzMode: 'IST',
   tapeTimer: null,
 };
 
@@ -88,7 +89,10 @@ function jumpTo(selector) {
 function selectMonth(idx, silent = false) {
   state.activeMonth = idx;
   if (!silent) playClick(600, 0.022);
-  renderFlightPath(state.archive, state.activeMonth, { onSelectMonth: (i) => { stopTape(); selectMonth(i); } });
+  renderFlightPath(state.archive, state.activeMonth, {
+    onSelectMonth: (i) => { stopTape(); selectMonth(i); },
+    onScrubStart: () => stopTape(),
+  });
   savePrefs();
 }
 
@@ -116,7 +120,7 @@ function startTape() {
     }
     selectMonth(cur, true);
     playClick(440 + cur * 28, 0.028);
-  }, prefersReducedMotion() ? 700 : 520);
+  }, prefersReducedMotion() ? 700 : 660);
 }
 
 function stopTape() {
@@ -154,7 +158,10 @@ function renderFilteredStrips() {
 function renderAll() {
   if (!state.archive) return;
   hydrateHero(state.archive);
-  renderFlightPath(state.archive, state.activeMonth, { onSelectMonth: (i) => { stopTape(); selectMonth(i); } });
+  renderFlightPath(state.archive, state.activeMonth, {
+    onSelectMonth: (i) => { stopTape(); selectMonth(i); },
+    onScrubStart: () => stopTape(),
+  });
   updateFilterCounts(state.archive);
   renderFilteredStrips();
   renderComms(state.archive, state.commsSort, (monthIdx) => {
@@ -163,7 +170,7 @@ function renderAll() {
     jumpTo('#flight-path');
   });
   renderSnowflakeMeta(state.archive);
-  renderFleetBars(state.archive);
+  renderFleetBars(state.archive, state.tzMode);
   renderQueryPanel(state.archive, state.activeQuery);
   drawBoardingPass(state.archive);
 }
@@ -199,6 +206,11 @@ function updateScrollTelemetry() {
   const pct = Math.min(100, Math.max(0, (scrollTop / docH) * 100));
   const bar = document.getElementById('scroll-progress');
   if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+  const plane = document.getElementById('scroll-plane');
+  if (plane) {
+    const safePct = Math.max(1.2, Math.min(98.5, pct));
+    plane.style.left = `calc(${safePct.toFixed(2)}% - 8px)`;
+  }
 
   const sections = [
     ['#top', '00 / RECORDER', -1],
@@ -341,6 +353,14 @@ function bindEvents() {
   document.getElementById('kbd-close')?.addEventListener('click', closeKbdModal);
   document.getElementById('dr-prev')?.addEventListener('click', () => stepDrawer(-1));
   document.getElementById('dr-next')?.addEventListener('click', () => stepDrawer(1));
+
+  document.querySelectorAll('#tz-toggle .tz-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tzMode = btn.dataset.tz === 'UTC' ? 'UTC' : 'IST';
+      playClick(state.tzMode === 'IST' ? 740 : 480, 0.025);
+      setTimezoneMode(state.archive, state.tzMode, true);
+    });
+  });
 
   const sqlTabBtns = Array.from(document.querySelectorAll('.sql-tab'));
   sqlTabBtns.forEach((btn, idx) => {

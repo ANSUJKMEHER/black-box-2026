@@ -155,7 +155,7 @@ button { cursor: pointer; }
   padding: 0 16px;
   gap: 12px;
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .tb-left, .tb-center, .tb-right {
@@ -240,14 +240,32 @@ body.state-unsealed .tb-dot { animation: beaconPulse 2.4s ease-in-out infinite; 
 .audio-glyph { width: 7px; height: 7px; border: 1px solid currentColor; display: inline-block; }
 .tb-audio[aria-pressed="true"] .audio-glyph { background: currentColor; }
 
-.tb-progress {
+.tb-track {
   position: absolute;
   left: 0;
+  right: 0;
   bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 4;
+}
+.tb-progress {
   height: 2px;
   width: 0%;
   background: var(--orange);
   transition: width 80ms linear;
+}
+.tb-plane {
+  position: absolute;
+  top: -7px;
+  left: calc(1.2% - 8px);
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 4px rgba(230, 59, 10, 0.55));
+  transition: left 80ms linear;
 }
 
 /* Sample Banner (cool slate-blue to match drafting-aluminum system) */
@@ -842,7 +860,9 @@ body.state-unsealed #lcd-tape { color: #7BE8C1; }
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
-#altimeter-svg { width: 100%; height: auto; display: block; overflow: visible; }
+#altimeter-svg { width: 100%; height: auto; display: block; overflow: visible; cursor: grab; user-select: none; }
+#altimeter-svg.is-scrubbing { cursor: grabbing; }
+.fp-plane { filter: drop-shadow(0 2px 4px rgba(13, 19, 26, 0.35)); }
 
 .chart-tooltip {
   position: absolute;
@@ -1768,6 +1788,157 @@ body.state-unsealed #lcd-tape { color: #7BE8C1; }
   border-top: 3px solid var(--orange);
   padding: 18px 20px;
 }
+.ic-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tz-toggle {
+  display: inline-flex;
+  border: 1px solid #35475C;
+  background: #0B121B;
+  border-radius: 3px;
+  padding: 2px;
+  gap: 2px;
+}
+.tz-btn {
+  border: 0;
+  background: transparent;
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 8px;
+  border-radius: 2px;
+  min-height: 26px;
+  transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.tz-btn:hover { color: #FFFFFF; background: #1A2736; }
+.tz-btn.is-active { background: var(--orange-ui); color: #FFFFFF; }
+.ic-num.is-utc { color: #94A3B8; }
+
+.tt-demo {
+  border: 1px solid #35475C;
+  background: #0B121B;
+  border-radius: 3px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tt-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tt-table-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #93C5FD;
+  font-weight: 600;
+}
+.tt-btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid #FF6B3D;
+  background: var(--orange-ui);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 2px;
+  transition: background 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.tt-btn:hover:not(:disabled) { background: var(--orange); transform: translateY(-1px); }
+.tt-btn:disabled { opacity: 0.65; cursor: default; }
+
+.tt-row {
+  position: relative;
+  border: 1px solid #2A3848;
+  background: #131D29;
+  padding: 11px 12px;
+  border-radius: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-out), background 220ms var(--ease-out);
+}
+.tt-row-main { display: flex; flex-direction: column; gap: 2px; transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); }
+.tt-row-main strong { font-family: var(--font-mono); font-size: 13px; color: #FFFFFF; }
+.tt-row-main span { font-family: var(--font-mono); font-size: 11px; color: #94A3B8; }
+.tt-row-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  flex-shrink: 0;
+}
+.tt-empty-msg {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #FCA5A5;
+  font-style: italic;
+}
+.tt-row[data-state="deleting"] {
+  border-color: #EF4444;
+  background: #231115;
+  animation: rowShake 320ms ease-in-out;
+}
+.tt-row[data-state="deleting"] .tt-row-main { opacity: 0.18; transform: translateX(14px); }
+.tt-row[data-state="deleting"] .tt-row-badge { background: rgba(239, 68, 68, 0.25); color: #FCA5A5; }
+.tt-row[data-state="empty"] { border-color: #EF4444; border-style: dashed; background: #1A0E12; }
+.tt-row[data-state="empty"] .tt-row-main { display: none; }
+.tt-row[data-state="empty"] .tt-empty-msg { display: block; }
+.tt-row[data-state="empty"] .tt-row-badge { background: rgba(239, 68, 68, 0.25); color: #FCA5A5; }
+.tt-row[data-state="restored"] {
+  border-color: #10B981;
+  background: #0F231E;
+  animation: rowRestore 380ms var(--ease-out);
+}
+.tt-row[data-state="restored"] .tt-row-badge { background: rgba(16, 185, 129, 0.25); color: #6EE7B7; }
+@keyframes rowShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  65% { transform: translateX(4px); }
+}
+@keyframes rowRestore {
+  from { opacity: 0.25; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tt-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #CBD5E1;
+  line-height: 1.4;
+}
+.tt-status[data-phase="delete"], .tt-status[data-phase="check"] { color: #FCA5A5; }
+.tt-status[data-phase="restore"] { color: #6EE7B7; }
+
+.sql-step {
+  display: block;
+  border-left: 3px solid transparent;
+  padding: 2px 0 2px 8px;
+  margin-left: -11px;
+  transition: background 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.sql-step.is-step-delete { border-left-color: #EF4444; background: rgba(239, 68, 68, 0.12); }
+.sql-step.is-step-check  { border-left-color: #F59E0B; background: rgba(245, 158, 11, 0.12); }
+.sql-step.is-step-restore { border-left-color: #10B981; background: rgba(16, 185, 129, 0.14); }
+
 .ic-k {
   font-family: var(--font-mono);
   font-size: 10.5px;

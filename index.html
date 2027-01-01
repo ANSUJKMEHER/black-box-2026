@@ -39,7 +39,14 @@
         <span class="tb-audio-label">Sound Off</span>
       </button>
     </div>
-    <div class="tb-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="tb-track" aria-hidden="true">
+      <div class="tb-progress" id="scroll-progress"></div>
+      <span class="tb-plane" id="scroll-plane">
+        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false">
+          <path d="M22 12L14 9.8L8.2 3H6.2L9.2 9.8L5 9.8L2.8 7.5H1.4L2.6 12L1.4 16.5H2.8L5 14.2L9.2 14.2L6.2 21H8.2L14 14.2L22 12Z" fill="#FFFFFF" stroke="#E63B0A" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </div>
   </header>
 
   <div class="sample-strip" id="sample-banner" hidden>
@@ -208,7 +215,7 @@
         <span class="decoder-k">HOW TO READ IT</span>
         <span><strong>Blue dot</strong> = shipped projects</span>
         <span><strong>Orange diamond</strong> = busy sprint month</span>
-        <span><strong>Orange square below month</strong> = wrote a DEV post</span>
+        <span><strong>Drag the chart</strong> or hit Auto-Play to fly</span>
         <div class="decoder-actions">
           <button type="button" class="btn-tape" id="btn-play-tape" aria-pressed="false">&#9654; AUTO-PLAY YEAR</button>
         </div>
@@ -378,10 +385,16 @@
 
       <!-- 3 Big Human Takeaways BEFORE Showing Any SQL! -->
       <div class="insight-cards" aria-label="Key Snowflake discoveries">
-        <article class="insight-card">
-          <div class="ic-k">SURPRISE 01 · TIMEZONE</div>
-          <div class="ic-num">5.3% &rarr; 24.1%</div>
-          <p>GitHub logs in UTC, making me look like a daytime coder. Converting to <strong>India time (IST)</strong> revealed nearly <strong>5&times; more late-night commits</strong> (after 10 PM).</p>
+        <article class="insight-card" id="tz-insight-card">
+          <div class="ic-head-row">
+            <div class="ic-k">SURPRISE 01 · TIMEZONE</div>
+            <div class="tz-toggle" role="group" aria-label="Compare timezone">
+              <button type="button" class="tz-btn" data-tz="UTC" aria-pressed="false">GitHub (UTC)</button>
+              <button type="button" class="tz-btn is-active" data-tz="IST" aria-pressed="true">India (IST)</button>
+            </div>
+          </div>
+          <div class="ic-num" id="tz-big-num">24.1%</div>
+          <p id="tz-big-copy">GitHub logs in UTC (5.3%, only 33 late-night). Flipping to <strong>India time (IST)</strong> shows <strong>149 commits past 10 PM</strong> — nearly <strong>5&times; higher</strong>.</p>
         </article>
         <article class="insight-card">
           <div class="ic-k">SURPRISE 02 · FAKE GAP</div>
