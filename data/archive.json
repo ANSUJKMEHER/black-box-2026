@@ -845,49 +845,40 @@
   },
   "fleet_comparison": [
     {
-      "metric": "IST vs UTC late-night commits",
+      "metric": "Late-night coding (after 10 PM)",
       "pilot_value": 24.1,
       "fleet_median": 5.3,
       "unit": "%",
-      "percentile": 60,
-      "percentile_label": false,
-      "interpretation": "Real timezone shift: 149/619 in 22\u201304 IST vs 33/619 in 22\u201304 UTC."
+      "bar_pct": 24,
+      "show_compare": "24.1% IST vs 5.3% UTC",
+      "interpretation": "Same 619 events — India time shows 149 late-night vs only 33 in UTC."
     },
     {
-      "metric": "Real GH Archive push share",
+      "metric": "Projects shipped or still active",
+      "pilot_value": 27,
+      "fleet_median": 46,
+      "unit": "",
+      "bar_pct": 59,
+      "show_compare": "27 of 46 repos (59%)",
+      "interpretation": "Repos with a live site, GitHub Pages, stars, or 30+ days of activity."
+    },
+    {
+      "metric": "Quick 1-day tries",
+      "pilot_value": 10,
+      "fleet_median": 41,
+      "unit": "",
+      "bar_pct": 24,
+      "show_compare": "10 of 41 new repos (24%)",
+      "interpretation": "New 2026 repos that stopped within 1 day with 2 or fewer commits."
+    },
+    {
+      "metric": "Code pushes vs. global GitHub",
       "pilot_value": 98.7,
       "fleet_median": 83.8,
       "unit": "%",
-      "percentile": 99,
-      "percentile_label": false,
-      "interpretation": "Global 3-slice cohort (365,524 events, 85,146 real actors): 83.8% PushEvents."
-    },
-    {
-      "metric": "Safe landings (shipped/active)",
-      "pilot_value": 27,
-      "fleet_median": null,
-      "unit": "",
-      "percentile": 59,
-      "percentile_label": false,
-      "interpretation": "27 of 46 repos have live deploys, Pages, stars, or >=30d lifespan."
-    },
-    {
-      "metric": "True aborted short hops",
-      "pilot_value": 10,
-      "fleet_median": null,
-      "unit": "",
-      "percentile": 24,
-      "percentile_label": false,
-      "interpretation": "10 of 41 new 2026 repos stopped <=1d with <=2 commits (Nexus/FinTrust/bargein reclassified as sprint builds!)."
-    },
-    {
-      "metric": "Avg 2026 commits per repo",
-      "pilot_value": 13.3,
-      "fleet_median": 0.0,
-      "unit": "",
-      "percentile": 99,
-      "percentile_label": false,
-      "interpretation": "611 real commits across 46 repos vs 0.0 avg commits/PushEvent globally."
+      "bar_pct": 99,
+      "show_compare": "98.7% vs 83.8% global",
+      "interpretation": "Compared to 365,524 real events from 85,146 developers on GH Archive."
     }
   ]
 }
