@@ -498,7 +498,7 @@ body.state-unsealed .tb-dot { animation: beaconPulse 2.4s ease-in-out infinite; 
 .hero {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 36px 24px 52px;
+  padding: 24px 24px 36px;
   scroll-margin-top: var(--bar-h);
 }
 
@@ -1776,8 +1776,7 @@ body.state-unsealed #lcd-tape { color: #7BE8C1; }
   .insight-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .tb-nav-links { overflow-x: auto; gap: 2px; max-width: 58vw; }
-  .tb-link { font-size: 11.5px; padding: 0 7px; }
+  .tb-nav-links { display: none; }
   .guide-strip { grid-template-columns: 1fr; }
   .guide-card { border-right: 0; }
 }
