@@ -11,7 +11,7 @@
     "aircraft": "PYTHON / 12-LANG",
     "squawk": "4210",
     "status": "CLEAR CRUISE",
-    "recorded_at": "2027-01-01T14:06:26.171790+00:00",
+    "recorded_at": "2027-01-01T14:39:27.895723+00:00",
     "seal_hash": "SHA256:ABF06D51B94AB1AD",
     "summary_line": "Verified 2026 flight log for @ANSUJKMEHER: 611 real commits + 8 DEV.to posts (619 total events) across 46 non-fork repos & 12 languages. Benchmarked against 365,524 real GitHub events from data.gharchive.org."
   },
@@ -1228,7 +1228,8 @@
     }
   ],
   "time_travel_demo": {
-    "statement_label": "01c975d6-020e-77b5-0000-00362e53a0b5",
+    "statement_label": "01c975f9-020e-7d59-0036-2e5300015546",
+    "rescue_label": "01c975f9-020e-7b60-0000-00362e5330f9",
     "table": "BLACKBOX_2026.TELEMETRY.REPO_LIFECYCLE",
     "before_ts": "2026-10-31 04:47:43 UTC",
     "after_ts": "2026-10-31 04:47:44 UTC",
@@ -1242,51 +1243,40 @@
   },
   "fleet_comparison": [
     {
-      "metric": "IST vs UTC late-night commits",
+      "metric": "Late-night coding (after 10 PM)",
       "pilot_value": 24.1,
       "fleet_median": 5.3,
       "unit": "%",
-      "percentile": 60,
-      "percentile_label": false,
-      "interpretation": "Real timezone shift: 149/619 in 22\u201304 IST vs 33/619 in 22\u201304 UTC."
+      "bar_pct": 24,
+      "show_compare": "24.1% IST (149 of 619)",
+      "interpretation": "Same 619 events \u2014 India time shows 149 late-night vs only 33 in UTC."
     },
     {
-      "metric": "Real GH Archive push share",
-      "pilot_value": 98.7,
-      "fleet_median": 83.8,
-      "unit": "%",
-      "percentile": 99,
-      "percentile_label": false,
-      "interpretation": "Global 3-slice cohort (365,524 events, 85,146 real actors): 83.8% PushEvents."
-    },
-    {
-      "metric": "Safe landings (shipped/active)",
+      "metric": "Projects shipped or still active",
       "pilot_value": 27,
-      "fleet_median": null,
+      "fleet_median": 46,
       "unit": "",
-      "percentile": 59,
-      "percentile_label": false,
-      "interpretation": "27 of 46 repos have live deploys, Pages, stars, or >=30d lifespan."
+      "bar_pct": 59,
+      "show_compare": "27 of 46 repos (59%)",
+      "interpretation": "Repos with a live site, GitHub Pages, stars, or 30+ days of activity."
     },
     {
-      "metric": "True aborted short hops",
+      "metric": "Quick 1-day tries",
       "pilot_value": 10,
-      "fleet_median": null,
+      "fleet_median": 41,
       "unit": "",
-      "percentile": 24,
-      "percentile_label": false,
-      "interpretation": "10 of 41 new 2026 repos stopped <=1d with <=2 commits (Nexus/FinTrust/bargein reclassified as sprint builds!)."
+      "bar_pct": 24,
+      "show_compare": "10 of 41 new repos (24%)",
+      "interpretation": "New 2026 repos that stopped within 1 day with 2 or fewer commits."
     },
     {
-      "metric": "GitHub PushEvent share",
+      "metric": "Code pushes vs. global GitHub",
       "pilot_value": 98.7,
       "fleet_median": 83.8,
-      "bar_pct": 99,
-      "show_compare": true,
       "unit": "%",
-      "percentile": null,
-      "percentile_label": false,
-      "interpretation": "611 GitHub commit events in this personal log; 83.8% of 365,524 public cohort events were PushEvents."
+      "bar_pct": 99,
+      "show_compare": "98.7% vs 83.8% global",
+      "interpretation": "Compared to 365,524 real events from 85,146 developers on GH Archive."
     }
   ]
 }

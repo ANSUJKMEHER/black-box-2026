@@ -292,25 +292,22 @@ function renderHourlyClock(archive, mode) {
     return node;
   };
   svg.replaceChildren();
-  const cx = 160; const cy = 92; const max = Math.max(1, ...values);
-  svg.append(make('circle', { cx, cy, r: 62, fill: 'none', stroke: '#334255', 'stroke-width': 1 }));
-  svg.append(make('circle', { cx, cy, r: 31, fill: '#172331', stroke: '#526477', 'stroke-width': 1 }));
+  const cx = 120; const cy = 98; const max = Math.max(1, ...values);
+  svg.append(make('circle', { cx, cy, r: 64, fill: 'none', stroke: '#334255', 'stroke-width': 1 }));
+  svg.append(make('circle', { cx, cy, r: 32, fill: '#172331', stroke: '#526477', 'stroke-width': 1 }));
   values.forEach((count, hour) => {
     const angle = (hour / 24) * Math.PI * 2 - Math.PI / 2;
-    const inner = 39;
-    const outer = inner + 10 + (count / max) * 43;
+    const inner = 42;
+    const outer = inner + 8 + (count / max) * 38;
     const x1 = cx + Math.cos(angle) * inner; const y1 = cy + Math.sin(angle) * inner;
     const x2 = cx + Math.cos(angle) * outer; const y2 = cy + Math.sin(angle) * outer;
     const late = hour >= 22 || hour < 4;
-    svg.append(make('line', { x1, y1, x2, y2, stroke: late ? '#FF6B3D' : '#9CB2C5', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    svg.append(make('line', { x1, y1, x2, y2, stroke: late ? '#FF6B3D' : '#9CB2C5', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
   });
-  const label = make('text', { x: cx, y: cy - 2, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 17, 'font-family': 'IBM Plex Mono, monospace', 'font-weight': 600 });
+  const label = make('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 16, 'font-family': 'IBM Plex Mono, monospace', 'font-weight': 700, 'letter-spacing': '0.06em' });
   label.textContent = mode;
   svg.append(label);
-  const sub = make('text', { x: cx, y: cy + 15, 'text-anchor': 'middle', fill: '#BAC6D2', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
-  sub.textContent = '22–03 highlighted';
-  svg.append(sub);
-  if (note) note.textContent = `${values.reduce((sum, n) => sum + n, 0)} events by ${mode} hour · orange marks 10 PM–3:59 AM`;
+  if (note) note.textContent = `${values.reduce((sum, n) => sum + n, 0)} events by ${mode} hour · orange ticks = 10 PM–3:59 AM`;
 }
 
 export function renderFleetBars(archive, tzMode = currentTz) {
@@ -336,9 +333,12 @@ export function renderFleetBars(archive, tzMode = currentTz) {
     const row = makeEl('div', 'fleet-row');
 
     const head = makeEl('div', 'fr-head');
+    const compareText = typeof r.show_compare === 'string' && r.show_compare.trim()
+      ? r.show_compare
+      : `${r.pilot_value}${r.unit || ''}`;
     head.append(
       makeEl('span', 'fr-label', r.metric),
-      makeEl('span', 'fr-nums', r.show_compare || `${r.pilot_value}${r.unit}`)
+      makeEl('span', 'fr-nums', compareText)
     );
 
     const pct = Math.max(4, Math.min(100, Number(r.bar_pct ?? r.percentile) || 0));
