@@ -219,7 +219,11 @@ function updateDossierAndWindow(archive, activeIndex) {
   if (!m) return;
 
   const win = document.getElementById('sky-window');
-  if (win) win.dataset.season = seasonForMonth(m);
+  if (win) {
+    win.dataset.season = seasonForMonth(m);
+    win.dataset.night = m.late_night >= 40 ? 'high' : 'normal';
+    win.dataset.active = m.events > 0 ? 'yes' : 'no';
+  }
 
   const setText = (id, val) => {
     const node = document.getElementById(id);
@@ -241,6 +245,8 @@ function updateDossierAndWindow(archive, activeIndex) {
   setText('md-landings', String(m.landings).padStart(2, '0'));
   setText('md-aborts', String(m.aborts).padStart(2, '0'));
   setText('dial-readout', String(m.events));
+  const scrubber = document.getElementById('month-scrubber');
+  if (scrubber && !flightState.dragging) scrubber.value = String(activeIndex);
 
   const needle = document.getElementById('dial-needle');
   if (needle) {
@@ -261,6 +267,15 @@ function updateDossierAndWindow(archive, activeIndex) {
   }
   const dossier = document.getElementById('month-dossier');
   if (dossier) dossier.setAttribute('aria-labelledby', `month-tab-${activeIndex}`);
+}
+
+export function scrubFlightPath(position, archive) {
+  stopFlightAnim();
+  const pos = Math.max(0, Math.min(11, Number(position) || 0));
+  applyContrailAt(pos, true, performance.now());
+  updateDossierAndWindow(archive, Math.round(pos));
+  const scrubber = document.getElementById('month-scrubber');
+  if (scrubber) scrubber.value = String(pos);
 }
 
 function pointerPosToMonthFloat(svg, clientX) {

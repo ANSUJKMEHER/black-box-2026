@@ -33,6 +33,24 @@ m = data["metrics"]
 mt = data["monthly_telemetry"]
 check(len(mt) == 12, "monthly_telemetry must have 12 months")
 
+# Reproducible derived telemetry and verified Snowflake references.
+check(sum(data.get("hourly_clock_utc", [])) == m["total_events"], "UTC hourly distribution must sum to total_events")
+check(sum(data.get("hourly_clock_ist", [])) == m["total_events"], "IST hourly distribution must sum to total_events")
+check(sum(data.get("hourly_clock_utc", [])[22:] + data.get("hourly_clock_utc", [])[:4]) == 33, "UTC 22:00–03:59 count must be 33")
+check(sum(data.get("hourly_clock_ist", [])[22:] + data.get("hourly_clock_ist", [])[:4]) == 149, "IST 22:00–03:59 count must be 149")
+expected_qids = {
+    "tz_utc_vs_ist": "01c975f9-020e-6c6c-0000-00362e53612d",
+    "asof_altitude": "01c975f9-020e-6c6c-0000-00362e536135",
+    "turbulence_peak": "01c975f9-020e-78ac-0000-00362e5350f5",
+    "silence_gaps": "01c975f9-020e-786e-0000-00362e538109",
+    "match_recognize": "01c975f9-020e-786e-0000-00362e53810d",
+    "time_travel_delete": "01c975f9-020e-7d59-0036-2e5300015546",
+    "time_travel_rescue": "01c975f9-020e-7b60-0000-00362e5330f9",
+}
+check(data.get("snowflake_meta", {}).get("verified_query_ids") == expected_qids, "verified_query_ids must retain all seven live v2 IDs")
+check(len(data.get("asof_links", [])) == m["dev_posts_2026"], "asof_links must contain every real DEV post")
+check(all(x.get("duration_days", 0) >= 3 for x in data.get("match_recognize_spans", [])), "MATCH_RECOGNIZE spans must follow the 3-day minimum")
+
 # 0-diff internal arithmetic invariants!
 check(sum(x["events"] for x in mt) == m["total_events"], f"events sum mismatch: {sum(x['events'] for x in mt)} != {m['total_events']}")
 check(sum(x["aborts"] for x in mt) == m["aborted_flights"], f"aborts sum mismatch: {sum(x['aborts'] for x in mt)} != {m['aborted_flights']}")

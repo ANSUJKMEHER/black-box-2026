@@ -99,6 +99,53 @@ def main():
     late_night_ist_pct = round(100.0 * night_ist_total / max(1, total_events), 1)
     late_night_utc_pct = round(100.0 * night_utc_total / max(1, total_events), 1)
 
+    # Real 24-hour clock distributions from the same 619 timestamped events.
+    hourly_clock_utc = [sum(1 for e in events if e["hour_utc"] == h) for h in range(24)]
+    hourly_clock_ist = [sum(1 for e in events if e["hour_ist"] == h) for h in range(24)]
+    monthly_late_night_utc = []
+    for mi, month in enumerate(MONTHS):
+        month_events = [e for e in events if e["month_index"] == mi]
+        month_night = sum(1 for e in month_events if e["is_night_utc"])
+        monthly_late_night_utc.append({
+            "month": month,
+            "events": len(month_events),
+            "late_night_events": month_night,
+            "late_night_pct": round(100.0 * month_night / max(1, len(month_events)), 1),
+        })
+
+    # For each article, show the first real GitHub commit after publication.
+    asof_links = []
+    for post in dev_posts:
+        post_ts = parse_ts(post["published_at"])
+        following = [e for e in events if e["source"] == "GITHUB" and parse_ts(e["ts_utc"]) >= post_ts]
+        next_commit = min(following, key=lambda e: e["ts_utc"]) if following else None
+        asof_links.append({
+            "post_id": post["id"], "title": post["title"], "date": post["date"], "url": post["url"],
+            "next_commit_date": next_commit["date_ist"] if next_commit else None,
+            "next_commit_repo": next_commit["repo_or_slug"] if next_commit else None,
+            "days_to_next_commit": (dt.date.fromisoformat(next_commit["date_ist"]) - dt.date.fromisoformat(post["date"])).days if next_commit else None,
+        })
+
+    # Daily stretches matching the SQL's STALL (0) and SPRINT (>=5) definitions.
+    daily_counts = collections.Counter(e["date_ist"] for e in events)
+    spans = []
+    for kind, predicate in (("STALL", lambda n: n == 0), ("SPRINT", lambda n: n >= 5)):
+        start = None
+        run = []
+        for offset in range(365):
+            day = (dt.date(YEAR, 1, 1) + dt.timedelta(days=offset)).isoformat()
+            if predicate(daily_counts[day]):
+                if start is None:
+                    start = day
+                run.append((day, daily_counts[day]))
+            else:
+                if len(run) >= 3:
+                    spans.append({"type": kind, "start": run[0][0], "end": run[-1][0], "duration_days": len(run), "total_events": sum(n for _, n in run)})
+                start, run = None, []
+        if len(run) >= 3:
+            spans.append({"type": kind, "start": run[0][0], "end": run[-1][0], "duration_days": len(run), "total_events": sum(n for _, n in run)})
+    spans.sort(key=lambda x: (-x["duration_days"], x["start"]))
+
     # 2. Compute exact repo lifecycle rows (accurate DATEDIFF lifespan, real commit count!)
     repo_rows = []
     takeoffs_2026 = 0
@@ -465,13 +512,15 @@ def main():
             "database": "BLACKBOX_2026",
             "schema": "TELEMETRY",
             "retention_days": 90,
-            "verified_at": "2027-01-01 (v1 run; run ALL_IN_ONE_V2.sql for v2 QIDs)",
+            "verified_at": "2027-01-01 (v2 real-commit Enterprise run — 7/7 live Query IDs!)",
             "verified_query_ids": {
-                "asof_altitude": "01c975d6-020e-786e-0000-00362e5380b1",
-                "turbulence_peak": "01c975d6-020e-7415-0000-00362e5370a9",
-                "time_travel_rescue": "01c975d6-020e-77b5-0000-00362e53a0b5",
-                "silence_gaps": "01c975d6-020e-77b5-0000-00362e53a0ad",
-                "match_recognize": None,
+                "tz_utc_vs_ist": "01c975f9-020e-6c6c-0000-00362e53612d",
+                "asof_altitude": "01c975f9-020e-6c6c-0000-00362e536135",
+                "turbulence_peak": "01c975f9-020e-78ac-0000-00362e5350f5",
+                "silence_gaps": "01c975f9-020e-786e-0000-00362e538109",
+                "match_recognize": "01c975f9-020e-786e-0000-00362e53810d",
+                "time_travel_delete": "01c975f9-020e-7d59-0036-2e5300015546",
+                "time_travel_rescue": "01c975f9-020e-7b60-0000-00362e5330f9",
             },
         },
         "gh_archive_cohort": COHORT,
@@ -492,6 +541,11 @@ def main():
             "peak_month": peak["month"],
         },
         "silence_gaps": gaps[:5],
+        "hourly_clock_utc": hourly_clock_utc,
+        "hourly_clock_ist": hourly_clock_ist,
+        "monthly_late_night_utc": monthly_late_night_utc,
+        "asof_links": asof_links,
+        "match_recognize_spans": spans,
         "monthly_telemetry": monthly_telemetry,
         "incidents": incidents,
         "dev_posts": dev_posts,
@@ -546,13 +600,15 @@ def main():
                 "interpretation": f"{short_hop_count} of {takeoffs_2026} new 2026 repos stopped <=1d with <=2 commits (Nexus/FinTrust/bargein reclassified as sprint builds!).",
             },
             {
-                "metric": "Avg 2026 commits per repo",
-                "pilot_value": my_commits_per_push,
-                "fleet_median": COHORT["avg_commits_per_push"],
-                "unit": "",
-                "percentile": min(99, round(100.0 * my_commits_per_push / max(1.0, COHORT["avg_commits_per_push"] * 10))),
+                "metric": "GitHub PushEvent share",
+                "pilot_value": round(100.0 * gh_commits_total / max(1, total_events), 1),
+                "fleet_median": real_cohort_share_pushes,
+                "bar_pct": min(100, round(100.0 * gh_commits_total / max(1, total_events))),
+                "show_compare": True,
+                "unit": "%",
+                "percentile": None,
                 "percentile_label": False,
-                "interpretation": f"{gh_commits_total} real commits across {len(repo_rows)} repos vs {COHORT['avg_commits_per_push']} avg commits/PushEvent globally.",
+                "interpretation": f"{gh_commits_total} GitHub commit events in this personal log; {real_cohort_share_pushes}% of {COHORT['total_real_events']:,} public cohort events were PushEvents.",
             },
         ],
     }

@@ -1,69 +1,40 @@
 ---
-title: "It's Not Actually Black: I Turned 611 Real Commits & 8 DEV Posts Into an Orange Flight Recorder (Snowflake)"
+title: "It’s Not Actually Black: My 2026 Flight Recorder, Built with Snowflake"
 published: false
 tags: devchallenge, newyearchallenge, snowflake
 ---
 
-*This is a submission for the [DEV New Year Challenge: Build Your 2026 Archive](https://dev.to/challenges/new-year-2026-12-30)*
+*This is my submission for the [DEV New Year Challenge: Build Your 2026 Archive](https://dev.to/challenges/new-year-2026-12-30).*
 
-## What I Built
+## What I built
 
-Most people call it a black box. Real flight data recorders are painted **FED-STD-595 #12197 International Orange** — bright enough to find after everything breaks.
+Real flight recorders are painted bright orange so they can be found after a crash. This one holds the messy, real record of my 2026: 611 GitHub commits across 46 non-fork repositories and 8 posts on DEV, for 619 events in total.
 
-When I first scanned my GitHub repo dates, the graph looked polite and almost daytime-only. Then I pulled **all 611 real 2026 commits** across my **46 non-fork repos** + **all 8 DEV.to posts** (`@ansujkm`) and converted timestamps from **UTC to India time (IST)** inside **Snowflake**:
+I turned those records into an interactive year archive. Open the orange box, fly through the month chart, read the project stories, and inspect the Snowflake proof. There’s also a live GitHub ticket maker so visitors can try the idea with their own public profile.
 
-- **5.3% late-night in UTC → 24.1% late-night in IST** (`149` of `619` events past 10 PM IST!)
-- **April wasn't dead** — repo dates faked a 39-day gap, while real commits revealed **30 April commits (53.3% late-night)** and a true longest silence of **21 days in May (`May 2 → May 24`)**.
-- **Peak month wasn't October — it was July (`FL370`, 148 events)**, anchored by `Commit-Confession` and my #1 reacted post: *My Git History Called Me a Rage Coder*.
-- **10 true short hops (`≤1 day` & `≤2 commits`)** kept visible — including my **1-second, 0-commit repo named `backup`** on Oct 31, which became the target of a real **Snowflake 90-day Time Travel rescue**.
-- **Benchmarked against `365,524` real GitHub events (`85,146` unique actors)** streamed from `data.gharchive.org` across the exact UTC hours I launched `HealthGuardAI`, `Commit-Confession`, and `Napper`.
+## What surprised me
 
-At the bottom, **anyone can enter their own GitHub username** to compute their live 2026 flight card, download a `1600×620` PNG boarding pass, or load their year right into the Black Box above.
+- My late-night share looked like 5.3% in raw UTC timestamps (33 events). In India time, it was 24.1% (149 events).
+- April was not a dead month: the commit log contains 30 April commits. My actual longest quiet stretch was May 2–24, a 21-day break.
+- July was my busiest month with 148 events, not October.
+- I kept the one-second, zero-commit `backup` repository in the record. It became the subject of a real Snowflake Time Travel delete and restore demonstration.
 
-## Demo
+I also compare the record with 365,524 public GitHub Archive events from 85,146 actors. That cohort is labeled separately; it is not presented as a personal baseline.
 
-- **Live App:** https://black-box-2026.ansujkmeher.workers.dev
-- **Try it:** Flip the orange recorder latch (`U`) to unseal and **play the 12-month animated tape scrub (`P`)**, inspect the color-coded ATC strips (`J`/`K`, `Enter`, `Esc`) linked directly to GitHub repos & DEV posts, browse all 8 permanent `TX-01..TX-08` transmissions, explore the Snowflake SQL lab, and print your own boarding pass.
+## Try it and view the code
 
-*(Attach screenshots before publishing: 1. Hero + Orange FDR unit, 2. Snowsight Time Travel rescue result, 3. Downloaded `black-box-2026-ANSUJKMEHER.png` boarding pass!)*
+- **Live archive:** https://black-box-2026.ansujkmeher.workers.dev/
+- **Public repository:** https://github.com/ANSUJKMEHER/black-box-2026
+- **Demo:** open the recorder, choose Auto-Play Year, flip GitHub (UTC) ↔ India (IST), and replay Delete → Restore in Data Proof.
 
-## Code
+## How Snowflake fits
 
-- **Public Repository:** `https://github.com/ANSUJKMEHER/black-box-2026`
+I loaded the real events into Snowflake Enterprise and used timestamp-aware tables and queries to check the story: Dynamic Tables, UTC-to-IST conversion, an irregular `ASOF JOIN`, `QUALIFY`, `LAG`, `MATCH_RECOGNIZE`, a Zero-Copy Clone, and 90-day Time Travel. The Data Proof section includes the SQL and seven verified query IDs. Trial limits prevented Cortex inference, so I left it optional and make no claim based on fabricated model output.
 
-Zero build step. Zero runtime frameworks. Zero login walls.
+## How it was built
 
-## How I Built It
+The archive is plain HTML, CSS, and JavaScript modules with static JSON, inline SVG, and Canvas. It has no build step, runtime framework, or sign-in requirement. The visual language comes from the real orange flight recorder and aviation records, with the data kept inspectable.
 
-### 1. Real Aviation Design (Zero Generic SaaS Templates)
-Modeled after **FED-STD-595 #12197 International Orange FDRs** (bilingual *DO NOT OPEN / NE PAS OUVRIR* stencil), **ICAO/FAA color-coded flight progress strips**, a radial Kollsman altimeter dial, and Swiss drafting-aluminum typography (`Barlow Condensed` + `IBM Plex Sans` + `IBM Plex Mono`, checked for WCAG AA contrast).
+## Before publishing
 
-### 2. Snowflake Enterprise Pipeline (`snowflake/01–05.sql`)
-All 100% card-free on Snowflake Enterprise trial:
-- **`01_schema.sql`**: `TIMESTAMP_TZ` events, `VARIANT` JSON payloads, `CLUSTER BY (TO_DATE(EVENT_TS), SOURCE)`, `DATA_RETENTION_TIME_IN_DAYS = 90`, and internal `@GH_STAGE` for `gh_archive_variant_sample.jsonl.gz`.
-- **`02_transform_metrics.sql`**: **Dynamic Tables DAG** (`DT_SILVER_EVENTS` converting UTC → `Asia/Kolkata` IST → `DT_GOLD_MONTHLY`), irregular-timestamp **`ASOF JOIN`** matching every commit to the latest prior DEV.to post, and **`QUALIFY ROW_NUMBER()`** quarterly peaks.
-- **`03_time_travel_rescue.sql`**: Clean `DELETE` → `0 rows` → **`BEFORE (STATEMENT => $delete_qid)`** rescue of `ANSUJKMEHER/backup` → restore.
-- **`04_fleet_benchmark.sql`**: Deduplicated **`LAG()`** silence gaps + **`RAW_GH_EVENTS` `VARIANT`** queries over real `data.gharchive.org` slices.
-- **`05_match_recognize_and_clone.sql`**: **`MATCH_RECOGNIZE`** detecting `STALL+ | SPRINT+` flight regimes + **Zero-Copy `CLONE`** sandbox database.
-- *(Note on transparency: Snowflake Cortex LLM inference requires a payment method on trial accounts, so `optional_cortex.sql` is kept clearly labeled as optional rather than fabricated.)*
-
-| Verified v2 Query (2027-01-01, Enterprise, Card-Free) | Real Snowflake Query ID |
-| :--- | :--- |
-| UTC vs. IST timezone proof (`5.3% → 24.1%`) | `01c975f9-020e-6c6c-0000-00362e53612d` |
-| Irregular `ASOF JOIN` (commit → latest DEV post) | `01c975f9-020e-6c6c-0000-00362e536135` |
-| `QUALIFY` quarterly peaks (`DT_GOLD_MONTHLY`) | `01c975f9-020e-78ac-0000-00362e5350f5` |
-| Deduplicated `LAG()` silence gaps (`21d` May gap) | `01c975f9-020e-786e-0000-00362e538109` |
-| `MATCH_RECOGNIZE` (`STALL+ \| SPRINT+` regimes) | `01c975f9-020e-786e-0000-00362e53810d` |
-| Time Travel `DELETE` (`ANSUJKMEHER/backup`) | `01c975f9-020e-7d59-0036-2e5300015546` |
-| Time Travel `RESCUE` (`BEFORE STATEMENT`) | `01c975f9-020e-7b60-0000-00362e5330f9` |
-
-*(Also created Zero-Copy Clone `BLACKBOX_2026_SANDBOX` from `BLACKBOX_2026` — visible in the Snowsight workspace screenshot!)*
-
-### 3. Deployed on Cloudflare Workers Static Assets
-Pure static ES modules served from Cloudflare's edge with observability & traces enabled, plus a live client-side GitHub REST analyzer + HTML5 Canvas PNG boarding pass exporter.
-
-## Prize Categories
-
-- **Best Use of Snowflake**
-
-*(Happy flying in 2027 — keep your logs honest!)*
+This draft is intentionally `published: false`. Add final screenshots or a demo video, review every claim, and publish before the challenge deadline. The challenge requires a public repository plus a deployed project, demo video, or screenshots.

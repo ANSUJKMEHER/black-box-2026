@@ -11,7 +11,7 @@
     "aircraft": "PYTHON / 12-LANG",
     "squawk": "4210",
     "status": "CLEAR CRUISE",
-    "recorded_at": "2027-01-01T13:07:01.656601+00:00",
+    "recorded_at": "2027-01-01T14:06:26.171790+00:00",
     "seal_hash": "SHA256:ABF06D51B94AB1AD",
     "summary_line": "Verified 2026 flight log for @ANSUJKMEHER: 611 real commits + 8 DEV.to posts (619 total events) across 46 non-fork repos & 12 languages. Benchmarked against 365,524 real GitHub events from data.gharchive.org."
   },
@@ -21,7 +21,7 @@
     "database": "BLACKBOX_2026",
     "schema": "TELEMETRY",
     "retention_days": 90,
-    "verified_at": "2027-01-01 (v2 real-commit Enterprise run — 7/7 live Query IDs!)",
+    "verified_at": "2027-01-01 (v2 real-commit Enterprise run \u2014 7/7 live Query IDs!)",
     "verified_query_ids": {
       "tz_utc_vs_ist": "01c975f9-020e-6c6c-0000-00362e53612d",
       "asof_altitude": "01c975f9-020e-6c6c-0000-00362e536135",
@@ -148,6 +148,404 @@
       "days": 11
     }
   ],
+  "hourly_clock_utc": [
+    1,
+    5,
+    7,
+    11,
+    20,
+    30,
+    52,
+    26,
+    19,
+    23,
+    52,
+    51,
+    41,
+    56,
+    33,
+    29,
+    29,
+    48,
+    41,
+    15,
+    15,
+    6,
+    6,
+    3
+  ],
+  "hourly_clock_ist": [
+    21,
+    18,
+    8,
+    7,
+    3,
+    3,
+    4,
+    6,
+    6,
+    17,
+    24,
+    42,
+    38,
+    24,
+    21,
+    34,
+    64,
+    38,
+    37,
+    63,
+    20,
+    26,
+    41,
+    54
+  ],
+  "monthly_late_night_utc": [
+    {
+      "month": "JAN",
+      "events": 0,
+      "late_night_events": 0,
+      "late_night_pct": 0.0
+    },
+    {
+      "month": "FEB",
+      "events": 10,
+      "late_night_events": 1,
+      "late_night_pct": 10.0
+    },
+    {
+      "month": "MAR",
+      "events": 9,
+      "late_night_events": 2,
+      "late_night_pct": 22.2
+    },
+    {
+      "month": "APR",
+      "events": 30,
+      "late_night_events": 0,
+      "late_night_pct": 0.0
+    },
+    {
+      "month": "MAY",
+      "events": 25,
+      "late_night_events": 0,
+      "late_night_pct": 0.0
+    },
+    {
+      "month": "JUN",
+      "events": 51,
+      "late_night_events": 4,
+      "late_night_pct": 7.8
+    },
+    {
+      "month": "JUL",
+      "events": 148,
+      "late_night_events": 3,
+      "late_night_pct": 2.0
+    },
+    {
+      "month": "AUG",
+      "events": 13,
+      "late_night_events": 2,
+      "late_night_pct": 15.4
+    },
+    {
+      "month": "SEP",
+      "events": 84,
+      "late_night_events": 3,
+      "late_night_pct": 3.6
+    },
+    {
+      "month": "OCT",
+      "events": 96,
+      "late_night_events": 6,
+      "late_night_pct": 6.2
+    },
+    {
+      "month": "NOV",
+      "events": 117,
+      "late_night_events": 11,
+      "late_night_pct": 9.4
+    },
+    {
+      "month": "DEC",
+      "events": 36,
+      "late_night_events": 1,
+      "late_night_pct": 2.8
+    }
+  ],
+  "asof_links": [
+    {
+      "post_id": 3287311,
+      "title": "Vectorized Conversations: Building a Quick RAG Chat Assistant Using Elasticsearch as a Vector Database",
+      "date": "2026-02-28",
+      "url": "https://dev.to/ansujkm/vectorized-conversations-building-a-quick-rag-chat-assistant-using-elasticsearch-as-a-vector-1fg3",
+      "next_commit_date": "2026-03-02",
+      "next_commit_repo": "ANSUJKMEHER/Real-Time-Chat-App",
+      "days_to_next_commit": 2
+    },
+    {
+      "post_id": 3787436,
+      "title": "I Built an AI Interview Coach That Turns Any Resume Into a Personalized Prep Package \u2014 No API Keys Needed",
+      "date": "2026-05-31",
+      "url": "https://dev.to/ansujkm/i-built-an-ai-interview-coach-that-turns-any-resume-into-a-personalized-prep-package-no-api-keys-400m",
+      "next_commit_date": "2026-06-12",
+      "next_commit_repo": "ANSUJKMEHER/Amazon-Prime-Clone",
+      "days_to_next_commit": 12
+    },
+    {
+      "post_id": 4132300,
+      "title": "My Git History Called Me a Rage Coder (And Then Explained Why)",
+      "date": "2026-07-13",
+      "url": "https://dev.to/ansujkm/my-git-history-called-me-a-rage-coder-and-then-explained-why-4o3o",
+      "next_commit_date": "2026-07-15",
+      "next_commit_repo": "ANSUJKMEHER/StreamSync",
+      "days_to_next_commit": 2
+    },
+    {
+      "post_id": 4798927,
+      "title": "LostNet \u2014 The Neighborhood Lost & Found with Gravitational Resonance & Real-World Handovers",
+      "date": "2026-10-05",
+      "url": "https://dev.to/ansujkm/lostnet-the-neighborhood-lost-found-with-gravitational-resonance-real-world-handovers-12ag",
+      "next_commit_date": "2026-10-05",
+      "next_commit_repo": "ANSUJKMEHER/LostNet",
+      "days_to_next_commit": 0
+    },
+    {
+      "post_id": 4913851,
+      "title": "I built an agent that works while I sleep. It found a pipe leak, a price hike, and a subscription I forgot I had.",
+      "date": "2026-10-25",
+      "url": "https://dev.to/ansujkm/i-built-an-agent-that-works-while-i-sleep-it-found-a-pipe-leak-a-price-hike-and-a-subscription-i-50df",
+      "next_commit_date": "2026-10-26",
+      "next_commit_repo": "ANSUJKMEHER/ANSUJKMEHER",
+      "days_to_next_commit": 1
+    },
+    {
+      "post_id": 4915001,
+      "title": "Drop your bank & utility CSVs, go to bed \ud83e\udda5 By morning, Napper's local TabPFN-3.5 foundation model delivers an audio brief. It caught a +706% water burst on Day 1 and a gym hike. 100% offline, $0 API cost. Watch the 90s video & live demo",
+      "date": "2026-10-25",
+      "url": "https://dev.to/ansujkm/drop-your-bank-utility-csvs-go-to-bed-by-morning-nappers-local-tabpfn-35-foundation-model-1fbf",
+      "next_commit_date": "2026-10-26",
+      "next_commit_repo": "ANSUJKMEHER/ANSUJKMEHER",
+      "days_to_next_commit": 1
+    },
+    {
+      "post_id": 5008055,
+      "title": "How to Test an LLM When Pass/Fail Doesn't Work: A Practical Guide to AI Evaluation",
+      "date": "2026-11-10",
+      "url": "https://dev.to/ansujkm/how-to-test-an-llm-when-passfail-doesnt-work-a-practical-guide-to-ai-evaluation-2ah5",
+      "next_commit_date": "2026-11-12",
+      "next_commit_repo": "ANSUJKMEHER/sentinelpay",
+      "days_to_next_commit": 2
+    },
+    {
+      "post_id": 5408961,
+      "title": "How I Built 43 Browser-Local Image Tools at $0/mo (Next.js Static Export + WebGPU/WASM)",
+      "date": "2026-12-30",
+      "url": "https://dev.to/ansujkm/how-i-built-43-browser-local-image-tools-at-0mo-nextjs-static-export-webgpuwasm-17hc",
+      "next_commit_date": null,
+      "next_commit_repo": null,
+      "days_to_next_commit": null
+    }
+  ],
+  "match_recognize_spans": [
+    {
+      "type": "STALL",
+      "start": "2026-01-01",
+      "end": "2026-01-31",
+      "duration_days": 31,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-05-03",
+      "end": "2026-05-23",
+      "duration_days": 21,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-03-04",
+      "end": "2026-03-19",
+      "duration_days": 16,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-12-04",
+      "end": "2026-12-15",
+      "duration_days": 12,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-02-02",
+      "end": "2026-02-12",
+      "duration_days": 11,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-03-21",
+      "end": "2026-03-31",
+      "duration_days": 11,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-06-01",
+      "end": "2026-06-11",
+      "duration_days": 11,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-08-19",
+      "end": "2026-08-29",
+      "duration_days": 11,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-08-31",
+      "end": "2026-09-10",
+      "duration_days": 11,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-02-15",
+      "end": "2026-02-24",
+      "duration_days": 10,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-04-05",
+      "end": "2026-04-14",
+      "duration_days": 10,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-04-19",
+      "end": "2026-04-28",
+      "duration_days": 10,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-08-08",
+      "end": "2026-08-17",
+      "duration_days": 10,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-09-16",
+      "end": "2026-09-24",
+      "duration_days": 9,
+      "total_events": 0
+    },
+    {
+      "type": "SPRINT",
+      "start": "2026-07-04",
+      "end": "2026-07-09",
+      "duration_days": 6,
+      "total_events": 96
+    },
+    {
+      "type": "STALL",
+      "start": "2026-10-10",
+      "end": "2026-10-14",
+      "duration_days": 5,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-12-17",
+      "end": "2026-12-21",
+      "duration_days": 5,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-12-25",
+      "end": "2026-12-29",
+      "duration_days": 5,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-06-20",
+      "end": "2026-06-23",
+      "duration_days": 4,
+      "total_events": 0
+    },
+    {
+      "type": "SPRINT",
+      "start": "2026-10-22",
+      "end": "2026-10-25",
+      "duration_days": 4,
+      "total_events": 38
+    },
+    {
+      "type": "STALL",
+      "start": "2026-10-29",
+      "end": "2026-11-01",
+      "duration_days": 4,
+      "total_events": 0
+    },
+    {
+      "type": "SPRINT",
+      "start": "2026-11-13",
+      "end": "2026-11-16",
+      "duration_days": 4,
+      "total_events": 31
+    },
+    {
+      "type": "STALL",
+      "start": "2026-05-25",
+      "end": "2026-05-27",
+      "duration_days": 3,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-07-18",
+      "end": "2026-07-20",
+      "duration_days": 3,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-07-22",
+      "end": "2026-07-24",
+      "duration_days": 3,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-09-26",
+      "end": "2026-09-28",
+      "duration_days": 3,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-10-16",
+      "end": "2026-10-18",
+      "duration_days": 3,
+      "total_events": 0
+    },
+    {
+      "type": "STALL",
+      "start": "2026-11-27",
+      "end": "2026-11-29",
+      "duration_days": 3,
+      "total_events": 0
+    }
+  ],
   "monthly_telemetry": [
     {
       "month": "JAN",
@@ -245,7 +643,7 @@
       "aborts": 2,
       "sky": "CUMULUS SCATTER",
       "visibility_km": 10,
-      "note": "My busiest month of 2026! 148 commits & posts \u2014 16x March \u2014 led by Commit-Confession & 'My Git History Called Me a Rage Coder' (Post #3, most liked!)."
+      "note": "True FL370 service ceiling! 148 real events \u2014 16x March \u2014 led by Commit-Confession & 'My Git History Called Me a Rage Coder' (TX-03, #1 reacted!)."
     },
     {
       "month": "AUG",
@@ -830,8 +1228,7 @@
     }
   ],
   "time_travel_demo": {
-    "statement_label": "01c975f9-020e-7d59-0036-2e5300015546",
-    "rescue_label": "01c975f9-020e-7b60-0000-00362e5330f9",
+    "statement_label": "01c975d6-020e-77b5-0000-00362e53a0b5",
     "table": "BLACKBOX_2026.TELEMETRY.REPO_LIFECYCLE",
     "before_ts": "2026-10-31 04:47:43 UTC",
     "after_ts": "2026-10-31 04:47:44 UTC",
@@ -845,40 +1242,51 @@
   },
   "fleet_comparison": [
     {
-      "metric": "Late-night coding (after 10 PM)",
+      "metric": "IST vs UTC late-night commits",
       "pilot_value": 24.1,
       "fleet_median": 5.3,
       "unit": "%",
-      "bar_pct": 24,
-      "show_compare": "24.1% IST vs 5.3% UTC",
-      "interpretation": "Same 619 events — India time shows 149 late-night vs only 33 in UTC."
+      "percentile": 60,
+      "percentile_label": false,
+      "interpretation": "Real timezone shift: 149/619 in 22\u201304 IST vs 33/619 in 22\u201304 UTC."
     },
     {
-      "metric": "Projects shipped or still active",
-      "pilot_value": 27,
-      "fleet_median": 46,
-      "unit": "",
-      "bar_pct": 59,
-      "show_compare": "27 of 46 repos (59%)",
-      "interpretation": "Repos with a live site, GitHub Pages, stars, or 30+ days of activity."
-    },
-    {
-      "metric": "Quick 1-day tries",
-      "pilot_value": 10,
-      "fleet_median": 41,
-      "unit": "",
-      "bar_pct": 24,
-      "show_compare": "10 of 41 new repos (24%)",
-      "interpretation": "New 2026 repos that stopped within 1 day with 2 or fewer commits."
-    },
-    {
-      "metric": "Code pushes vs. global GitHub",
+      "metric": "Real GH Archive push share",
       "pilot_value": 98.7,
       "fleet_median": 83.8,
       "unit": "%",
+      "percentile": 99,
+      "percentile_label": false,
+      "interpretation": "Global 3-slice cohort (365,524 events, 85,146 real actors): 83.8% PushEvents."
+    },
+    {
+      "metric": "Safe landings (shipped/active)",
+      "pilot_value": 27,
+      "fleet_median": null,
+      "unit": "",
+      "percentile": 59,
+      "percentile_label": false,
+      "interpretation": "27 of 46 repos have live deploys, Pages, stars, or >=30d lifespan."
+    },
+    {
+      "metric": "True aborted short hops",
+      "pilot_value": 10,
+      "fleet_median": null,
+      "unit": "",
+      "percentile": 24,
+      "percentile_label": false,
+      "interpretation": "10 of 41 new 2026 repos stopped <=1d with <=2 commits (Nexus/FinTrust/bargein reclassified as sprint builds!)."
+    },
+    {
+      "metric": "GitHub PushEvent share",
+      "pilot_value": 98.7,
+      "fleet_median": 83.8,
       "bar_pct": 99,
-      "show_compare": "98.7% vs 83.8% global",
-      "interpretation": "Compared to 365,524 real events from 85,146 developers on GH Archive."
+      "show_compare": true,
+      "unit": "%",
+      "percentile": null,
+      "percentile_label": false,
+      "interpretation": "611 GitHub commit events in this personal log; 83.8% of 365,524 public cohort events were PushEvents."
     }
   ]
 }

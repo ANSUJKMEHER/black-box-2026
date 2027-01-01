@@ -103,17 +103,18 @@ SELECT REPO_ID, STATUS, LIFESPAN_DAYS, COMMITS
     asof_altitude: {
       file: 'snowflake/02_transform_metrics.sql',
       qidKey: 'asof_altitude',
-      title: 'All 12 Months in India Time (IST)',
-      sql: `-- Convert every UTC commit to IST
-SELECT TO_CHAR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS), 'MON') AS month,
-       COUNT(*) AS events,
-       COUNT_IF(HOUR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS)) >= 22
-             OR HOUR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS)) < 4) AS night_events,
-       ROUND(100.0 * night_events / NULLIF(events, 0), 1) AS night_pct
-  FROM EVENTS
- WHERE YEAR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS)) = 2026
- GROUP BY 1, DATE_TRUNC('month', CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS))
- ORDER BY 2;`,
+      title: 'Latest DEV Post Before Each Commit',
+      sql: `-- For each commit, find the latest earlier DEV post
+SELECT c.EVENT_DATE_IST,
+       c.REPO_OR_SLUG,
+       c.COMMIT_MSG,
+       p.DEV_TITLE AS LAST_DEV_POST_PRIOR,
+       DATEDIFF('day', p.EVENT_DATE_IST, c.EVENT_DATE_IST) AS DAYS_SINCE_POST
+  FROM (SELECT * FROM DT_SILVER_EVENTS WHERE SOURCE = 'GITHUB') c
+  ASOF JOIN (SELECT * FROM DT_SILVER_EVENTS WHERE SOURCE = 'DEV') p
+    MATCH_CONDITION (c.EVENT_TS >= p.EVENT_TS)
+ ORDER BY c.EVENT_TS DESC
+ LIMIT 20;`,
     },
     turbulence_peak: {
       file: 'snowflake/02_transform_metrics.sql',
@@ -210,6 +211,7 @@ export function setTimezoneMode(archive, mode, animate = true) {
   currentTz = mode === 'UTC' ? 'UTC' : 'IST';
   const { istPct, utcPct, total, istCount, utcCount } = getLateNightStats(archive);
   const hasUtcData = Number.isFinite(archive?.metrics?.late_night_utc_pct);
+  renderHourlyClock(archive, currentTz);
 
   document.querySelectorAll('#tz-toggle .tz-btn').forEach((btn) => {
     const active = btn.dataset.tz === currentTz;
@@ -271,6 +273,44 @@ export function setTimezoneMode(archive, mode, animate = true) {
       ? `Viewing raw UTC clocks — looks like only ${utcCount} late-night commits.`
       : `Viewing real India time (IST) — ${istCount} late-night commits vs only ${utcCount} in UTC.`;
   }
+}
+
+function renderHourlyClock(archive, mode) {
+  const svg = document.getElementById('hour-clock');
+  const note = document.getElementById('clock-proof-note');
+  if (!svg) return;
+  const values = mode === 'UTC' ? archive?.hourly_clock_utc : archive?.hourly_clock_ist;
+  if (!Array.isArray(values) || values.length !== 24) {
+    svg.replaceChildren();
+    if (note) note.textContent = 'Hourly counts are available in the verified archive data.';
+    return;
+  }
+  const ns = 'http://www.w3.org/2000/svg';
+  const make = (tag, attrs) => {
+    const node = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    return node;
+  };
+  svg.replaceChildren();
+  const cx = 160; const cy = 92; const max = Math.max(1, ...values);
+  svg.append(make('circle', { cx, cy, r: 62, fill: 'none', stroke: '#334255', 'stroke-width': 1 }));
+  svg.append(make('circle', { cx, cy, r: 31, fill: '#172331', stroke: '#526477', 'stroke-width': 1 }));
+  values.forEach((count, hour) => {
+    const angle = (hour / 24) * Math.PI * 2 - Math.PI / 2;
+    const inner = 39;
+    const outer = inner + 10 + (count / max) * 43;
+    const x1 = cx + Math.cos(angle) * inner; const y1 = cy + Math.sin(angle) * inner;
+    const x2 = cx + Math.cos(angle) * outer; const y2 = cy + Math.sin(angle) * outer;
+    const late = hour >= 22 || hour < 4;
+    svg.append(make('line', { x1, y1, x2, y2, stroke: late ? '#FF6B3D' : '#9CB2C5', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+  });
+  const label = make('text', { x: cx, y: cy - 2, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 17, 'font-family': 'IBM Plex Mono, monospace', 'font-weight': 600 });
+  label.textContent = mode;
+  svg.append(label);
+  const sub = make('text', { x: cx, y: cy + 15, 'text-anchor': 'middle', fill: '#BAC6D2', 'font-size': 9, 'font-family': 'IBM Plex Mono, monospace' });
+  sub.textContent = '22–03 highlighted';
+  svg.append(sub);
+  if (note) note.textContent = `${values.reduce((sum, n) => sum + n, 0)} events by ${mode} hour · orange marks 10 PM–3:59 AM`;
 }
 
 export function renderFleetBars(archive, tzMode = currentTz) {
@@ -403,10 +443,24 @@ export function renderQueryPanel(archive, queryKey) {
   const isLive = archive.snowflake_meta?.mode === 'verified_live' && Boolean(liveQid);
 
   const head = makeEl('div', `res-head${isLive ? ' is-verified' : ''}`);
-  head.append(
-    makeEl('span', '', isLive ? `VERIFIED · ${liveQid}` : 'PREVIEW ONLY'),
-    makeEl('span', '', isLive ? 'LIVE RUN' : 'NOT YET RUN')
-  );
+  const idLine = makeEl('span', '', isLive ? `VERIFIED · ${liveQid}` : 'PREVIEW ONLY');
+  const stateLine = makeEl('span', '', isLive ? 'LIVE RUN' : 'NOT YET RUN');
+  head.append(idLine, stateLine);
+  if (isLive) {
+    const copyBtn = makeEl('button', 'qid-copy', 'COPY QUERY ID');
+    copyBtn.type = 'button';
+    copyBtn.setAttribute('aria-label', `Copy verified Snowflake query ID ${liveQid}`);
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(liveQid);
+        copyBtn.textContent = 'COPIED';
+        window.setTimeout(() => { copyBtn.textContent = 'COPY QUERY ID'; }, 1400);
+      } catch {
+        copyBtn.textContent = 'COPY UNAVAILABLE';
+      }
+    });
+    head.append(copyBtn);
+  }
   resEl.append(head, makeEl('h4', 'res-title', q.title));
 
   if (queryKey === 'time_travel') {
@@ -463,17 +517,17 @@ export function renderQueryPanel(archive, queryKey) {
     grid.append(after, rescued);
     resEl.appendChild(grid);
   } else if (queryKey === 'asof_altitude') {
-    resEl.append(makeEl('p', 'res-note', 'Every real commit & blog post in 2026 grouped by month in India time (IST).'));
+    resEl.append(makeEl('p', 'res-note', 'The verified ASOF JOIN matches each commit to its latest prior DEV post. The companion timeline below shows each post and the first real commit after it, derived directly from the same event CSV.'));
     const wrap = makeEl('div', 'res-table-wrap');
     const tbl = makeEl('table', 'res-table');
-    tbl.innerHTML = '<thead><tr><th>MONTH</th><th class="num">EVENTS</th><th class="num">LATE NIGHT (IST)</th></tr></thead>';
+    tbl.innerHTML = '<thead><tr><th>DEV POST</th><th>NEXT COMMIT</th><th class="num">DAYS LATER</th></tr></thead>';
     const tb = document.createElement('tbody');
-    (archive.monthly_telemetry || []).forEach((m) => {
+    (archive.asof_links || []).forEach((link) => {
       const tr = document.createElement('tr');
       tr.append(
-        makeEl('td', '', m.month),
-        makeEl('td', 'num', String(m.events)),
-        makeEl('td', 'num', `${m.late_night}%`)
+        makeEl('td', '', `${link.date} · ${link.title}`),
+        makeEl('td', '', link.next_commit_date ? `${link.next_commit_date} · ${link.next_commit_repo}` : 'No later commit in 2026'),
+        makeEl('td', 'num', link.days_to_next_commit === null ? '—' : String(link.days_to_next_commit))
       );
       tb.appendChild(tr);
     });
@@ -513,6 +567,20 @@ export function renderQueryPanel(archive, queryKey) {
     (gaps.length ? gaps : [{ start: '—', end: '—', days: archive.metrics.longest_silence_days }]).slice(0, 5).forEach((g) => {
       const tr = document.createElement('tr');
       tr.append(makeEl('td', '', g.start), makeEl('td', '', g.end), makeEl('td', 'num', `${g.days} days`));
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    wrap.appendChild(tbl);
+    resEl.appendChild(wrap);
+  } else if (queryKey === 'regimes') {
+    resEl.append(makeEl('p', 'res-note', 'These exact daily runs match the SQL definition: zero-event STALL or at least five-event SPRINT, lasting 3+ consecutive days.'));
+    const wrap = makeEl('div', 'res-table-wrap');
+    const tbl = makeEl('table', 'res-table');
+    tbl.innerHTML = '<thead><tr><th>TYPE</th><th>START</th><th>END</th><th class="num">DAYS</th><th class="num">EVENTS</th></tr></thead>';
+    const tb = document.createElement('tbody');
+    (archive.match_recognize_spans || []).slice(0, 20).forEach((span) => {
+      const tr = document.createElement('tr');
+      tr.append(makeEl('td', '', span.type), makeEl('td', '', span.start), makeEl('td', '', span.end), makeEl('td', 'num', String(span.duration_days)), makeEl('td', 'num', String(span.total_events)));
       tb.appendChild(tr);
     });
     tbl.appendChild(tb);

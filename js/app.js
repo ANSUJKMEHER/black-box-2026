@@ -3,12 +3,13 @@
 //           ?user=<handle> shareable URL, ctrl/meta/alt shortcut guard, reduced-motion JS guard,
 //           Copy SQL fallback, keyboard placard modal (?), TX->month cross-jump!
 
-import { renderFlightPath } from './flight-path.js';
+import { renderFlightPath, scrubFlightPath } from './flight-path.js';
 import { getFilteredIncidents, updateFilterCounts, renderStrips, openDrawer, closeDrawer } from './strips.js';
 import { renderFleetBars, renderSnowflakeMeta, renderQueryPanel, setTimezoneMode } from './snowflake-lab.js';
 import { renderComms } from './comms.js';
 import { fetchGitHubFlight, drawBoardingPass, downloadBoardingPass, ensureCanvasFonts } from './boarding-pass.js';
 import { isAudioEnabled, setAudioEnabled, playClick, playLatch } from './audio.js';
+import { initRecoveryGame } from './recovery-game.js';
 
 const STORAGE_KEY = 'bb26_prefs_v1';
 
@@ -171,6 +172,7 @@ function renderAll() {
   });
   renderSnowflakeMeta(state.archive);
   renderFleetBars(state.archive, state.tzMode);
+  setTimezoneMode(state.archive, state.tzMode, false);
   renderQueryPanel(state.archive, state.activeQuery);
   drawBoardingPass(state.archive);
 }
@@ -286,6 +288,26 @@ function stepDrawer(delta) {
 function bindEvents() {
   document.querySelectorAll('[data-jump]').forEach((btn) => {
     btn.addEventListener('click', () => jumpTo(btn.dataset.jump));
+  });
+  document.querySelectorAll('[data-sql-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeQuery = btn.dataset.sqlJump;
+      renderQueryPanel(state.archive, state.activeQuery);
+      document.querySelectorAll('.sql-tab').forEach((tab) => {
+        const active = tab.dataset.query === state.activeQuery;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      jumpTo('#sql-tabs');
+    });
+  });
+
+  const monthScrubber = document.getElementById('month-scrubber');
+  monthScrubber?.addEventListener('input', () => scrubFlightPath(monthScrubber.value, state.archive));
+  monthScrubber?.addEventListener('change', () => {
+    stopTape();
+    selectMonth(Math.round(Number(monthScrubber.value)));
   });
 
   document.getElementById('btn-unseal')?.addEventListener('click', () => {
@@ -522,6 +544,7 @@ function bindEvents() {
 
   window.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof Element && e.target.closest('#recovery-game-panel')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
@@ -592,6 +615,7 @@ async function init() {
     drawBoardingPass(state.pendingLiveArchive || state.archive);
 
     bindEvents();
+    initRecoveryGame();
     updateScrollTelemetry();
 
     // Shareable ?user=<github> deep-link support!
