@@ -1044,7 +1044,7 @@ body.state-unsealed #lcd-tape { color: #7BE8C1; }
   border-left-width: 6px;
   background: var(--surface);
   display: grid;
-  grid-template-columns: 150px 106px 128px minmax(0, 1fr) 124px;
+  grid-template-columns: 126px 142px minmax(0, 1fr) 138px;
   align-items: stretch;
   transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
 }
@@ -1656,6 +1656,130 @@ body.state-unsealed #lcd-tape { color: #7BE8C1; }
     justify-content: center;
   }
   .tb-key { min-width: 36px; }
+}
+
+/* Clear Top Nav Links (replaces cryptic 1-5 number boxes!) */
+.tb-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.tb-link {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #D2DCE5;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+.tb-link:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+.tb-link.is-current {
+  background: var(--orange-ui);
+  border-color: var(--orange-ui);
+  color: #FFFFFF;
+}
+.tb-live-month {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #9AA8B7;
+  margin-right: 4px;
+}
+
+/* 1-Second Mental Roadmap below Hero */
+.guide-strip {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+}
+.guide-card {
+  border: 0;
+  border-right: 1px solid var(--rule);
+  background: transparent;
+  padding: 14px 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: background 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+.guide-card:last-child { border-right: 0; }
+.guide-card:hover {
+  background: #F4F7FA;
+  box-shadow: inset 0 -3px 0 var(--orange-ui);
+}
+.g-num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--orange-ui);
+  letter-spacing: 0.08em;
+}
+.guide-card strong { font-size: 14.5px; color: var(--ink); line-height: 1.25; }
+.guide-card span:last-child { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+/* 3 Plain-English Snowflake Surprise Cards */
+.insight-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.insight-card {
+  background: var(--ink-panel);
+  border: 1px solid var(--rule-dark);
+  border-top: 3px solid var(--orange);
+  padding: 18px 20px;
+}
+.ic-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--orange-dark-ink);
+}
+.ic-num {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #FFFFFF;
+}
+.insight-card p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #C7D4E0;
+}
+.insight-card strong { color: #FFFFFF; }
+
+.sql-lab-intro {
+  margin: 4px 0 12px;
+  font-size: 14.5px;
+  color: #D2DCE5;
+}
+.sql-lab-intro strong { color: #FFFFFF; }
+
+/* Tablet & Mobile adjustments for new nav & cards */
+@media (max-width: 1024px) {
+  .guide-strip { grid-template-columns: repeat(2, 1fr); }
+  .guide-card { border-bottom: 1px solid var(--rule); }
+  .guide-card:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+  .insight-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .tb-nav-links { overflow-x: auto; gap: 2px; max-width: 58vw; }
+  .tb-link { font-size: 11.5px; padding: 0 7px; }
+  .guide-strip { grid-template-columns: 1fr; }
+  .guide-card { border-right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

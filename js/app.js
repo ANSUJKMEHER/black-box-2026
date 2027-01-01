@@ -65,15 +65,14 @@ function setText(id, val) {
 function hydrateHero(archive) {
   const f = archive.flight;
   const m = archive.metrics;
-  setText('tb-callsign', f.callsign);
-  setText('spec-events', String(m.total_events));
+  setText('tb-callsign', archive.is_sample ? 'SAMPLE 2026' : 'BLACK BOX 2026');
+  setText('spec-events', String(m.github_commits_2026 ?? m.total_events));
   setText('spec-landings', String(m.safe_landings).padStart(2, '0'));
   setText('spec-aborts', String(m.aborted_flights).padStart(2, '0'));
-  setText('spec-silence', `${m.longest_silence_days}D`);
-  setText('lcd-callsign', f.callsign);
-  setText('lcd-sector', `${f.origin} → ${f.destination}`);
-  setText('fdr-hash', f.seal_hash);
-  setText('tb-squawk', f.squawk);
+  setText('spec-silence', `${m.longest_silence_days}d`);
+  setText('lcd-callsign', f.github_username || f.callsign);
+  setText('lcd-sector', 'JAN – DEC 2026');
+  setText('fdr-hash', archive.snowflake_meta?.mode === 'verified_live' ? 'SNOWFLAKE VERIFIED · 7 QUERIES' : f.seal_hash);
 
   const sampleBanner = document.getElementById('sample-banner');
   if (sampleBanner) sampleBanner.hidden = !archive.is_sample;
@@ -99,7 +98,7 @@ function startTape() {
   if (btn) {
     btn.classList.add('is-playing');
     btn.setAttribute('aria-pressed', 'true');
-    btn.textContent = '❚❚ PAUSE TAPE';
+    btn.textContent = '❚❚ PAUSE';
   }
   const months = state.archive?.monthly_telemetry || [];
   if (!months.length) return;
@@ -129,7 +128,7 @@ function stopTape() {
   if (btn) {
     btn.classList.remove('is-playing');
     btn.setAttribute('aria-pressed', 'false');
-    btn.textContent = '▶ PLAY TAPE';
+    btn.textContent = '▶ AUTO-PLAY YEAR';
   }
 }
 
@@ -177,10 +176,10 @@ function setSealed(nextSealed, shouldScroll = false, shouldPlayTape = false) {
   const latch = document.getElementById('fdr-latch');
   if (latch) latch.setAttribute('aria-pressed', nextSealed ? 'false' : 'true');
 
-  setText('fdr-status-banner', nextSealed ? 'DO NOT OPEN' : 'ARCHIVE UNSEALED');
-  setText('lcd-tape', nextSealed ? 'SEALED · STANDBY' : 'PLAYING · 2026 LOG');
-  setText('latch-caption', nextSealed ? 'LIFT SEAL' : 'RESEAL');
-  setText('btn-unseal-label', nextSealed ? 'UNSEAL & PLAY TAPE' : 'OPEN FLIGHT PROFILE ↓');
+  setText('fdr-status-banner', nextSealed ? 'SEALED — CLICK SWITCH' : 'OPENED — PLAYING 2026');
+  setText('lcd-tape', nextSealed ? 'READY TO PLAY' : 'OPEN · EXPLORE BELOW');
+  setText('latch-caption', nextSealed ? 'OPEN BOX' : 'CLOSE BOX');
+  setText('btn-unseal-label', nextSealed ? 'PLAY MY 2026 →' : 'JUMP TO CHART ↓');
   playLatch(!nextSealed);
   savePrefs();
 
@@ -220,7 +219,7 @@ function updateScrollTelemetry() {
     }
   }
   setText('tb-section-label', active[1]);
-  document.querySelectorAll('.tb-key').forEach((btn, i) => {
+  document.querySelectorAll('.tb-link').forEach((btn, i) => {
     btn.classList.toggle('is-current', i === active[2]);
   });
 }
@@ -297,7 +296,7 @@ function bindEvents() {
     const next = setAudioEnabled(!isAudioEnabled());
     audioBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
     const lbl = audioBtn.querySelector('.tb-audio-label');
-    if (lbl) lbl.textContent = next ? 'SFX ON' : 'SFX OFF';
+    if (lbl) lbl.textContent = next ? 'Sound On' : 'Sound Off';
     savePrefs();
   });
 
@@ -563,10 +562,10 @@ async function init() {
       document.body.classList.remove('state-sealed');
       document.body.classList.add('state-unsealed');
       document.getElementById('fdr-latch')?.setAttribute('aria-pressed', 'true');
-      setText('fdr-status-banner', 'ARCHIVE UNSEALED');
-      setText('lcd-tape', 'PLAYING · 2026 LOG');
-      setText('latch-caption', 'RESEAL');
-      setText('btn-unseal-label', 'OPEN FLIGHT PROFILE ↓');
+      setText('fdr-status-banner', 'OPENED — PLAYING 2026');
+      setText('lcd-tape', 'OPEN · EXPLORE BELOW');
+      setText('latch-caption', 'CLOSE BOX');
+      setText('btn-unseal-label', 'JUMP TO CHART ↓');
     }
 
     await ensureCanvasFonts();

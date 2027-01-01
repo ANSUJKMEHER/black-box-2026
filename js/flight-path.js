@@ -21,8 +21,18 @@ function seasonForMonth(m) {
   return 'night';
 }
 
-function formatFL(alt) {
-  return `FL${String(Math.round(alt / 100)).padStart(3, '0')}`;
+const FULL_MONTHS = {
+  JAN: 'January', FEB: 'February', MAR: 'March', APR: 'April',
+  MAY: 'May', JUN: 'June', JUL: 'July', AUG: 'August',
+  SEP: 'September', OCT: 'October', NOV: 'November', DEC: 'December',
+};
+
+function moodForMonth(m) {
+  if (m.events === 0) return 'Quiet Month (No Commits)';
+  if (m.events >= 100) return 'Peak Sprint Month';
+  if (m.late_night >= 40) return 'Heavy Late-Night Month';
+  if (m.events >= 40) return 'Busy Building Month';
+  return 'Light Steady Month';
 }
 
 export function renderFlightPath(archive, activeIndex, callbacks) {
@@ -42,9 +52,9 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
 
-  const maxAlt = Math.max(40000, ...months.map((m) => m.altitude)) * 1.1;
+  const maxEv = Math.max(10, ...months.map((m) => m.events)) * 1.12;
   const xFor = (i) => pad.left + (months.length === 1 ? innerW / 2 : (i / (months.length - 1)) * innerW);
-  const yFor = (alt) => pad.top + innerH - Math.max(0, Math.min(1, alt / maxAlt)) * innerH;
+  const yFor = (ev) => pad.top + innerH - Math.max(0, Math.min(1, ev / maxEv)) * innerH;
 
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = '';
@@ -56,20 +66,22 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
   defs.appendChild(grad);
   svg.appendChild(defs);
 
-  // Horizontal Flight Level gridlines
-  [0, 10000, 20000, 30000, 40000].forEach((lv) => {
-    const y = yFor(lv);
+  // Clean plain-number Y-axis ticks (commits + blog posts!)
+  const step = maxEv > 120 ? 40 : (maxEv > 60 ? 20 : 10);
+  for (let v = 0; v <= Math.ceil(maxEv / step) * step; v += step) {
+    if (v > maxEv) break;
+    const y = yFor(v);
     svg.appendChild(el('line', {
       x1: pad.left, y1: y, x2: W - pad.right, y2: y,
-      stroke: lv === 0 ? '#6B7987' : '#D5DCE2',
-      'stroke-width': lv === 0 ? '1.2' : '1',
-      'stroke-dasharray': lv === 0 ? '' : '3 4',
+      stroke: v === 0 ? '#6B7987' : '#D5DCE2',
+      'stroke-width': v === 0 ? '1.2' : '1',
+      'stroke-dasharray': v === 0 ? '' : '3 4',
     }));
     svg.appendChild(el('text', {
       x: pad.left - 10, y: y + 4, 'text-anchor': 'end', fill: '#465361',
       'font-family': 'IBM Plex Mono, monospace', 'font-size': '11',
-    }, formatFL(lv)));
-  });
+    }, String(v)));
+  }
 
   // Vertical month guides + TX beacon ticks
   months.forEach((m, i) => {
@@ -105,7 +117,7 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
     }));
   });
 
-  const pts = months.map((m, i) => [xFor(i), yFor(m.altitude)]);
+  const pts = months.map((m, i) => [xFor(i), yFor(m.events)]);
   if (pts.length > 1) {
     const dArea = [
       `M ${pts[0][0]} ${H - pad.bottom}`,
@@ -136,7 +148,7 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
       style: 'cursor:pointer',
       tabindex: '0',
       role: 'button',
-      'aria-label': `${m.month} 2026: ${formatFL(m.altitude)}, ${m.events} commits/events, ${m.landings} landed, ${m.aborts} short hops${devMonths.has(i) ? ', has DEV.to post' : ''}`,
+      'aria-label': `${FULL_MONTHS[m.month] || m.month} 2026: ${m.events} commits and posts, ${m.landings} shipped, ${m.aborts} quick tries${devMonths.has(i) ? ', wrote a DEV post' : ''}`,
     });
 
     g.appendChild(el('circle', { r: 22, fill: 'transparent' }));
@@ -167,10 +179,10 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
       const l1 = document.createElement('div');
       l1.style.fontWeight = '600';
       l1.style.color = '#FFFFFF';
-      l1.textContent = `${m.month} 2026 · ${formatFL(m.altitude)}`;
+      l1.textContent = `${FULL_MONTHS[m.month] || m.month} 2026`;
       const l2 = document.createElement('div');
       l2.style.color = '#C2CDD8';
-      l2.textContent = `${m.events} events · ${m.landings} land · ${m.aborts} hop${devMonths.has(i) ? ' · DEV POST' : ''}`;
+      l2.textContent = `${m.events} commits/posts · ${m.late_night}% late night${devMonths.has(i) ? ' · DEV post' : ''}`;
       tooltip.append(l1, l2);
 
       // Edge-aware clamping so JAN/DEC/OCT never clip!
@@ -201,8 +213,8 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
 
   svg.appendChild(el('text', {
     x: pad.left, y: H - 6, fill: '#465361',
-    'font-family': 'IBM Plex Mono, monospace', 'font-size': '10.5', 'letter-spacing': '0.06em',
-  }, '2026 TIMELINE  ·  ORANGE SQUARE UNDER MONTH = DEV.TO POST'));
+    'font-family': 'IBM Plex Mono, monospace', 'font-size': '10.5', 'letter-spacing': '0.04em',
+  }, 'Y-AXIS: REAL COMMITS + DEV POSTS  ·  ORANGE SQUARE = WROTE A BLOG POST THAT MONTH'));
 
   // Update port sky window + dossier + radial altimeter dial
   const m = months[activeIndex] || months[0];
@@ -214,34 +226,31 @@ export function renderFlightPath(archive, activeIndex, callbacks) {
     if (node) node.textContent = val;
   };
 
-  setText('win-month', `${m.month} 2026`);
-  setText('win-wx', `${m.sky} · VIS ${m.visibility_km} KM`);
-  setText('win-alt', formatFL(m.altitude));
-  setText('win-turb', `${m.turbulence}%`);
+  const fullName = FULL_MONTHS[m.month] || m.month;
+  setText('win-month', `${fullName.toUpperCase()} 2026`);
+  setText('win-wx', moodForMonth(m));
+  setText('win-alt', `${m.events} events`);
   setText('win-night', `${m.late_night}%`);
 
-  setText('md-code', `FIX-${String(m.index + 1).padStart(2, '0')} / ${m.month}`);
-  setText('md-title', `${m.month} 2026 — ${formatFL(m.altitude)}`);
-  setText('md-wx', `${m.sky} · ${m.events} EVENTS`);
+  setText('md-code', `MONTH ${String(m.index + 1).padStart(2, '0')} / 12`);
+  setText('md-title', `${fullName.toUpperCase()} 2026`);
+  setText('md-wx', `${m.events} commits & posts · ${m.late_night}% late night`);
   setText('md-note', m.note);
   setText('md-events', String(m.events).padStart(2, '0'));
   setText('md-takeoffs', String(m.takeoffs).padStart(2, '0'));
   setText('md-landings', String(m.landings).padStart(2, '0'));
   setText('md-aborts', String(m.aborts).padStart(2, '0'));
-  setText('dial-readout', String(Math.round(m.altitude / 1000)).padStart(2, '0'));
+  setText('dial-readout', String(m.events));
 
-  // Rotate miniature Kollsman radial altimeter needle (-135° at 0 ft → +135° at 40k ft)
+  // Rotate dial needle proportionally to real events count!
   const needle = document.getElementById('dial-needle');
   if (needle) {
-    const frac = Math.max(0, Math.min(1, m.altitude / 40000));
-    const deg = -135 + frac * 270;
-    needle.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+    const frac = Math.max(0, Math.min(1, m.events / Math.max(10, ...months.map((x) => x.events))));
+    needle.style.transform = `rotate(${(-135 + frac * 270).toFixed(1)}deg)`;
   }
 
-  // Sync top telemetry bar
-  setText('tb-month', `${m.month} 26`);
-  setText('tb-alt', formatFL(m.altitude));
-  setText('tb-sky', m.sky);
+  // Sync top navbar indicator
+  setText('tb-month', `${fullName} · ${m.events} events`);
 
   // Month selector pills (complete WAI-ARIA tablist)
   pillsEl.innerHTML = '';

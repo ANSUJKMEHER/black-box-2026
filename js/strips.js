@@ -41,13 +41,22 @@ export function updateFilterCounts(archive) {
   }
 }
 
+const TYPE_LABEL = {
+  LANDING: 'SHIPPED',
+  TURBULENCE: 'BIG WEEK',
+  ABORT: 'QUICK / DROPPED',
+  SILENCE: 'BREAK',
+};
+
+function labelForType(t) { return TYPE_LABEL[t] || t; }
+
 export function renderStrips(filtered, focusedIndex, onOpen) {
   const listEl = document.getElementById('strips-list');
   if (!listEl) return;
   listEl.innerHTML = '';
 
   if (!filtered.length) {
-    listEl.appendChild(node('li', 'empty-strips', 'No flight progress strips match this filter combination. Clear the month filter or choose ALL.'));
+    listEl.appendChild(node('li', 'empty-strips', 'No stories match this filter yet. Click All or Clear month.'));
     return;
   }
 
@@ -58,32 +67,29 @@ export function renderStrips(filtered, focusedIndex, onOpen) {
     btn.className = `atc-strip${idx === focusedIndex ? ' is-focused' : ''}`;
     btn.dataset.type = inc.type;
     btn.dataset.id = inc.id;
-    btn.setAttribute('aria-label', `${inc.callsign}, ${inc.type}, ${inc.date}: ${inc.title}`);
+    btn.setAttribute('aria-label', `${labelForType(inc.type)}, ${inc.date}: ${inc.title}`);
 
     const c1 = node('span', 'sc');
-    c1.append(node('span', 'sc-callsign', inc.callsign), node('span', 'sc-sub', `${inc.id} · ${inc.date}`));
+    c1.append(node('span', 'sc-callsign', inc.date), node('span', 'sc-sub', inc.badge_meta || '2026'));
 
     const c2 = node('span', 'sc');
-    c2.append(node('span', 'sc-fl', inc.flight_level), node('span', 'sc-sub', `SQK ${inc.squawk}`));
+    c2.append(node('span', 'sc-fl', labelForType(inc.type)), node('span', 'sc-sub', inc.route));
 
-    const c3 = node('span', 'sc');
-    c3.append(node('span', 'sc-callsign', inc.route), node('span', 'sc-sub', inc.badge_meta || inc.utc));
-
-    const c4 = node('span', 'sc sc-main');
-    c4.append(node('span', 'sc-title', inc.title), node('span', 'sc-telemetry', inc.telemetry));
+    const c3 = node('span', 'sc sc-main');
+    c3.append(node('span', 'sc-title', inc.title), node('span', 'sc-telemetry', inc.telemetry));
 
     if (inc.dev_post_url || repoUrlForHint(inc.repo_hint)) {
       const microRow = node('span', 'sc-badges');
-      if (repoUrlForHint(inc.repo_hint)) microRow.appendChild(node('span', 'sc-micro-tag', 'GITHUB REPO'));
-      if (inc.dev_post_url) microRow.appendChild(node('span', 'sc-micro-tag', 'DEV.TO STORY'));
-      c4.appendChild(microRow);
+      if (repoUrlForHint(inc.repo_hint)) microRow.appendChild(node('span', 'sc-micro-tag', 'GitHub Repo'));
+      if (inc.dev_post_url) microRow.appendChild(node('span', 'sc-micro-tag', 'DEV Post'));
+      c3.appendChild(microRow);
     }
 
-    const c5 = node('span', 'sc sc-action');
-    const badge = node('span', `strip-type-badge badge-${inc.type}`, inc.type);
-    c5.append(badge, node('span', '', 'TAPE →'));
+    const c4 = node('span', 'sc sc-action');
+    const badge = node('span', `strip-type-badge badge-${inc.type}`, labelForType(inc.type));
+    c4.append(badge, node('span', '', 'Read →'));
 
-    btn.append(c1, c2, c3, c4, c5);
+    btn.append(c1, c2, c3, c4);
     btn.addEventListener('click', () => onOpen(idx, btn));
     li.appendChild(btn);
     listEl.appendChild(li);
@@ -123,15 +129,15 @@ export function openDrawer(inc, invokerEl = null) {
   else if (!lastInvoker && document.activeElement instanceof HTMLElement) lastInvoker = document.activeElement;
 
   const badge = document.getElementById('drawer-badge');
-  badge.textContent = inc.type;
+  badge.textContent = labelForType(inc.type);
   badge.className = `strip-type-badge badge-${inc.type}`;
 
-  document.getElementById('drawer-id').textContent = `${inc.id} · ${inc.date}${inc.utc ? ` · ${inc.utc}` : ''}`;
+  document.getElementById('drawer-id').textContent = inc.date;
   document.getElementById('drawer-title').textContent = inc.title;
-  document.getElementById('dr-callsign').textContent = inc.callsign;
+  document.getElementById('dr-callsign').textContent = inc.repo_hint?.startsWith('gap/') ? 'Break Window' : (inc.repo_hint?.split('/')[1] || inc.callsign);
   document.getElementById('dr-route').textContent = inc.route;
-  document.getElementById('dr-fl').textContent = inc.flight_level;
-  document.getElementById('dr-squawk').textContent = inc.squawk;
+  document.getElementById('dr-fl').textContent = inc.badge_meta || inc.flight_level;
+  document.getElementById('dr-squawk').textContent = labelForType(inc.type);
   document.getElementById('dr-telemetry').textContent = inc.telemetry;
   document.getElementById('dr-reflection').textContent = inc.reflection;
   document.getElementById('dr-lesson').textContent = inc.lesson;

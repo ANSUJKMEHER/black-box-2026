@@ -63,9 +63,9 @@ export function renderComms(archive, sortMode = 'NEWEST', onJumpMonth = null) {
     return;
   }
 
-  // Assign permanent chronological TX-01 (oldest) .. TX-0N (newest) ONCE before sorting!
+  // Assign permanent chronological Post #1 (oldest) .. Post #N (newest) ONCE before sorting!
   const chrono = [...posts].sort((a, b) => a.published_at.localeCompare(b.published_at));
-  const txIdByPost = new Map(chrono.map((p, i) => [p.id, `TX-${String(i + 1).padStart(2, '0')}`]));
+  const txIdByPost = new Map(chrono.map((p, i) => [p.id, `Post #${i + 1}`]));
 
   const totalMin = posts.reduce((s, p) => s + (Number(p.read_min) || 0), 0);
   const totalReact = posts.reduce((s, p) => s + (Number(p.reactions) || 0), 0);
@@ -108,7 +108,7 @@ export function renderComms(archive, sortMode = 'NEWEST', onJumpMonth = null) {
     );
 
     const cLink = mk('div', 'cr-cell cr-link');
-    const openLink = mk('a', 'cr-open', 'OPEN DEV ↗');
+    const openLink = mk('a', 'cr-open', 'Read Article ↗');
     openLink.href = safeDevUrl(p.url);
     openLink.target = '_blank';
     openLink.rel = 'noopener noreferrer';
@@ -117,7 +117,7 @@ export function renderComms(archive, sortMode = 'NEWEST', onJumpMonth = null) {
 
     if (typeof onJumpMonth === 'function' && Number.isInteger(p.month_index) && months[p.month_index]) {
       const mName = months[p.month_index].month;
-      const jumpBtn = mk('button', 'cr-jump', `FIX-${String(p.month_index + 1).padStart(2, '0')} ${mName} ↑`);
+      const jumpBtn = mk('button', 'cr-jump', `See ${mName} ↑`);
       jumpBtn.type = 'button';
       jumpBtn.setAttribute('aria-label', `Jump to ${mName} 2026 on the altimeter`);
       jumpBtn.addEventListener('click', () => onJumpMonth(p.month_index));

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Black Box 2026 — Flight Data Archive of @ANSUJKMEHER: 611 real commits, 8 DEV.to posts, verified Snowflake Enterprise SQL, and a live GitHub Boarding Pass generator." />
+  <meta name="description" content="Black Box 2026 — My honest year in code: 611 GitHub commits, 8 DEV.to posts, verified Snowflake data insights, and a free tool to make your own 2026 ticket." />
   <meta name="theme-color" content="#0D131A" />
-  <title>BLACK BOX 2026 — @ANSUJKMEHER Flight Data Archive</title>
+  <title>Black Box 2026 — My Year in Code (@ANSUJKMEHER)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,71 +13,54 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="state-sealed">
-  <a class="skip-link" href="#flight-path">Skip to flight path</a>
+  <a class="skip-link" href="#flight-path">Skip to my 2026 chart</a>
 
-  <!-- Persistent Cockpit Telemetry Bar -->
+  <!-- Simple, Readable Top Navigation -->
   <header class="telemetry-bar" role="banner">
     <div class="tb-left">
-      <button type="button" class="tb-brand" data-jump="#top" aria-label="Scroll to top">
+      <button type="button" class="tb-brand" data-jump="#top" aria-label="Back to top">
         <span class="tb-dot" aria-hidden="true"></span>
-        <span class="mono-strong" id="tb-callsign">ANSUJK-26</span>
+        <span class="mono-strong" id="tb-callsign">BLACK BOX 2026</span>
       </button>
-      <span class="tb-sep" aria-hidden="true"></span>
-      <span class="tb-readout" id="tb-section-label">00 / RECORDER</span>
     </div>
 
-    <div class="tb-center">
-      <div class="tb-metric">
-        <span class="tb-k">MONTH</span>
-        <span class="tb-v" id="tb-month">JUL 26</span>
-      </div>
-      <div class="tb-metric">
-        <span class="tb-k">ALT</span>
-        <span class="tb-v" id="tb-alt">FL370</span>
-      </div>
-      <div class="tb-metric tb-hide-sm">
-        <span class="tb-k">WX</span>
-        <span class="tb-v" id="tb-sky">CUMULUS SCATTER</span>
-      </div>
-      <div class="tb-metric tb-hide-sm">
-        <span class="tb-k">SQK</span>
-        <span class="tb-v" id="tb-squawk">4210</span>
-      </div>
-    </div>
-
-    <nav class="tb-right" aria-label="Quick section jump">
-      <button type="button" class="tb-key" data-jump="#flight-path" aria-label="Jump to Flight Profile (Key 1)" title="Flight Profile (1)">1</button>
-      <button type="button" class="tb-key" data-jump="#strips" aria-label="Jump to Incident Log (Key 2)" title="Incident Log (2)">2</button>
-      <button type="button" class="tb-key" data-jump="#comms" aria-label="Jump to DEV.to Radio Log (Key 3)" title="Radio Log (3)">3</button>
-      <button type="button" class="tb-key" data-jump="#snowflake-lab" aria-label="Jump to Snowflake Lab (Key 4)" title="Snowflake Lab (4)">4</button>
-      <button type="button" class="tb-key" data-jump="#boarding-pass" aria-label="Jump to Boarding Pass (Key 5)" title="Boarding Pass (5)">5</button>
-      <button type="button" class="tb-audio" id="audio-toggle" aria-pressed="false" aria-label="Toggle mechanical audio cues (Key M)" title="Sound FX (M)">
-        <span class="audio-glyph" aria-hidden="true"></span>
-        <span class="tb-audio-label">SFX OFF</span>
-      </button>
+    <nav class="tb-nav-links" aria-label="Page sections">
+      <button type="button" class="tb-link" data-jump="#flight-path">Chart</button>
+      <button type="button" class="tb-link" data-jump="#strips">Moments</button>
+      <button type="button" class="tb-link" data-jump="#comms">Blog Posts</button>
+      <button type="button" class="tb-link" data-jump="#snowflake-lab">Data Proof</button>
+      <button type="button" class="tb-link" data-jump="#boarding-pass">Your Ticket</button>
     </nav>
+
+    <div class="tb-right">
+      <span class="tb-live-month tb-hide-sm" id="tb-month">July · Peak</span>
+      <button type="button" class="tb-audio" id="audio-toggle" aria-pressed="false" aria-label="Toggle click sound effects (Key M)" title="Sound effects">
+        <span class="audio-glyph" aria-hidden="true"></span>
+        <span class="tb-audio-label">Sound Off</span>
+      </button>
+    </div>
     <div class="tb-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="sample-strip" id="sample-banner" hidden>
     <div class="sample-strip-inner">
-      <span class="sample-code">REF-LOG</span>
-      <span class="sample-text">Showing template telemetry so every dial, strip, and SQL panel works live.</span>
-      <button type="button" class="sample-cta" data-jump="#boarding-pass">Load your real GitHub 2026 &rarr;</button>
+      <span class="sample-code">PREVIEW</span>
+      <span class="sample-text">Showing sample data.</span>
+      <button type="button" class="sample-cta" data-jump="#boarding-pass">Try your own GitHub &rarr;</button>
     </div>
   </div>
 
   <main id="top">
     <!-- ==========================================================
-         00 / HERO — FED-STD-595 #12197 International Orange FDR
+         00 / HERO — Instant 3-Second Understanding
          ========================================================== -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-meta">
-            <span>DOC 2026-ARCHIVE</span>
+            <span>@ANSUJKMEHER</span>
             <span class="rule-dot" aria-hidden="true"></span>
-            <span>FED-STD-595 / #12197</span>
+            <span>MY HONEST 2026</span>
             <span class="rule-dot" aria-hidden="true"></span>
             <span>DEV NEW YEAR CHALLENGE</span>
           </div>
@@ -89,43 +72,43 @@
           </h1>
 
           <p class="hero-lead">
-            Flight recorders are painted bright international orange so investigators can find them after everything breaks.
-            This is my real 2026 — <strong>611 commits</strong>, <strong>8 DEV.to posts</strong>, and the quiet weeks kept intact.
-            Fun twist: UTC claimed only <strong>5.3%</strong> late-night coding. Converting to India time (IST) exposed <strong>24.1%</strong>.
+            Airplane “black boxes” are actually bright orange so people can find them after a hard flight.
+            This page is my honest 2026 — <strong>611 GitHub commits</strong>, <strong>8 DEV.to posts</strong>,
+            the projects I finished, the ones I dropped, and the weeks I took a break.
           </p>
 
           <div class="hero-actions">
             <button type="button" class="btn-primary" id="btn-unseal">
               <span class="btn-led" aria-hidden="true"></span>
-              <span id="btn-unseal-label">UNSEAL &amp; PLAY TAPE</span>
+              <span id="btn-unseal-label">PLAY MY 2026 &rarr;</span>
             </button>
             <button type="button" class="btn-ghost" data-jump="#boarding-pass">
-              PRINT YOUR OWN 2026 PASS &rarr;
+              MAKE YOUR OWN TICKET
             </button>
           </div>
 
-          <dl class="hero-specs" aria-label="Archive summary metrics">
+          <dl class="hero-specs" aria-label="2026 summary numbers">
             <div>
-              <dt>REAL EVENTS</dt>
-              <dd id="spec-events">619</dd>
+              <dt>COMMITS</dt>
+              <dd id="spec-events">611</dd>
             </div>
             <div>
-              <dt>SAFE LANDINGS</dt>
+              <dt>SHIPPED</dt>
               <dd id="spec-landings">27</dd>
             </div>
             <div>
-              <dt>SHORT HOPS</dt>
+              <dt>QUICK TRIES</dt>
               <dd id="spec-aborts">10</dd>
             </div>
             <div>
-              <dt>LONGEST SILENCE</dt>
-              <dd id="spec-silence">21D</dd>
+              <dt>LONGEST BREAK</dt>
+              <dd id="spec-silence">21d</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Tactile Crash-Survivable Memory Unit (CSMU) -->
-        <div class="hero-artifact" aria-label="Interactive Crash-Survivable Flight Data Recorder">
+        <!-- Tactile Orange Flight Recorder (clean & intuitive) -->
+        <div class="hero-artifact" aria-label="Interactive orange flight recorder">
           <div class="fdr-mount">
             <div class="fdr-base">
               <span class="screw s-tl" aria-hidden="true"></span>
@@ -135,7 +118,7 @@
 
               <div class="fdr-beacon" aria-hidden="true">
                 <div class="beacon-cap"></div>
-                <div class="beacon-label">ULB · 37.5 KHZ LOCATOR</div>
+                <div class="beacon-label">MY 2026 TIME CAPSULE</div>
               </div>
 
               <div class="fdr-chassis">
@@ -143,65 +126,91 @@
 
                 <div class="fdr-stencil">
                   <div class="stencil-en">FLIGHT RECORDER</div>
-                  <div class="stencil-warn" id="fdr-status-banner">DO NOT OPEN</div>
-                  <div class="stencil-fr">ENREGISTREUR DE VOL · NE PAS OUVRIR</div>
+                  <div class="stencil-warn" id="fdr-status-banner">SEALED — CLICK SWITCH</div>
+                  <div class="stencil-fr">REAL 2026 RECORD · WINS, BREAKS &amp; MISTAKES</div>
                 </div>
 
                 <div class="fdr-controls">
                   <div class="fdr-lcd" aria-live="polite">
-                    <div class="lcd-row"><span>CALLSIGN</span><strong id="lcd-callsign">ANSUJK-26</strong></div>
-                    <div class="lcd-row"><span>SECTOR</span><strong id="lcd-sector">JAN26 &rarr; DEC26</strong></div>
-                    <div class="lcd-row"><span>TAPE</span><strong id="lcd-tape">SEALED · STANDBY</strong></div>
+                    <div class="lcd-row"><span>PILOT</span><strong id="lcd-callsign">ANSUJKMEHER</strong></div>
+                    <div class="lcd-row"><span>DATES</span><strong id="lcd-sector">JAN – DEC 2026</strong></div>
+                    <div class="lcd-row"><span>STATUS</span><strong id="lcd-tape">READY TO PLAY</strong></div>
                   </div>
 
-                  <button type="button" class="fdr-latch" id="fdr-latch" aria-pressed="false" aria-label="Toggle flight recorder seal latch">
+                  <button type="button" class="fdr-latch" id="fdr-latch" aria-pressed="false" aria-label="Open or close the 2026 recorder">
                     <span class="latch-guard" aria-hidden="true"></span>
                     <span class="latch-bar" aria-hidden="true"></span>
-                    <span class="latch-caption" id="latch-caption">LIFT SEAL</span>
+                    <span class="latch-caption" id="latch-caption">OPEN BOX</span>
                   </button>
                 </div>
 
                 <div class="retro-stripe stripe-bottom" aria-hidden="true"></div>
 
                 <div class="fdr-footer">
-                  <span id="fdr-hash">SHA256:VERIFIED</span>
-                  <span>611 COMMITS · 8 POSTS</span>
+                  <span id="fdr-hash">SNOWFLAKE VERIFIED · 7 QUERIES</span>
+                  <span>2026 ARCHIVE</span>
                 </div>
               </div>
             </div>
             <div class="artifact-caption">
-              <span>FIG. 01 &mdash; ARCHIVE UNIT (SPEC ED-112 / 2026)</span>
-              <span>PRESS <code>?</code> FOR SHORTCUTS</span>
+              <span>Tap <strong>OPEN BOX</strong> above or press <strong>Play My 2026</strong> to step through all 12 months.</span>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- 1-Second Mental Map: What's on this page -->
+      <nav class="guide-strip" aria-label="What is on this page">
+        <button type="button" class="guide-card" data-jump="#flight-path">
+          <span class="g-num">01</span>
+          <strong>Month by Month</strong>
+          <span>Chart of my busiest &amp; quietest months</span>
+        </button>
+        <button type="button" class="guide-card" data-jump="#strips">
+          <span class="g-num">02</span>
+          <strong>Key Moments</strong>
+          <span>Big wins, sprints, breaks &amp; dropped ideas</span>
+        </button>
+        <button type="button" class="guide-card" data-jump="#comms">
+          <span class="g-num">03</span>
+          <strong>8 Blog Posts</strong>
+          <span>Everything I published on DEV.to in 2026</span>
+        </button>
+        <button type="button" class="guide-card" data-jump="#snowflake-lab">
+          <span class="g-num">04</span>
+          <strong>Snowflake Proof</strong>
+          <span>3 surprises my real data revealed</span>
+        </button>
+        <button type="button" class="guide-card" data-jump="#boarding-pass">
+          <span class="g-num">05</span>
+          <strong>Your Own Ticket</strong>
+          <span>Enter your GitHub &amp; download a PNG</span>
+        </button>
+      </nav>
     </section>
 
     <!-- ==========================================================
-         01 / FLIGHT PROFILE — Interactive Altimeter + Radial Dial + Tape Play
+         01 / MONTH BY MONTH — Simple, Readable Activity Chart
          ========================================================== -->
     <section class="section section-alt" id="flight-path" aria-labelledby="fp-heading">
       <div class="section-head">
-        <div class="section-index">01 / FLIGHT PROFILE</div>
+        <div class="section-index">01 / MONTH BY MONTH</div>
         <div class="section-title-block">
-          <h2 id="fp-heading" class="display-lg">TWELVE MONTHS<br />ON ONE ALTIMETER</h2>
+          <h2 id="fp-heading" class="display-lg">MY 2026,<br />ONE MONTH AT A TIME</h2>
           <p class="section-sub">
-            Every month plotted from real GitHub commits and DEV.to posts converted to India time (IST).
-            Click <strong>Play Tape</strong> to scrub January through December automatically, or tap any point to inspect that month.
+            Higher line = more commits and blog posts that month.
+            Click <strong>Auto-Play</strong> to watch the year unfold from January to December, or click any dot to read what happened.
           </p>
         </div>
       </div>
 
-      <!-- Plain-English Jargon Decoder for Kids & Non-Experts -->
-      <div class="decoder-strip" role="note" aria-label="Plain-English decoder">
-        <span class="decoder-k">QUICK DECODER</span>
-        <span><strong>FL370</strong> = busiest month</span>
-        <span><strong>SQK 4210 / 7700</strong> = cruise / intense week</span>
-        <span><strong>TX-01..08</strong> = DEV.to post</span>
-        <span><strong>Short Hop</strong> = repo stopped in &le;1 day</span>
+      <div class="decoder-strip" role="note">
+        <span class="decoder-k">HOW TO READ IT</span>
+        <span><strong>Blue dot</strong> = shipped projects</span>
+        <span><strong>Orange diamond</strong> = busy sprint month</span>
+        <span><strong>Orange square below month</strong> = wrote a DEV post</span>
         <div class="decoder-actions">
-          <button type="button" class="btn-tape" id="btn-play-tape" aria-pressed="false">&#9654; PLAY TAPE</button>
+          <button type="button" class="btn-tape" id="btn-play-tape" aria-pressed="false">&#9654; AUTO-PLAY YEAR</button>
         </div>
       </div>
 
@@ -209,99 +218,97 @@
         <div class="radar-frame">
           <div class="sky-window" id="sky-window">
             <div class="sky-window-left">
-              <span class="sky-tag">PORT WINDOW &mdash; <strong id="win-month">JUL 2026</strong></span>
-              <span class="sky-wx" id="win-wx">CUMULUS SCATTER · VIS 10 KM</span>
+              <span class="sky-tag">VIEWING: <strong id="win-month">JULY 2026</strong></span>
+              <span class="sky-wx" id="win-wx">BUSIEST MONTH</span>
             </div>
             <div class="sky-window-right">
-              <span class="sky-stat">ALT <strong id="win-alt">FL370</strong></span>
-              <span class="sky-stat">TURB <strong id="win-turb">76%</strong></span>
-              <span class="sky-stat">NIGHT <strong id="win-night">18.9%</strong></span>
+              <span class="sky-stat">ACTIVITY <strong id="win-alt">148</strong></span>
+              <span class="sky-stat">LATE NIGHT <strong id="win-night">18.9%</strong></span>
             </div>
           </div>
 
           <div class="svg-wrap">
-            <svg id="altimeter-svg" viewBox="0 0 960 370" role="img" aria-label="Interactive 2026 flight altitude chart across twelve months"></svg>
+            <svg id="altimeter-svg" viewBox="0 0 960 370" role="img" aria-label="Interactive 2026 monthly activity chart"></svg>
             <div class="chart-tooltip" id="chart-tooltip" hidden></div>
           </div>
 
           <div class="legend-row">
-            <span class="leg"><i class="sw sw-line"></i>Momentum (FL)</span>
-            <span class="leg"><i class="sw sw-land"></i>Shipped Repo</span>
+            <span class="leg"><i class="sw sw-line"></i>Monthly Activity</span>
+            <span class="leg"><i class="sw sw-land"></i>Shipped Projects</span>
             <span class="leg"><i class="sw sw-turb"></i>Heavy Sprint</span>
-            <span class="leg"><i class="sw sw-abort"></i>Short Hop</span>
-            <span class="leg"><i class="sw sw-tx"></i>DEV.to Post</span>
-            <span class="leg"><i class="sw sw-silence"></i>Zero-Event Month</span>
+            <span class="leg"><i class="sw sw-tx"></i>DEV.to Post Published</span>
+            <span class="leg"><i class="sw sw-silence"></i>Zero Activity</span>
           </div>
         </div>
 
         <aside class="month-dossier" id="month-dossier" role="tabpanel" aria-live="polite">
           <div class="dossier-head">
-            <span class="dossier-tag">ACTIVE FIX</span>
-            <span class="dossier-code" id="md-code">FIX-07 / JUL</span>
+            <span class="dossier-tag">SELECTED MONTH</span>
+            <span class="dossier-code" id="md-code">MONTH 07 / 12</span>
           </div>
 
           <div class="dossier-dial-row">
-            <!-- Miniature Kollsman Radial Altimeter Dial -->
+            <!-- Dial now shows actual EVENTS count (instantly intuitive!) -->
             <svg class="alt-dial" viewBox="0 0 100 100" aria-hidden="true">
               <circle cx="50" cy="50" r="46" fill="#0D131A" stroke="#6B7987" stroke-width="2" />
               <circle cx="50" cy="50" r="38" fill="none" stroke="#2F3C4C" stroke-width="1" stroke-dasharray="2 5" />
-              <text x="50" y="70" text-anchor="middle" fill="#9AA8B7" font-family="IBM Plex Mono, monospace" font-size="9">K-FT</text>
-              <text id="dial-readout" x="50" y="34" text-anchor="middle" fill="#7BE8C1" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600">37</text>
-              <g id="dial-needle" style="transform: rotate(115deg);">
+              <text x="50" y="72" text-anchor="middle" fill="#9AA8B7" font-family="IBM Plex Mono, monospace" font-size="8.5">EVENTS</text>
+              <text id="dial-readout" x="50" y="34" text-anchor="middle" fill="#7BE8C1" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600">148</text>
+              <g id="dial-needle" style="transform: rotate(120deg);">
                 <line x1="50" y1="54" x2="50" y2="14" stroke="#E63B0A" stroke-width="3" stroke-linecap="square" />
               </g>
               <circle cx="50" cy="50" r="4.5" fill="#FFFFFF" />
             </svg>
             <div>
-              <h3 class="dossier-title" id="md-title">JUL 2026 &mdash; FL370</h3>
-              <div class="dossier-sub-wx" id="md-wx">CUMULUS SCATTER · 148 EVENTS</div>
+              <h3 class="dossier-title" id="md-title">JULY 2026</h3>
+              <div class="dossier-sub-wx" id="md-wx">148 commits &amp; posts</div>
             </div>
           </div>
 
-          <p class="dossier-note" id="md-note">Loading month readout...</p>
+          <p class="dossier-note" id="md-note">Loading...</p>
 
           <dl class="dossier-grid">
             <div><dt>EVENTS</dt><dd id="md-events">00</dd></div>
-            <div><dt>TAKEOFF</dt><dd id="md-takeoffs">00</dd></div>
-            <div><dt>LANDED</dt><dd id="md-landings">00</dd></div>
-            <div><dt>HOPS</dt><dd id="md-aborts">00</dd></div>
+            <div><dt>STARTED</dt><dd id="md-takeoffs">00</dd></div>
+            <div><dt>SHIPPED</dt><dd id="md-landings">00</dd></div>
+            <div><dt>DROPPED</dt><dd id="md-aborts">00</dd></div>
           </dl>
 
-          <div class="month-selector" id="month-pills" role="tablist" aria-label="Select month"></div>
+          <div class="month-selector" id="month-pills" role="tablist" aria-label="Pick a month"></div>
 
           <button type="button" class="btn-inline" id="md-filter-btn">
-            Filter incident strips to this month &rarr;
+            See stories from this month &rarr;
           </button>
         </aside>
       </div>
     </section>
 
     <!-- ==========================================================
-         02 / FLIGHT PROGRESS STRIPS & CVR TRANSCRIPTS
+         02 / KEY MOMENTS — Plain-English Color-Coded Story Cards
          ========================================================== -->
     <section class="section" id="strips" aria-labelledby="strips-heading">
       <div class="section-head">
-        <div class="section-index">02 / INCIDENT LOG</div>
+        <div class="section-index">02 / KEY MOMENTS</div>
         <div class="section-title-block">
-          <h2 id="strips-heading" class="display-lg">FLIGHT PROGRESS<br />STRIPS &amp; VOICE TAPE</h2>
+          <h2 id="strips-heading" class="display-lg">WINS, SPRINTS &amp;<br />IDEAS I DROPPED</h2>
           <p class="section-sub">
-            Modeled on Air Traffic Control paper strips — color-coded by status for split-second reading.
-            Every strip opens the Voice Recorder tape with direct links to the GitHub repo and matching DEV.to story.
+            Inspired by air traffic control paper strips — color-coded so you can scan fast.
+            Click any card to read what happened, my honest takeaway, and open the GitHub repo or DEV post.
           </p>
         </div>
       </div>
 
       <div class="filter-bar">
-        <div class="filter-group" id="status-filters" role="toolbar" aria-label="Filter flight strips by status">
-          <button type="button" class="flt-btn is-active" data-filter="ALL" aria-pressed="true">ALL (<span id="cnt-all">11</span>)</button>
-          <button type="button" class="flt-btn flt-land" data-filter="LANDING" aria-pressed="false">LANDED (<span id="cnt-land">5</span>)</button>
-          <button type="button" class="flt-btn flt-turb" data-filter="TURBULENCE" aria-pressed="false">SPRINT (<span id="cnt-turb">3</span>)</button>
-          <button type="button" class="flt-btn flt-abort" data-filter="ABORT" aria-pressed="false">SHORT HOP (<span id="cnt-abort">2</span>)</button>
-          <button type="button" class="flt-btn flt-silence" data-filter="SILENCE" aria-pressed="false">SILENCE (<span id="cnt-silence">1</span>)</button>
+        <div class="filter-group" id="status-filters" role="toolbar" aria-label="Filter moments by type">
+          <button type="button" class="flt-btn is-active" data-filter="ALL" aria-pressed="true">All (<span id="cnt-all">11</span>)</button>
+          <button type="button" class="flt-btn flt-land" data-filter="LANDING" aria-pressed="false">Shipped (<span id="cnt-land">5</span>)</button>
+          <button type="button" class="flt-btn flt-turb" data-filter="TURBULENCE" aria-pressed="false">Big Weeks (<span id="cnt-turb">3</span>)</button>
+          <button type="button" class="flt-btn flt-abort" data-filter="ABORT" aria-pressed="false">Quick / Dropped (<span id="cnt-abort">2</span>)</button>
+          <button type="button" class="flt-btn flt-silence" data-filter="SILENCE" aria-pressed="false">Break (<span id="cnt-silence">1</span>)</button>
         </div>
         <div class="filter-meta">
-          <button type="button" class="clear-month" id="clear-month-filter" hidden>Clear month filter &times;</button>
-          <span class="kbd-hint">Keys: <code>J</code> / <code>K</code> navigate &middot; <code>Enter</code> inspect</span>
+          <button type="button" class="clear-month" id="clear-month-filter" hidden>Clear month &times;</button>
+          <span class="kbd-hint">Click any card to read the story</span>
         </div>
       </div>
 
@@ -309,52 +316,51 @@
     </section>
 
     <!-- ==========================================================
-         03 / RADIO TRANSMISSIONS — All 2026 DEV.to Posts (@ansujkm)
+         03 / ALL 8 DEV.TO BLOG POSTS
          ========================================================== -->
     <section class="section section-alt" id="comms" aria-labelledby="comms-heading">
       <div class="section-head">
-        <div class="section-index">03 / RADIO LOG</div>
+        <div class="section-index">03 / BLOG POSTS</div>
         <div class="section-title-block">
-          <h2 id="comms-heading" class="display-lg">ALL 2026<br />DEV TRANSMISSIONS</h2>
+          <h2 id="comms-heading" class="display-lg">ALL 8 ARTICLES<br />I WROTE IN 2026</h2>
           <p class="section-sub" id="comms-subtitle">
-            Every published 2026 article from <a class="inline-ext" href="https://dev.to/ansujkm" target="_blank" rel="noopener noreferrer">dev.to/ansujkm</a>
-            &mdash; permanently stamped <code>TX-01</code> (Feb) through <code>TX-08</code> (Dec). Sort freely without scrambling the log IDs.
+            Every post published on <a class="inline-ext" href="https://dev.to/ansujkm" target="_blank" rel="noopener noreferrer">dev.to/ansujkm</a>
+            in 2026. Click any title to read it, or jump straight to that month on the chart.
           </p>
         </div>
       </div>
 
-      <div class="comms-summary" aria-label="DEV.to 2026 transmission stats">
-        <div><span>HANDLE</span><strong id="comms-handle">@ansujkm</strong></div>
-        <div><span>TRANSMISSIONS</span><strong id="comms-count">08</strong></div>
-        <div><span>TOTAL READ TIME</span><strong id="comms-minutes">52M</strong></div>
+      <div class="comms-summary" aria-label="DEV.to 2026 summary">
+        <div><span>DEV HANDLE</span><strong id="comms-handle">@ansujkm</strong></div>
+        <div><span>POSTS</span><strong id="comms-count">08</strong></div>
+        <div><span>READ TIME</span><strong id="comms-minutes">52m</strong></div>
         <div><span>REACTIONS</span><strong id="comms-reactions">14</strong></div>
         <div><span>COMMENTS</span><strong id="comms-comments">19</strong></div>
       </div>
 
       <div class="filter-bar">
-        <div class="filter-group" id="comms-sort" role="toolbar" aria-label="Sort DEV.to posts">
-          <button type="button" class="flt-btn is-active" data-sort="NEWEST" aria-pressed="true">NEWEST FIRST</button>
-          <button type="button" class="flt-btn" data-sort="OLDEST" aria-pressed="false">CHRONOLOGICAL</button>
-          <button type="button" class="flt-btn" data-sort="ENGAGED" aria-pressed="false">MOST ENGAGED</button>
+        <div class="filter-group" id="comms-sort" role="toolbar" aria-label="Sort blog posts">
+          <button type="button" class="flt-btn is-active" data-sort="NEWEST" aria-pressed="true">Newest First</button>
+          <button type="button" class="flt-btn" data-sort="OLDEST" aria-pressed="false">Oldest First</button>
+          <button type="button" class="flt-btn" data-sort="ENGAGED" aria-pressed="false">Most Discussed</button>
         </div>
-        <span class="mono-dim">ACARS LOG &middot; FIXED TX-01&ndash;TX-08 IDS</span>
+        <span class="mono-dim">Post #1 (Feb) &rarr; Post #8 (Dec)</span>
       </div>
 
       <ul class="comms-list" id="comms-list"></ul>
     </section>
 
     <!-- ==========================================================
-         04 / SNOWFLAKE ANALYTICS LAB — Real Commits + Real GH Archive
+         04 / DATA PROOF — Plain-English Insights FIRST, SQL Second!
          ========================================================== -->
     <section class="section section-dark" id="snowflake-lab" aria-labelledby="sf-heading">
       <div class="section-head">
-        <div class="section-index index-dark">04 / SNOWFLAKE LAB</div>
+        <div class="section-index index-dark">04 / DATA PROOF</div>
         <div class="section-title-block">
-          <h2 id="sf-heading" class="display-lg">BLACK BOX<br />VS. THE FLEET</h2>
+          <h2 id="sf-heading" class="display-lg">3 SURPRISES<br />SNOWFLAKE FOUND</h2>
           <p class="section-sub sub-dark">
-            Built on real Snowflake Enterprise features (<code>snowflake/01&ndash;05.sql</code>):
-            <code>TIMESTAMP_TZ</code> IST conversion, <code>VARIANT</code> JSON from <strong>data.gharchive.org</strong>,
-            Dynamic Tables DAG, <code>ASOF JOIN</code>, <code>MATCH_RECOGNIZE</code> regimes, Zero-Copy Clone, and 90-day Time Travel rescue of <code>ANSUJKMEHER/backup</code>.
+            I loaded all <strong>611 real commits</strong>, <strong>8 blog posts</strong>, and <strong>46 repos</strong> into
+            <strong>Snowflake</strong> to double-check my own assumptions. Here is what the data proved — and you can inspect every real query right below.
           </p>
         </div>
       </div>
@@ -362,42 +368,65 @@
       <div class="sf-status-bar">
         <div class="sf-badge is-live" id="sf-mode-badge">
           <span class="sf-dot" aria-hidden="true"></span>
-          <span id="sf-mode-text">SNOWFLAKE v1 VERIFIED · v2 REAL-COMMIT PIPELINE READY</span>
+          <span id="sf-mode-text">VERIFIED ON SNOWFLAKE (7 REAL QUERY IDS)</span>
         </div>
         <div class="sf-meta">
-          <span>DB: <code id="sf-db">BLACKBOX_2026.TELEMETRY</code></span>
-          <span>RETENTION: <code>90 DAYS</code></span>
+          <span>Database: <code id="sf-db">BLACKBOX_2026.TELEMETRY</code></span>
+          <span>Backup window: <code>90 days</code></span>
         </div>
       </div>
 
+      <!-- 3 Big Human Takeaways BEFORE Showing Any SQL! -->
+      <div class="insight-cards" aria-label="Key Snowflake discoveries">
+        <article class="insight-card">
+          <div class="ic-k">SURPRISE 01 · TIMEZONE</div>
+          <div class="ic-num">5.3% &rarr; 24.1%</div>
+          <p>GitHub logs in UTC, making me look like a daytime coder. Converting to <strong>India time (IST)</strong> revealed nearly <strong>5&times; more late-night commits</strong> (after 10 PM).</p>
+        </article>
+        <article class="insight-card">
+          <div class="ic-k">SURPRISE 02 · FAKE GAP</div>
+          <div class="ic-num">30 Commits</div>
+          <p>Repo dates made April look completely dead. Checking real commit logs proved I actually pushed <strong>30 commits in April</strong> — over half past 10 PM IST.</p>
+        </article>
+        <article class="insight-card">
+          <div class="ic-k">SURPRISE 03 · REAL BREAK</div>
+          <div class="ic-num">21 Days</div>
+          <p>My real longest pause was <strong>May 2 to May 24</strong>. And July — not October — was my true peak month with <strong>148 commits &amp; posts</strong>.</p>
+        </article>
+      </div>
+
       <div class="cohort-disclosure" id="cohort-disclosure">
-        <strong>REAL PUBLIC COHORT:</strong> Loading cohort metadata...
+        Loading real public GitHub benchmark details...
       </div>
 
       <div class="fleet-panel">
         <div class="fleet-head">
-          <span>REAL 2026 METRICS &amp; GH ARCHIVE BENCHMARK</span>
-          <span class="mono-dim">ZERO SYNTHETIC MEDIANS</span>
+          <span>MY 2026 NUMBERS AT A GLANCE</span>
+          <span class="mono-dim">NO FAKE AVERAGES</span>
         </div>
         <div class="fleet-bars" id="fleet-bars"></div>
       </div>
 
+      <div class="sql-lab-intro">
+        <strong>Want to check the math?</strong> Pick a tab below to see the exact Snowflake SQL query I ran and its verified Query ID:
+      </div>
+
       <div class="sql-lab">
-        <div class="sql-tabs" role="tablist" aria-label="Snowflake diagnostic queries" id="sql-tabs">
+        <div class="sql-tabs" role="tablist" aria-label="Snowflake SQL queries" id="sql-tabs">
           <button type="button" role="tab" id="sqltab-tt" aria-controls="sql-panel" class="sql-tab is-active" data-query="time_travel" aria-selected="true" tabindex="0">
-            <span class="qt-num">Q01</span><span>Time Travel Rescue</span>
+            <span class="qt-num">01</span><span>Undo a Delete</span>
           </button>
           <button type="button" role="tab" id="sqltab-asof" aria-controls="sql-panel" class="sql-tab" data-query="asof_altitude" aria-selected="false" tabindex="-1">
-            <span class="qt-num">Q02</span><span>12-Mo IST Rollup</span>
+            <span class="qt-num">02</span><span>All 12 Months</span>
           </button>
           <button type="button" role="tab" id="sqltab-turb" aria-controls="sql-panel" class="sql-tab" data-query="turbulence_peak" aria-selected="false" tabindex="-1">
-            <span class="qt-num">Q03</span><span>Quarter Peaks</span>
+            <span class="qt-num">03</span><span>Busiest Quarters</span>
           </button>
           <button type="button" role="tab" id="sqltab-gap" aria-controls="sql-panel" class="sql-tab" data-query="silence_gap" aria-selected="false" tabindex="-1">
-            <span class="qt-num">Q04</span><span>Real Silence Gaps</span>
+            <span class="qt-num">04</span><span>Quiet Breaks</span>
           </button>
           <button type="button" role="tab" id="sqltab-mr" aria-controls="sql-panel" class="sql-tab" data-query="regimes" aria-selected="false" tabindex="-1">
-            <span class="qt-num">Q05</span><span>MATCH_RECOGNIZE</span>
+            <span class="qt-num">05</span><span>Streaks &amp; Pauses</span>
           </button>
         </div>
 
@@ -415,16 +444,16 @@
     </section>
 
     <!-- ==========================================================
-         05 / LIVE GITHUB ANALYZER & DOWNLOADABLE BOARDING PASS
+         05 / MAKE YOUR OWN 2026 TICKET
          ========================================================== -->
     <section class="section" id="boarding-pass" aria-labelledby="bp-heading">
       <div class="section-head">
-        <div class="section-index">05 / YOUR 2026 FLIGHT</div>
+        <div class="section-index">05 / YOUR TICKET</div>
         <div class="section-title-block">
-          <h2 id="bp-heading" class="display-lg">PRINT YOUR OWN<br />BOARDING PASS</h2>
+          <h2 id="bp-heading" class="display-lg">MAKE YOUR OWN<br />2026 TICKET</h2>
           <p class="section-sub">
-            Enter any public GitHub username to compute a real 2026 flight card in your browser
-            (no login, no keys). Download the high-res PNG &mdash; or load your flight straight into the Black Box above.
+            Type any public GitHub username below to see their 2026 year as a downloadable PNG ticket.
+            No sign-in needed — everything runs right in your browser.
           </p>
         </div>
       </div>
@@ -434,8 +463,8 @@
           <label for="gh-input" class="gh-label">GITHUB USERNAME</label>
           <div class="gh-input-row">
             <span class="gh-prefix" aria-hidden="true">@</span>
-            <input id="gh-input" name="username" type="text" autocomplete="username" spellcheck="false" placeholder="e.g. torvalds or your-handle" maxlength="39" required />
-            <button type="submit" class="btn-primary btn-compact" id="gh-submit">PULL FLIGHT LOG</button>
+            <input id="gh-input" name="username" type="text" autocomplete="username" spellcheck="false" placeholder="e.g. torvalds or your-username" maxlength="39" required />
+            <button type="submit" class="btn-primary btn-compact" id="gh-submit">CREATE TICKET</button>
           </div>
           <div class="gh-helpers">
             <button type="button" class="gh-preset" data-preset="torvalds">Try @torvalds</button>
@@ -448,20 +477,19 @@
 
       <div class="bp-stage">
         <div class="bp-canvas-wrap">
-          <canvas id="boarding-pass-canvas" width="1600" height="620" aria-label="2026 flight boarding pass preview"></canvas>
+          <canvas id="boarding-pass-canvas" width="1600" height="620" aria-label="2026 ticket preview"></canvas>
         </div>
-        <div class="bp-mobile-summary" id="bp-mobile-summary" aria-label="Compact boarding pass summary"></div>
+        <div class="bp-mobile-summary" id="bp-mobile-summary" aria-label="Ticket numbers"></div>
 
         <div class="bp-actions">
-          <button type="button" class="btn-primary" id="bp-download">DOWNLOAD PNG PASS (1600&times;620)</button>
-          <button type="button" class="btn-ghost" id="bp-load-main" disabled>LOAD INTO BLACK BOX ABOVE &uarr;</button>
+          <button type="button" class="btn-primary" id="bp-download">DOWNLOAD PNG TICKET</button>
+          <button type="button" class="btn-ghost" id="bp-load-main" disabled>SHOW MY YEAR ON THIS PAGE &uarr;</button>
           <button type="button" class="btn-ghost" id="bp-share" hidden>COPY SHARE LINK</button>
-          <button type="button" class="btn-ghost" id="bp-reset" hidden>RESET TO @ANSUJKMEHER</button>
+          <button type="button" class="btn-ghost" id="bp-reset" hidden>BACK TO @ANSUJKMEHER</button>
         </div>
 
         <p class="bp-note" id="bp-summary-note">
-          Bottom black MRZ stripe encodes the real text summary; the stub matrix is a deterministic visual hash stamp.
-          Rendered 100% locally on HTML5 Canvas &mdash; zero watermarks, zero uploads.
+          Generated right inside your browser — nothing gets uploaded or stored.
         </p>
       </div>
     </section>
@@ -472,97 +500,97 @@
       <div>
         <div class="footer-brand">BLACK BOX 2026</div>
         <p class="footer-desc">
-          Built by @ANSUJKMEHER (@ansujkm on DEV) for the DEV New Year Challenge &mdash; <em>Build Your 2026 Archive</em>.
-          Zero runtime dependencies, zero tracking, zero login walls.
+          Made by @ANSUJKMEHER (@ansujkm on DEV) for the DEV New Year Challenge.
+          Built to be honest, fast, and easy to explore.
         </p>
       </div>
       <div class="footer-col">
-        <div class="footer-k">VERIFIED DATA SOURCES</div>
+        <div class="footer-k">REAL DATA USED</div>
         <ul>
-          <li>611 real GitHub commits (46 repos)</li>
-          <li>8 real DEV.to articles (<code>@ansujkm</code>)</li>
-          <li>365,524 real GH Archive events</li>
-          <li>Snowflake Enterprise (<code>snowflake/</code>)</li>
+          <li>611 GitHub commits (46 repos)</li>
+          <li>8 DEV.to blog posts (<code>@ansujkm</code>)</li>
+          <li>365,524 public GH Archive events</li>
+          <li>7 verified Snowflake queries</li>
         </ul>
       </div>
       <div class="footer-col">
-        <div class="footer-k">AVIONICS SHORTCUTS</div>
+        <div class="footer-k">KEYBOARD SHORTCUTS</div>
         <ul>
-          <li><code>U</code> Seal / Unseal Latch · <code>P</code> Play Tape</li>
-          <li><code>1</code>&ndash;<code>5</code> Jump Sections · <code>?</code> Help</li>
-          <li><code>J</code> / <code>K</code> Step Strips · <code>Enter</code> Open</li>
-          <li><code>&larr;</code>/<code>&rarr;</code> Tabs · <code>Esc</code> Close · <code>M</code> SFX</li>
+          <li><code>U</code> Open / close box · <code>P</code> Auto-play</li>
+          <li><code>1</code>&ndash;<code>5</code> Jump sections · <code>?</code> Help</li>
+          <li><code>J</code> / <code>K</code> Next / prev story</li>
+          <li><code>Esc</code> Close panel · <code>M</code> Sound</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>FED-STD-595 #12197 &middot; INTERNATIONAL ORANGE ARCHIVAL SYSTEM</span>
-      <span>HONEST LOGS ONLY &middot; 2026 &rarr; 2027</span>
+      <span>INSPIRED BY REAL ORANGE FLIGHT RECORDERS</span>
+      <span>2026 &rarr; 2027</span>
     </div>
   </footer>
 
-  <!-- CVR Transcript Drawer -->
+  <!-- Plain-English Story Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="cvr-drawer" id="cvr-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
     <div class="drawer-top">
       <div class="drawer-badges">
-        <span class="strip-type-badge" id="drawer-badge">LANDING</span>
-        <span class="mono-dim" id="drawer-id">INC-001 · 2026-02-01</span>
+        <span class="strip-type-badge" id="drawer-badge">SHIPPED</span>
+        <span class="mono-dim" id="drawer-id">2026-02-01</span>
       </div>
-      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close transcript drawer (Key Esc)">ESC &times;</button>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close story (Esc)">Close &times;</button>
     </div>
 
     <div class="drawer-body">
-      <h3 class="drawer-title" id="drawer-title">Incident Title</h3>
+      <h3 class="drawer-title" id="drawer-title">Story Title</h3>
       <div class="drawer-meta-grid">
-        <div><span>CALLSIGN</span><strong id="dr-callsign">-</strong></div>
-        <div><span>ROUTE</span><strong id="dr-route">-</strong></div>
-        <div><span>FLIGHT LVL</span><strong id="dr-fl">-</strong></div>
-        <div><span>SQUAWK</span><strong id="dr-squawk">-</strong></div>
+        <div><span>PROJECT</span><strong id="dr-callsign">-</strong></div>
+        <div><span>PATH</span><strong id="dr-route">-</strong></div>
+        <div><span>MONTH ACTIVITY</span><strong id="dr-fl">-</strong></div>
+        <div><span>STATUS</span><strong id="dr-squawk">-</strong></div>
       </div>
 
       <div class="drawer-links" id="dr-links" hidden></div>
 
       <div class="drawer-block">
-        <div class="block-k">TELEMETRY READOUT</div>
+        <div class="block-k">QUICK FACTS</div>
         <p class="mono-line" id="dr-telemetry">-</p>
       </div>
 
       <div class="drawer-block">
-        <div class="block-k">COCKPIT VOICE RECORDER TRANSCRIPT</div>
+        <div class="block-k">TIMELINE OF WHAT HAPPENED</div>
         <ol class="cvr-lines" id="dr-transcript"></ol>
       </div>
 
       <div class="drawer-block reflection-box">
-        <div class="block-k">PILOT DEBRIEF</div>
+        <div class="block-k">MY HONEST TAKEAWAY</div>
         <p class="reflection-text" id="dr-reflection">-</p>
         <div class="lesson-row">
-          <span class="lesson-k">LOGGED LESSON</span>
+          <span class="lesson-k">LESSON</span>
           <span id="dr-lesson">-</span>
         </div>
       </div>
 
       <div class="drawer-nav">
-        <button type="button" class="btn-ghost btn-compact" id="dr-prev">&larr; Prev (K)</button>
-        <button type="button" class="btn-ghost btn-compact" id="dr-next">Next (J) &rarr;</button>
+        <button type="button" class="btn-ghost btn-compact" id="dr-prev">&larr; Previous</button>
+        <button type="button" class="btn-ghost btn-compact" id="dr-next">Next &rarr;</button>
       </div>
     </div>
   </aside>
 
-  <!-- Keyboard Shortcuts Placard Modal (?) -->
+  <!-- Keyboard Shortcuts Modal (?) -->
   <div class="kbd-modal" id="kbd-modal" role="dialog" aria-modal="true" aria-labelledby="kbd-title" hidden>
-    <h3 id="kbd-title">AVIONICS SHORTCUTS</h3>
+    <h3 id="kbd-title">KEYBOARD SHORTCUTS</h3>
     <div class="kbd-grid">
-      <kbd>U</kbd><span>Lift / close recorder safety latch</span>
-      <kbd>P</kbd><span>Play / pause 12-month tape scrub</span>
-      <kbd>1–5</kbd><span>Jump directly to sections 01–05</span>
-      <kbd>J / K</kbd><span>Step next / previous flight strip</span>
-      <kbd>Enter</kbd><span>Open focused strip voice transcript</span>
-      <kbd>&larr; / &rarr;</kbd><span>Move across month or SQL tabs</span>
-      <kbd>M</kbd><span>Toggle subtle mechanical sound FX</span>
-      <kbd>Esc</kbd><span>Close drawer or shortcut placard</span>
+      <kbd>U</kbd><span>Open / close the orange box</span>
+      <kbd>P</kbd><span>Auto-play / pause the 12-month chart</span>
+      <kbd>1–5</kbd><span>Jump to sections 01–05</span>
+      <kbd>J / K</kbd><span>Move to next / previous story</span>
+      <kbd>Enter</kbd><span>Open focused story</span>
+      <kbd>&larr; / &rarr;</kbd><span>Switch month or SQL tab</span>
+      <kbd>M</kbd><span>Turn click sounds on / off</span>
+      <kbd>Esc</kbd><span>Close popup</span>
     </div>
-    <button type="button" class="btn-primary btn-compact" id="kbd-close" style="margin-top:16px;width:100%;">CLOSE (ESC)</button>
+    <button type="button" class="btn-primary btn-compact" id="kbd-close" style="margin-top:16px;width:100%;">CLOSE</button>
   </div>
 
   <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>

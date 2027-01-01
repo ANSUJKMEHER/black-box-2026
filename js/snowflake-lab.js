@@ -17,7 +17,7 @@ function buildQueries(archive) {
     time_travel: {
       file: 'snowflake/03_time_travel_rescue.sql',
       qidKey: 'time_travel_rescue',
-      title: 'Time Travel Rescue (90-Day Retention)',
+      title: 'Undo a Delete (Snowflake Time Travel)',
       sql: `-- Enterprise 90-day Time Travel on TELEMETRY.REPO_LIFECYCLE
 DELETE FROM BLACKBOX_2026.TELEMETRY.REPO_LIFECYCLE
  WHERE REPO_ID = '${targetRepo}';
@@ -37,7 +37,7 @@ SELECT REPO_ID, STATUS, LIFESPAN_DAYS, COMMITS, LAST_NOTE
     asof_altitude: {
       file: 'snowflake/02_transform_metrics.sql',
       qidKey: 'asof_altitude',
-      title: 'All 12 Months — Real Commits + IST Timezone',
+      title: 'All 12 Months in India Time (IST)',
       sql: `-- Convert real UTC commits to IST right inside Snowflake SQL
 SELECT TO_CHAR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS), 'MON') AS month_lbl,
        DATE_TRUNC('month', CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS)) AS month_start,
@@ -53,7 +53,7 @@ SELECT TO_CHAR(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS), 'MON') AS month_lbl,
     turbulence_peak: {
       file: 'snowflake/02_transform_metrics.sql',
       qidKey: 'turbulence_peak',
-      title: 'Peak Activity Quarter Winners (QUALIFY)',
+      title: 'Busiest Month of Each Quarter',
       sql: `-- Isolate the highest-turbulence month inside each quarter
 SELECT quarter_lbl,
        month_lbl,
@@ -70,7 +70,7 @@ QUALIFY ROW_NUMBER() OVER (
     silence_gap: {
       file: 'snowflake/04_fleet_benchmark.sql',
       qidKey: 'silence_gaps',
-      title: 'Real Radio Silence Gaps (LAG Window)',
+      title: 'Real Quiet Breaks (7+ Days Off)',
       sql: `-- Deduplicate active dates BEFORE LAG() (avoids -1 bogus diffs!)
 WITH active_days AS (
   SELECT DISTINCT TO_DATE(CONVERT_TIMEZONE('Asia/Kolkata', EVENT_TS)) AS d
@@ -92,7 +92,7 @@ SELECT gap_start, gap_end, silent_days
     regimes: {
       file: 'snowflake/05_match_recognize_and_clone.sql',
       qidKey: 'match_recognize',
-      title: 'Flight Regimes (MATCH_RECOGNIZE — Card-Free!)',
+      title: 'Streaks & Pauses (Pattern Matching)',
       sql: `-- Detect real SPRINT / STALL / RECOVERY regimes in pure Snowflake SQL
 -- (Optional Cortex AI script lives separately in snowflake/optional_cortex.sql)
 SELECT *
@@ -178,7 +178,7 @@ export function renderSnowflakeMeta(archive) {
   if (badge) badge.classList.toggle('is-live', isLive);
   if (text) {
     text.textContent = isLive
-      ? `VERIFIED LIVE SNOWFLAKE ENTERPRISE (${liveCount} / 7 REAL V2 QUERY IDS)`
+      ? `VERIFIED ON SNOWFLAKE (${liveCount} REAL QUERY IDS)`
       : 'LOCAL BROWSER PREVIEW — SQL READY FOR SNOWFLAKE';
   }
 }
