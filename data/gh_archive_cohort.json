@@ -1,0 +1,73 @@
+{
+  "source": "data.gharchive.org (public hourly GitHub event archive)",
+  "slices": [
+    {
+      "hour_utc": "2026-02-01-2",
+      "label": "HealthGuardAI launch hour",
+      "events": 147592,
+      "repo_creations": 0,
+      "push_events": 103927,
+      "variant_rows_exported": 2000
+    },
+    {
+      "hour_utc": "2026-07-12-10",
+      "label": "Commit-Confession launch day",
+      "events": 170889,
+      "repo_creations": 0,
+      "push_events": 164916,
+      "variant_rows_exported": 2000
+    },
+    {
+      "hour_utc": "2026-10-22-14",
+      "label": "Napper launch hour",
+      "events": 47043,
+      "repo_creations": 0,
+      "push_events": 37446,
+      "variant_rows_exported": 2000
+    }
+  ],
+  "total_real_events": 365524,
+  "unique_actors": 85146,
+  "unique_repo_creators": 0,
+  "bot_actors": 854,
+  "total_repo_creations": 0,
+  "total_push_events": 306289,
+  "median_commits_per_push": 0,
+  "avg_commits_per_push": 0.0,
+  "top_event_types": [
+    [
+      "PushEvent",
+      306289
+    ],
+    [
+      "CreateEvent",
+      18338
+    ],
+    [
+      "PullRequestEvent",
+      15516
+    ],
+    [
+      "DeleteEvent",
+      6895
+    ],
+    [
+      "IssueCommentEvent",
+      4639
+    ],
+    [
+      "WatchEvent",
+      3802
+    ],
+    [
+      "IssuesEvent",
+      3419
+    ],
+    [
+      "PullRequestReviewEvent",
+      2474
+    ]
+  ],
+  "variant_jsonl_gz": "gh_archive_variant_sample.jsonl.gz",
+  "variant_rows": 6000
+}

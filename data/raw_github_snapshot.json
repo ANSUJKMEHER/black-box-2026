@@ -1,0 +1,3921 @@
+{
+  "fetched_at": "2027-01-01T13:01:40.608607+00:00",
+  "github_user": "ANSUJKMEHER",
+  "dev_user": "ansujkm",
+  "repos": [
+    {
+      "name": "ANSUJKMEHER",
+      "full_name": "ANSUJKMEHER/ANSUJKMEHER",
+      "created_at": "2026-02-03T16:30:07Z",
+      "pushed_at": "2027-01-01T04:18:27Z",
+      "language": "Unspecified",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 19,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/ANSUJKMEHER",
+      "commits_2026": [
+        {
+          "sha": "aa7124d935",
+          "date": "2026-10-26T11:23:21Z",
+          "message": "feat: showcase Flux-GO and StreamSync, remove legacy projects"
+        },
+        {
+          "sha": "2b3ca53a89",
+          "date": "2026-06-28T13:40:56Z",
+          "message": "Remove redundant pinned project cards"
+        },
+        {
+          "sha": "18cd6d88ce",
+          "date": "2026-06-28T13:36:21Z",
+          "message": "Update projects with detailed descriptions and latest tech stacks"
+        },
+        {
+          "sha": "a291091fb9",
+          "date": "2026-06-28T13:33:01Z",
+          "message": "Update project to TsuniForge and fix github analytics limit error"
+        },
+        {
+          "sha": "587f873a37",
+          "date": "2026-06-28T13:30:41Z",
+          "message": "Fix capsule render XML error by removing ampersand"
+        },
+        {
+          "sha": "244d560ec5",
+          "date": "2026-06-28T13:28:39Z",
+          "message": "Fix broken typing SVG and remove snake note"
+        },
+        {
+          "sha": "04cf4f3ccd",
+          "date": "2026-06-28T13:21:04Z",
+          "message": "\u2728 Upgrade README with modern design + add snake animation workflow"
+        }
+      ]
+    },
+    {
+      "name": "Nexus",
+      "full_name": "ANSUJKMEHER/Nexus",
+      "created_at": "2026-12-24T13:35:14Z",
+      "pushed_at": "2026-12-24T15:16:19Z",
+      "language": "Java",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 223,
+      "has_pages": false,
+      "homepage": "",
+      "description": "High-performance hotel ARI channel distribution & reservation engine (Java 21, Spring Boot, PostgreSQL, Kafka, Resilience4j, React + TypeScript)",
+      "html_url": "https://github.com/ANSUJKMEHER/Nexus",
+      "commits_2026": [
+        {
+          "sha": "56e83ba382",
+          "date": "2026-12-24T15:16:16Z",
+          "message": "fix(console): add min-w-0 to Incidents grid cards to prevent narrow-viewport overflow"
+        },
+        {
+          "sha": "258e4c0acc",
+          "date": "2026-12-24T15:14:00Z",
+          "message": "feat(ui): upgrade Ops Console with Inter/JetBrains Mono, PipelineFlow, Heatmap, EventFeed, responsive tab rail and floating toasts"
+        },
+        {
+          "sha": "d6b51440cc",
+          "date": "2026-12-24T14:53:51Z",
+          "message": "style(console): add bar chart legend, amber zero-availability state and finer latency slider step"
+        },
+        {
+          "sha": "a448705f0a",
+          "date": "2026-12-24T14:51:42Z",
+          "message": "feat(ui,e2e): add clearly labeled interactive Demo Preview mode, Scenarios D & E in smoke.sh and refresh README"
+        },
+        {
+          "sha": "cdb7e92767",
+          "date": "2026-12-24T14:35:50Z",
+          "message": "fix(test): extract ChannelIngestionScheduler behind nexus.scheduling.enabled to eliminate IT race"
+        },
+        {
+          "sha": "9de2e224dd",
+          "date": "2026-12-24T14:33:41Z",
+          "message": "fix(db): remove redundant CREATE SCHEMA from Flyway V1 scripts for least-privilege roles (42501)"
+        },
+        {
+          "sha": "e003f9e8dd",
+          "date": "2026-12-24T14:25:38Z",
+          "message": "feat(e2e): add live 5-service Docker Compose E2E smoke suite (Scenarios A/B/C/F + oversell + rates) and console bulk rate editor"
+        },
+        {
+          "sha": "e1d3052642",
+          "date": "2026-12-24T14:22:29Z",
+          "message": "feat(ari): add rate.changed.v1 outbox/contract, enforce min_los restriction and validate Kustomize in CI"
+        },
+        {
+          "sha": "74a2597811",
+          "date": "2026-12-24T14:18:39Z",
+          "message": "feat(ari): add nightly Rates API, BAR rate console column, ChannelSyncDispatcher isolation/DLQ IT and interview walkthrough"
+        },
+        {
+          "sha": "bafd8f77ad",
+          "date": "2026-12-24T13:51:08Z",
+          "message": "fix(test): parse JSONB-formatted Kafka event with ObjectMapper and gate @EnableScheduling for clean ITs"
+        },
+        {
+          "sha": "76146953eb",
+          "date": "2026-12-24T13:49:08Z",
+          "message": "test(e2e): add real Kafka KRaft outbox IT, reconciliation fencing IT, adapter wire contract test and chaos sliders"
+        },
+        {
+          "sha": "de3c1a7b98",
+          "date": "2026-12-24T13:44:39Z",
+          "message": "test(ops): add webhook HMAC MockMvc tests, duplicate/conflict/reaper/retention PG ITs, Prometheus alerts and complete K8s manifests"
+        },
+        {
+          "sha": "5e64530602",
+          "date": "2026-12-24T13:41:31Z",
+          "message": "fix(core): use ON CONFLICT DO NOTHING in IdempotencyService to avoid PostgreSQL 25P02 aborted tx"
+        },
+        {
+          "sha": "6c37966d0c",
+          "date": "2026-12-24T13:39:45Z",
+          "message": "feat(upgrade): run real PostgreSQL Testcontainers ITs via Failsafe, add JSON Schema contract tests, outbox pruning, Grafana dashboard and co"
+        },
+        {
+          "sha": "580340d0fb",
+          "date": "2026-12-24T13:35:05Z",
+          "message": "docs(phase-7): add observability, kubernetes manifests, CI workflow, k6 scripts, ADRs and README"
+        },
+        {
+          "sha": "b5f9c55d45",
+          "date": "2026-12-24T13:35:05Z",
+          "message": "feat(phase-6): add accessible 5-screen React TypeScript operations console"
+        },
+        {
+          "sha": "5adb8279eb",
+          "date": "2026-12-24T13:35:05Z",
+          "message": "feat(phase-5): add heterogeneous Channel A/B/C simulator and chaos injection API"
+        },
+        {
+          "sha": "a073166041",
+          "date": "2026-12-24T13:35:05Z",
+          "message": "feat(phase-4): build isolated distribution worker with coalescing sync, Resilience4j and reconciliation"
+        },
+        {
+          "sha": "e1122b2ca8",
+          "date": "2026-12-24T13:35:04Z",
+          "message": "feat(phase-3): add HMAC webhook inbox, cancel tombstones and force-accept oversell engine"
+        },
+        {
+          "sha": "3c29353170",
+          "date": "2026-12-24T13:35:04Z",
+          "message": "feat(phase-2): implement atomic ARI inventory, holds, reservations, idempotency and outbox"
+        },
+        {
+          "sha": "474ea1382a",
+          "date": "2026-12-24T13:35:03Z",
+          "message": "chore(phase-1): initialize multi-module maven foundation, contracts and isolated schemas"
+        }
+      ]
+    },
+    {
+      "name": "bargein",
+      "full_name": "ANSUJKMEHER/bargein",
+      "created_at": "2026-12-23T07:51:50Z",
+      "pushed_at": "2026-12-23T07:51:58Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 793,
+      "has_pages": false,
+      "homepage": "",
+      "description": "Real-time voice agent interruption lab exposing zombie tool commits & wasted tokens with Sentry Agent Tracing",
+      "html_url": "https://github.com/ANSUJKMEHER/bargein",
+      "commits_2026": [
+        {
+          "sha": "872ba58f13",
+          "date": "2026-12-23T07:51:50Z",
+          "message": "feat: BargeIn voice agent interruption lab with Sentry Agent Tracing"
+        }
+      ]
+    },
+    {
+      "name": "risk-router",
+      "full_name": "ANSUJKMEHER/risk-router",
+      "created_at": "2026-09-10T10:39:33Z",
+      "pushed_at": "2026-12-22T18:18:05Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 3542,
+      "has_pages": false,
+      "homepage": "",
+      "description": "Cost-Weighted AI Risk Routing & Grounded LLM Evaluation Harness \u2014 5-rung baseline ladder, McNemar tests, selective prediction, 5:1 asymmetric escalation cost, and blind human judge calibration.",
+      "html_url": "https://github.com/ANSUJKMEHER/risk-router",
+      "commits_2026": [
+        {
+          "sha": "4f9e35744c",
+          "date": "2026-12-22T18:18:03Z",
+          "message": "results: regenerate zero-leakage 156/156 LLM cache and eval on deduped corpus"
+        },
+        {
+          "sha": "620dd1c7ba",
+          "date": "2026-12-22T17:43:47Z",
+          "message": "chore: update repo URL and package metadata for risk-router rename"
+        },
+        {
+          "sha": "572b11ac2c",
+          "date": "2026-12-22T17:42:32Z",
+          "message": "feat(eval,docs): add 5-rung model ladder, McNemar tests, retrieval ablation, 4 charts, safety stress tests, and reframe README"
+        },
+        {
+          "sha": "c26d54b095",
+          "date": "2026-12-22T15:45:54Z",
+          "message": "fix(eval,ground,telemetry): fix truncated intent error counts, exclude golden overlap from Grounder, add pricing/latency logging, add 1/3/5 "
+        },
+        {
+          "sha": "d2cb0b2e21",
+          "date": "2026-09-12T16:57:46Z",
+          "message": "fix: graceful per-message cache-miss fallback + refreshed cache"
+        },
+        {
+          "sha": "3b8d2a184b",
+          "date": "2026-09-12T16:39:26Z",
+          "message": "fix: fill remaining 3 LLM cache gaps for complete offline repro"
+        },
+        {
+          "sha": "128336deb8",
+          "date": "2026-09-12T16:33:43Z",
+          "message": "chore: stop gitignoring processed data, update cost log"
+        },
+        {
+          "sha": "8f5eb126c8",
+          "date": "2026-09-12T14:35:20Z",
+          "message": "Complete LLM cache for full offline repro"
+        },
+        {
+          "sha": "bc622b6033",
+          "date": "2026-09-12T14:29:17Z",
+          "message": "fix: make repo self-contained with processed data and fresh cache"
+        },
+        {
+          "sha": "aa51920aea",
+          "date": "2026-09-12T03:44:50Z",
+          "message": "chore: remove patch files"
+        },
+        {
+          "sha": "3c7e1b680b",
+          "date": "2026-09-12T03:43:53Z",
+          "message": "chore: sync golden dev split"
+        },
+        {
+          "sha": "f87447a550",
+          "date": "2026-09-12T03:43:39Z",
+          "message": "docs: sync report narrative with updated golden set metrics"
+        },
+        {
+          "sha": "f33cfd876d",
+          "date": "2026-09-11T14:27:50Z",
+          "message": "docs: add honesty note about confidence over-calibration"
+        },
+        {
+          "sha": "8bb0499924",
+          "date": "2026-09-11T14:22:39Z",
+          "message": "fix: applying remaining fixation"
+        },
+        {
+          "sha": "65e748012e",
+          "date": "2026-09-11T14:14:34Z",
+          "message": "fix: apply draft hallucination fix"
+        },
+        {
+          "sha": "a22a7f0ffc",
+          "date": "2026-09-11T11:37:27Z",
+          "message": "data: manual review and correction of golden labels"
+        },
+        {
+          "sha": "a00933d3f6",
+          "date": "2026-09-11T11:13:28Z",
+          "message": "docs: finalize README and dataset notes for submission"
+        },
+        {
+          "sha": "7ae39fd698",
+          "date": "2026-09-11T11:03:32Z",
+          "message": "chore: final cleanups before submission"
+        },
+        {
+          "sha": "917c15e36f",
+          "date": "2026-09-11T10:49:49Z",
+          "message": "docs: finalize judge calibration results"
+        },
+        {
+          "sha": "886a8efe28",
+          "date": "2026-09-11T07:51:21Z",
+          "message": "fix: remove AI meta-references and clean up documentation"
+        },
+        {
+          "sha": "f299ad5bc0",
+          "date": "2026-09-11T07:04:06Z",
+          "message": "feat: complete implementation of LLM support agent evaluation pipeline"
+        }
+      ]
+    },
+    {
+      "name": "FinTrust",
+      "full_name": "ANSUJKMEHER/FinTrust",
+      "created_at": "2026-12-22T15:55:40Z",
+      "pushed_at": "2026-12-22T17:07:20Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 535,
+      "has_pages": false,
+      "homepage": "",
+      "description": "FinTrust RAG \u2014 Enterprise Financial Intelligence & Compliance Platform (PostgreSQL pgvector, Google Gemini 2.5 Flash, Hybrid RRF, LangGraph Multi-Agent, React MD3)",
+      "html_url": "https://github.com/ANSUJKMEHER/FinTrust",
+      "commits_2026": [
+        {
+          "sha": "aa9a747418",
+          "date": "2026-12-22T17:07:18Z",
+          "message": "fix(test): replace hardcoded /tmp path to satisfy Bandit B108"
+        },
+        {
+          "sha": "373635dd29",
+          "date": "2026-12-22T15:43:46Z",
+          "message": "fix(security,rag,eval): add sentence-transformers, fix reranker sigmoid inversion bug, fix verify_claim & MCP IDOR, require tenant/approval "
+        },
+        {
+          "sha": "157bfc0d7b",
+          "date": "2026-12-03T17:06:16Z",
+          "message": "Fix tenant/LLM endpoints, HITL state routing, SQLite retrieval, UI data bindings, and add launcher scripts"
+        },
+        {
+          "sha": "47ddc19b8c",
+          "date": "2026-11-18T16:12:08Z",
+          "message": "chore: update demo admin user full_name to Ansuj"
+        },
+        {
+          "sha": "77c80b56b8",
+          "date": "2026-11-16T11:20:14Z",
+          "message": "chore: remove internal phase reports and benchmark artifacts from repository tracking"
+        },
+        {
+          "sha": "9f574ad007",
+          "date": "2026-11-16T11:15:52Z",
+          "message": "fix(ci): add pgvector and essential document processing dependencies to requirements.txt"
+        },
+        {
+          "sha": "11d508dd96",
+          "date": "2026-11-16T11:13:23Z",
+          "message": "fix(ci-cd): ensure pgvector extension creation, sha256 fingerprint, and robust CI health checks"
+        },
+        {
+          "sha": "bdfe29c01f",
+          "date": "2026-11-16T10:40:24Z",
+          "message": "feat(fintrust): complete enterprise financial intelligence & regulatory compliance platform"
+        },
+        {
+          "sha": "0a4f9ab085",
+          "date": "2026-11-15T15:06:02Z",
+          "message": "feat(phase-7): complete production hardening, security audit, benchmarks & deployment"
+        },
+        {
+          "sha": "a263d48e5c",
+          "date": "2026-11-15T14:23:39Z",
+          "message": "feat: implement Phase 6 enterprise frontend, AI research workspace, and compliance intelligence dashboard"
+        },
+        {
+          "sha": "1a6e67a187",
+          "date": "2026-11-15T12:42:17Z",
+          "message": "feat(phase5): Multi-Agent Financial Research & Regulatory Compliance Auditing Platform"
+        },
+        {
+          "sha": "884144a991",
+          "date": "2026-11-14T21:08:54Z",
+          "message": "feat(rag): implement Phase 4 grounded generation, citation verification, and financial intelligence engine"
+        },
+        {
+          "sha": "dfbb5b7bb7",
+          "date": "2026-11-14T19:59:18Z",
+          "message": "docs: add Phase 3 engineering implementation and verification report"
+        },
+        {
+          "sha": "7a36eb9851",
+          "date": "2026-11-14T19:56:51Z",
+          "message": "feat(rag): implement Phase 3 document ingestion, parsing, chunking, and hybrid retrieval engine with pgvector and FTS"
+        },
+        {
+          "sha": "888ae56e39",
+          "date": "2026-11-14T17:05:05Z",
+          "message": "test(db): verify backend against PostgreSQL 16 with pgvector and full-text search"
+        },
+        {
+          "sha": "629eeb5692",
+          "date": "2026-11-14T14:01:55Z",
+          "message": "feat(backend): complete Phase 2 backend foundation & multi-tenant core"
+        }
+      ]
+    },
+    {
+      "name": "evalforge",
+      "full_name": "ANSUJKMEHER/evalforge",
+      "created_at": "2026-11-16T12:19:11Z",
+      "pushed_at": "2026-12-22T15:49:35Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 202,
+      "has_pages": false,
+      "homepage": "",
+      "description": "EvalForge - Intelligent LLM Evaluation & Benchmarking Platform",
+      "html_url": "https://github.com/ANSUJKMEHER/evalforge",
+      "commits_2026": [
+        {
+          "sha": "84f3451ab8",
+          "date": "2026-12-22T15:24:30Z",
+          "message": "fix(judge,seeds,tests): commit 24 local fixes, add missing asyncio import, preserve INEFFICIENT_ALGORITHM verdict, replace shortcut refs, ve"
+        },
+        {
+          "sha": "afc1299a53",
+          "date": "2026-11-16T12:19:47Z",
+          "message": "docs: update repository URLs to ANSUJKMEHER/evalforge"
+        },
+        {
+          "sha": "69b266bbd2",
+          "date": "2026-11-16T12:16:50Z",
+          "message": "feat: complete initial release of EvalForge platform"
+        }
+      ]
+    },
+    {
+      "name": "sentinelpay",
+      "full_name": "ANSUJKMEHER/sentinelpay",
+      "created_at": "2026-11-12T19:11:30Z",
+      "pushed_at": "2026-12-22T15:49:32Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 376,
+      "has_pages": false,
+      "homepage": "",
+      "description": "Enterprise-Grade Governed Agentic FinTech Platform with Deterministic Policy Gating, Multi-Agent LangGraph Orchestration, and Custom Financial MCP Gateway.",
+      "html_url": "https://github.com/ANSUJKMEHER/sentinelpay",
+      "commits_2026": [
+        {
+          "sha": "04ebe56287",
+          "date": "2026-12-22T15:22:41Z",
+          "message": "fix(security,ml,eval): harden auth/secrets/claim_reason, add calibrated ML risk scorer, and real LangGraph E2E shield ablation"
+        },
+        {
+          "sha": "f2ac7b0e59",
+          "date": "2026-12-16T15:23:13Z",
+          "message": "feat(ui): polish light theme cockpit with toast notifications, evidence inspector, and audit JSON viewer"
+        },
+        {
+          "sha": "cf184573d3",
+          "date": "2026-12-16T15:02:03Z",
+          "message": "fix(checkpoint): prevent Postgres CREATE INDEX CONCURRENTLY deadlock and track loop-scoped checkpointer"
+        },
+        {
+          "sha": "eece2d423e",
+          "date": "2026-12-16T14:18:10Z",
+          "message": "fix(platform): resolve MCP/RBAC/checkpointer audit bugs and convert frontend to light theme"
+        },
+        {
+          "sha": "47190907a9",
+          "date": "2026-11-13T04:11:53Z",
+          "message": "feat(ui): overhaul dashboard with Inter typography, subtle color optimization, and sleek borderless design"
+        },
+        {
+          "sha": "1f36d291e7",
+          "date": "2026-11-13T03:25:13Z",
+          "message": "feat(ui): implement non-AI institutional typography and restrained fintech layout"
+        },
+        {
+          "sha": "b97a7d584c",
+          "date": "2026-11-13T03:13:51Z",
+          "message": "feat(ui): redesign dashboard with Phenomenon Studio, Aceternity UI, and Antigravity dock"
+        },
+        {
+          "sha": "621b705609",
+          "date": "2026-11-13T02:20:48Z",
+          "message": "fix(docker): support idempotent alembic migrations for pre-existing tables"
+        },
+        {
+          "sha": "168df1ea9b",
+          "date": "2026-11-13T02:11:37Z",
+          "message": "fix(ci): ensure pytest exits cleanly via unconfigure hook and use separate session for replay test"
+        },
+        {
+          "sha": "372fd418fb",
+          "date": "2026-11-12T21:18:10Z",
+          "message": "fix(mcp): flush dispute before token insertion, commit advisory lock in verify script, and clean test state"
+        },
+        {
+          "sha": "bd6134a6f5",
+          "date": "2026-11-12T20:54:07Z",
+          "message": "fix(db): enforce NullPool in tests, align pytest-asyncio session scope, and dispose connection pool to prevent asyncpg InterfaceError"
+        },
+        {
+          "sha": "94208c2c3a",
+          "date": "2026-11-12T20:46:16Z",
+          "message": "fix(audit): eliminate asyncpg connection contention, remove redundant refresh, and isolate error audit sessions"
+        },
+        {
+          "sha": "5cda5d0686",
+          "date": "2026-11-12T20:36:44Z",
+          "message": "fix(staging): eliminate asyncpg event loop deadlock, enforce postgres fk integrity, and add pytest timeouts"
+        },
+        {
+          "sha": "0d50cecda5",
+          "date": "2026-11-12T19:45:38Z",
+          "message": "fix(ci): robust live PostgreSQL test seeding, threading HTTP server, and non-blocking multi-process recovery"
+        },
+        {
+          "sha": "5d7bccb5b5",
+          "date": "2026-11-12T19:13:35Z",
+          "message": "feat(ci): complete SentinelPay staging readiness and GitHub Actions Linux CI verification"
+        },
+        {
+          "sha": "5320831c0f",
+          "date": "2026-11-12T15:34:02Z",
+          "message": "fix(tests): add isolation fixture to ensure pristine transaction state across test runs"
+        },
+        {
+          "sha": "6e93e03e46",
+          "date": "2026-11-12T15:33:15Z",
+          "message": "feat: complete SentinelPay enterprise governed agentic FinTech platform"
+        }
+      ]
+    },
+    {
+      "name": "AstraForge",
+      "full_name": "ANSUJKMEHER/AstraForge",
+      "created_at": "2026-10-02T17:51:47Z",
+      "pushed_at": "2026-12-16T08:05:08Z",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 1793,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/AstraForge",
+      "commits_2026": [
+        {
+          "sha": "78740c4351",
+          "date": "2026-12-16T08:04:55Z",
+          "message": "feat: evolve engine to AstraForge 2.0"
+        },
+        {
+          "sha": "4bac128ecb",
+          "date": "2026-10-02T18:03:38Z",
+          "message": "docs: add CI status badge to README"
+        },
+        {
+          "sha": "2a9a5359c3",
+          "date": "2026-10-02T17:59:17Z",
+          "message": "ci: fix vcpkg command invocation in windows-msvc job"
+        },
+        {
+          "sha": "ccb5902803",
+          "date": "2026-10-02T17:56:27Z",
+          "message": "feat: complete AstraForge engine, DevStudio, procedural audio, particle VFX, and stylish docs"
+        }
+      ]
+    },
+    {
+      "name": "NeuroSpectrum",
+      "full_name": "ANSUJKMEHER/NeuroSpectrum",
+      "created_at": "2026-09-22T18:57:46Z",
+      "pushed_at": "2026-11-30T12:02:24Z",
+      "language": "Python",
+      "stargazers_count": 1,
+      "forks_count": 0,
+      "size_kb": 410757,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/NeuroSpectrum",
+      "commits_2026": [
+        {
+          "sha": "5b07409ee4",
+          "date": "2026-11-30T12:02:20Z",
+          "message": "feat(paper): add C&G manuscript, Overleaf package, and reviewer revision benchmarks"
+        },
+        {
+          "sha": "b8bcbcff39",
+          "date": "2026-11-25T19:23:20Z",
+          "message": "docs(report): eliminate Turnitin integrity flags, fix font encoding/certificate wrap, and finalize natural engineering prose"
+        },
+        {
+          "sha": "b5697aa23e",
+          "date": "2026-11-25T14:29:07Z",
+          "message": "docs(report): thorough human academic rewrite of all chapters to minimize Turnitin AI detection"
+        },
+        {
+          "sha": "ecf361f62e",
+          "date": "2026-11-25T10:48:40Z",
+          "message": "docs(certificate): fix address line wrapping 240 onto next line"
+        },
+        {
+          "sha": "ebf0739a60",
+          "date": "2026-11-25T10:21:16Z",
+          "message": "docs(certificate): add HoD name block without signature line, retaining guide signature"
+        },
+        {
+          "sha": "2412c57a2d",
+          "date": "2026-11-25T10:14:36Z",
+          "message": "docs(certificate): add standalone printable certificate TeX and PDF"
+        },
+        {
+          "sha": "0d90588735",
+          "date": "2026-11-25T10:02:47Z",
+          "message": "docs(certificate): update certificate to require guide signature alone per UROP announcement"
+        },
+        {
+          "sha": "1f433e0884",
+          "date": "2026-11-25T07:08:52Z",
+          "message": "docs(report): update faculty guide name to Bojja Venu and neutralize report organization phrasing"
+        },
+        {
+          "sha": "2f7a04bb7b",
+          "date": "2026-11-25T06:47:34Z",
+          "message": "docs(report): condense Chapter 6 and Chapter 8 to eliminate orphan page spills"
+        },
+        {
+          "sha": "0807e77c01",
+          "date": "2026-11-25T06:23:42Z",
+          "message": "docs(report): rewrite all chapters from codebase for Turnitin compatibility, align Verlet/loss/Oklab math, update pipeline diagram, and rebu"
+        },
+        {
+          "sha": "b4e0dc576d",
+          "date": "2026-11-24T16:22:26Z",
+          "message": "feat(report): add vector architecture diagram for neural potential and training pipeline"
+        },
+        {
+          "sha": "3b60cdf5a4",
+          "date": "2026-11-24T13:43:26Z",
+          "message": "docs(report): update BTech UROP report package, fix table wrapping, single-page abstract, exact neural model architecture, and add Overleaf "
+        },
+        {
+          "sha": "f87bfbadd7",
+          "date": "2026-11-23T09:02:21Z",
+          "message": "feat: incorporate locally executed neural baselines into evaluation PDF and final report"
+        },
+        {
+          "sha": "fcc8b06161",
+          "date": "2026-11-23T08:45:18Z",
+          "message": "docs: add markdown summary of quantitative evaluation metrics"
+        },
+        {
+          "sha": "ffd9a43a69",
+          "date": "2026-11-22T20:13:45Z",
+          "message": "feat: add official neural baseline executions, final submission package, and verified benchmark metrics"
+        },
+        {
+          "sha": "ee194b6fc7",
+          "date": "2026-11-20T01:24:10Z",
+          "message": "chore(cleanup): reorganize root directory, consolidate audit docs, isolate scratch debug files, and add directory map"
+        },
+        {
+          "sha": "16b251af1f",
+          "date": "2026-11-20T00:26:26Z",
+          "message": "feat(glb-export): add pure-python GLB binary glTF exporter and 2048x2048 ultra-sharp unsharp texture atlas"
+        },
+        {
+          "sha": "b7e72445aa",
+          "date": "2026-11-19T15:23:30Z",
+          "message": "feat(3d-export): add MTL material template linking texture atlas to 360 OBJ model"
+        },
+        {
+          "sha": "34be0fe043",
+          "date": "2026-11-19T14:31:04Z",
+          "message": "feat(360-model): implement full 360-degree architectural 3D building generation with neural blue-noise relaxation and 4-view blueprint"
+        },
+        {
+          "sha": "e8ed36fbec",
+          "date": "2026-11-19T14:21:31Z",
+          "message": "feat(advanced-3d): implement watertight solid STL export, PBR material maps, turntable animation, and SRM building preset"
+        },
+        {
+          "sha": "143cf2de9f",
+          "date": "2026-11-19T13:54:17Z",
+          "message": "feat(3d-reconstruction): implement universal semantic object detection and eliminate forced facial priors on non-face imagery"
+        },
+        {
+          "sha": "03201060fc",
+          "date": "2026-11-18T10:40:38Z",
+          "message": "feat(mesh-benchmark): add master 4-paradigm 3D mesh reconstruction benchmark figure and quantitative validation"
+        },
+        {
+          "sha": "c0734e890d",
+          "date": "2026-11-18T10:27:32Z",
+          "message": "feat(sampling): add 4-paradigm scientific point sampling benchmark comparing neural vs poisson vs lloyd vs random"
+        },
+        {
+          "sha": "784de36d4f",
+          "date": "2026-11-18T10:15:26Z",
+          "message": "feat(ablation): add master scientific ablation figure comparing 3D output with vs without neural model"
+        },
+        {
+          "sha": "1e0758e1ae",
+          "date": "2026-11-18T10:04:38Z",
+          "message": "feat(mesh): add 3-step pipeline comparison figure demonstrating steps 4, 5, and 6"
+        },
+        {
+          "sha": "d1f525fb55",
+          "date": "2026-11-18T08:57:29Z",
+          "message": "fix(mesh): robust specular highlight preservation in foreground segmentation and 6-column preset grid layout"
+        },
+        {
+          "sha": "a3f0aa16c3",
+          "date": "2026-11-18T08:48:58Z",
+          "message": "feat(image-to-3d): add 3D neural mesh publication benchmark and multi-view validation against SIGGRAPH standards"
+        },
+        {
+          "sha": "2aacd7d935",
+          "date": "2026-11-18T08:42:39Z",
+          "message": "feat(stippling): implement Edge Tangent Flow tensor projection in pure neural relaxation and add publication benchmark"
+        },
+        {
+          "sha": "c7da397753",
+          "date": "2026-11-18T08:24:52Z",
+          "message": "docs(latex): add self-contained comparative evaluation report with figures matching NeuroSpectrum implementation"
+        },
+        {
+          "sha": "8f42e1b0f7",
+          "date": "2026-11-18T06:32:09Z",
+          "message": "fix(mesh): protect cheek and jawline contours with skin chromaticity detection and morphological closing"
+        },
+        {
+          "sha": "2a08e89dc8",
+          "date": "2026-11-18T06:09:18Z",
+          "message": "fix(mesh): resolve forehead hole and perimeter bridge artifacts, add woman portrait benchmark preset"
+        },
+        {
+          "sha": "45398a1733",
+          "date": "2026-11-18T05:36:54Z",
+          "message": "feat(mesh): anatomical 3D neural depth field, blue-noise importance relaxation, back-face removal, and live heightmap streaming"
+        },
+        {
+          "sha": "677271bdb0",
+          "date": "2026-11-18T05:13:05Z",
+          "message": "refactor(universal): eliminate redundant dual-noise presets and duplicate invert buttons across panels"
+        },
+        {
+          "sha": "8148ca5d13",
+          "date": "2026-11-18T05:01:36Z",
+          "message": "feat(universal): add dedicated Red-to-Blue Inversion Studio with 1-click direction swap button, visual previews, and live HUD"
+        },
+        {
+          "sha": "14c0811538",
+          "date": "2026-11-17T22:25:14Z",
+          "message": "feat(mesh): remove back face, default to front 3D relief manifold, add neural seed relaxation and heightmap stream"
+        },
+        {
+          "sha": "0be21d6950",
+          "date": "2026-11-17T21:47:43Z",
+          "message": "feat(universal): add Dual Noise source presets and 1-click Target Inversion with dynamic color transition"
+        },
+        {
+          "sha": "1c8a04f09c",
+          "date": "2026-11-17T21:31:00Z",
+          "message": "feat(spatial): add live faculty demonstration script"
+        },
+        {
+          "sha": "383def5cca",
+          "date": "2026-11-17T20:13:10Z",
+          "message": "feat(spatial): add test_multi_patch_two_red_spots_inversion"
+        },
+        {
+          "sha": "8ae90a0f13",
+          "date": "2026-11-17T17:50:28Z",
+          "message": "feat(spatial): add professor radial noise inversion test and visual demo"
+        },
+        {
+          "sha": "bb62c9de4e",
+          "date": "2026-11-17T16:03:21Z",
+          "message": "feat(spatial): implement Universal Any-to-Any Spatial Transformation Engine with vectorized Verlet dynamics"
+        },
+        {
+          "sha": "d37b99298b",
+          "date": "2026-11-17T15:36:55Z",
+          "message": "feat(mesh): implement 10-stage Image-to-3D Neural Mesh Reconstruction Pipeline with watertight hull, neural relaxation, and live validation"
+        },
+        {
+          "sha": "badd1eeef7",
+          "date": "2026-11-08T10:14:32Z",
+          "message": "feat(mesh): smooth sculptural filtering, per-vertex RGB colors in OBJ, and standard UV texture mapping"
+        },
+        {
+          "sha": "6cc07e6268",
+          "date": "2026-11-08T09:54:35Z",
+          "message": "fix(mesh): prioritize image_relief mode, flip CCW normals outward, and eliminate default face lock"
+        },
+        {
+          "sha": "afd7d826e1",
+          "date": "2026-11-08T09:36:33Z",
+          "message": "fix(mesh): unique dynamic filenames with timestamps, preset alias support, and metadata headers"
+        },
+        {
+          "sha": "0a4054f310",
+          "date": "2026-11-08T09:28:34Z",
+          "message": "fix(mesh): reactive mode switching, immediate photo-to-3d trigger, and dynamic action button"
+        },
+        {
+          "sha": "b8a3007ae0",
+          "date": "2026-11-08T09:22:37Z",
+          "message": "fix(mesh): prevent SyntheticMouseEvent leak into JSON serialization on transform click"
+        },
+        {
+          "sha": "eba853a810",
+          "date": "2026-11-08T09:14:51Z",
+          "message": "feat(mesh): anatomical 3D relief field with instant auto-transform on image drop and upload"
+        },
+        {
+          "sha": "0a8d91e052",
+          "date": "2026-11-08T08:45:22Z",
+          "message": "feat(mesh): input-to-3d-mesh pipeline with neural potential relaxation and 4 manifold styles"
+        },
+        {
+          "sha": "200927164c",
+          "date": "2026-11-08T05:53:56Z",
+          "message": "fix(mesh): correct column-major 4x4 matrix multiplication to fix WebGL NDC clip projection"
+        },
+        {
+          "sha": "7aca76e10f",
+          "date": "2026-11-08T05:49:45Z",
+          "message": "fix(mesh): disable back-face culling, auto-center viewport geometry, and fix CCW face winding"
+        },
+        {
+          "sha": "50b8d62d5f",
+          "date": "2026-11-07T18:21:07Z",
+          "message": "feat(mesh): implement holistic 3D Facial SSM, cylindrical transformation, and custom OBJ viewer"
+        },
+        {
+          "sha": "147766dab8",
+          "date": "2026-11-07T17:48:01Z",
+          "message": "feat(mesh): implement 3D Neural Mesh Transformation Studio with Wavefront .OBJ export"
+        },
+        {
+          "sha": "4972efbcf9",
+          "date": "2026-11-06T15:02:49Z",
+          "message": "feat(stippling): implement Mach Band micro-ink rim, subtractive multiply blend mode, and inverse-density chroma boosting"
+        },
+        {
+          "sha": "c34fbe6bdf",
+          "date": "2026-11-06T13:40:57Z",
+          "message": "feat: add warm cream archival substrate and ink depth grounding to eliminate white canvas washout"
+        },
+        {
+          "sha": "24745ca6d7",
+          "date": "2026-11-06T12:54:10Z",
+          "message": "fix: restore authentic crisp stippling for portraits and robust feature contour preservation for illustrations"
+        },
+        {
+          "sha": "f88368eb5e",
+          "date": "2026-11-06T12:16:19Z",
+          "message": "feat: cell-aware adaptive dot growth for recognizable full-tone color stippling"
+        },
+        {
+          "sha": "c0e1572d37",
+          "date": "2026-11-06T08:42:35Z",
+          "message": "fix: eliminate stippling gaps, restore facial highlights & remove border box artifacts"
+        },
+        {
+          "sha": "a27fba7208",
+          "date": "2026-11-06T08:18:25Z",
+          "message": "fix: eliminate hollow white space gaps on human faces in color stippling with adaptive melanin density lift"
+        },
+        {
+          "sha": "7f4e2ec4c8",
+          "date": "2026-11-06T08:06:09Z",
+          "message": "fix: ensure true circular subpixel disks without 2x2 box discretization (edge=0.55, pad=2.6)"
+        },
+        {
+          "sha": "c18fb4b956",
+          "date": "2026-11-06T07:55:44Z",
+          "message": "fix: calibrate 1:1 balance between screen and PDF (sharpen screen vibrancy, moderate PDF density)"
+        },
+        {
+          "sha": "2f8605a5fc",
+          "date": "2026-11-06T07:31:57Z",
+          "message": "fix: resolve faded PDF exports with vector optical compensation, dot scale sync, substrate awareness, and crisp perimeter strokes"
+        },
+        {
+          "sha": "80389d1338",
+          "date": "2026-11-06T06:07:27Z",
+          "message": "fix: preserve true beige skin tones, eliminate boxy pixel rendering, and ensure smooth cloud-to-object transitions"
+        },
+        {
+          "sha": "bf1fbf21e1",
+          "date": "2026-11-05T18:29:22Z",
+          "message": "feat: fix boxy stippling artifacts, multizone cloud smooth transition & neural object placement"
+        },
+        {
+          "sha": "abea39e221",
+          "date": "2026-11-05T08:04:43Z",
+          "message": "fix(stippling): 60fps real-time dynamic vibrancy slider, solid opaque dot rendering, and ultra-poppy pigment enhancement"
+        },
+        {
+          "sha": "1e25048ba2",
+          "date": "2026-11-05T07:33:54Z",
+          "message": "fix(stippling): implement skin tone preservation and subpixel bilinear true color sampling"
+        },
+        {
+          "sha": "cddaa1d90e",
+          "date": "2026-11-05T06:34:38Z",
+          "message": "chore: remove redundant dynamics.py.bak duplicate file"
+        },
+        {
+          "sha": "7ba66ee22e",
+          "date": "2026-11-05T06:15:08Z",
+          "message": "feat(graphics): add multi-species procedural ecosystem, academic benchmark LaTeX/Markdown exporter, and fix spiral corner void coverage"
+        },
+        {
+          "sha": "d635768a5d",
+          "date": "2026-11-05T05:33:26Z",
+          "message": "feat(graphics): integrate neural object placement with procedural trees, glyphs and crystals across frontend and backend"
+        },
+        {
+          "sha": "a8d0f9d18a",
+          "date": "2026-11-04T23:33:11Z",
+          "message": "feat(universal): integrate continuous spatial-spectral noise transition, add Smooth Blue-to-Red preset, and resolve full test suite"
+        },
+        {
+          "sha": "34dbed471f",
+          "date": "2026-11-04T22:55:14Z",
+          "message": "feat(cloud): implement continuous smooth spatial transition and localized velocity gating for multi-zone clouds"
+        },
+        {
+          "sha": "b5558f07bd",
+          "date": "2026-11-04T22:33:14Z",
+          "message": "Complete stippling overhaul: restore vivid poppy & B&W fidelity, add 8-method research paper benchmarks, 3D point cloud & glyph placement"
+        },
+        {
+          "sha": "f93877c98b",
+          "date": "2026-11-03T13:36:37Z",
+          "message": "fix: restore core neural stippling engine as default pipeline and re-enable 10k-dot Hedcut output"
+        },
+        {
+          "sha": "0ceaabac55",
+          "date": "2026-11-03T13:20:01Z",
+          "message": "feat(ux): transform Stippling Studio into clean 2-column layout with hero canvas, unified right inspector, and compact status telemetry"
+        },
+        {
+          "sha": "1d48ccbb20",
+          "date": "2026-11-03T13:09:24Z",
+          "message": "fix(theme): default to dark studio mode and tone down stark white light mode with soft stone slate"
+        },
+        {
+          "sha": "d8fb9cba4a",
+          "date": "2026-11-03T12:43:30Z",
+          "message": "style: replace generic AI purple-blue palette with sleek obsidian monochrome and precision sky-blue theme"
+        },
+        {
+          "sha": "22830b86b6",
+          "date": "2026-11-03T12:31:09Z",
+          "message": "refactor: simplify Stippling Studio to Poppy, Normal Colour, and B&W; remove AM halftoning and academic clutter"
+        },
+        {
+          "sha": "b702f8bbec",
+          "date": "2026-11-03T11:18:45Z",
+          "message": "feat: add Poppy vivid color mode with chroma pop slider and residual gray subtraction"
+        },
+        {
+          "sha": "5a4fd30e4b",
+          "date": "2026-11-03T11:02:28Z",
+          "message": "feat: integrate ACM MM 2021 Milliseconds Color Stippling and Hybrid Neuro-IVS pipeline"
+        },
+        {
+          "sha": "864051b60f",
+          "date": "2026-11-03T10:25:06Z",
+          "message": "fix: add natural photo-color stippling, instant UI toggles, and auto-venv launcher"
+        },
+        {
+          "sha": "1f8b12bec4",
+          "date": "2026-11-03T09:54:00Z",
+          "message": "feat: implement advanced multi-class color stippling and pointillism engine"
+        },
+        {
+          "sha": "d690e39c9e",
+          "date": "2026-11-02T10:24:09Z",
+          "message": "fix: auto-detect .venv python in root run_dashboard.py"
+        },
+        {
+          "sha": "b348161189",
+          "date": "2026-11-02T09:21:11Z",
+          "message": "feat: complete neurospectrum urop & technical reports, milestone phases 1-5, and test harness"
+        },
+        {
+          "sha": "a8fb9d0e6f",
+          "date": "2026-10-26T15:05:49Z",
+          "message": "docs: add master CONTEXT.md documenting research papers, hedcut deconstruction, algorithmic budget, and roadmap"
+        },
+        {
+          "sha": "2e6220ea8c",
+          "date": "2026-10-26T12:26:23Z",
+          "message": "feat: implement research-grounded stippling modes, auto-calibration, and facial structure preservation"
+        },
+        {
+          "sha": "ce164bf6fa",
+          "date": "2026-10-21T14:41:06Z",
+          "message": "refactor: reorganize workspace into code/ and research_and_docs/ directories with root launchers"
+        },
+        {
+          "sha": "94d7709c8d",
+          "date": "2026-10-09T04:43:42Z",
+          "message": "docs: add pure visual step-by-step training transformation diagram for faculty evaluation"
+        },
+        {
+          "sha": "f1a3421251",
+          "date": "2026-10-08T10:25:00Z",
+          "message": "refactor: organize workspace into dedicated presentation and docs directories"
+        },
+        {
+          "sha": "4cff5a0f5e",
+          "date": "2026-10-08T10:11:46Z",
+          "message": "docs: add 3 high-resolution publication-grade technical training process diagrams"
+        },
+        {
+          "sha": "e6784c237c",
+          "date": "2026-10-08T09:33:03Z",
+          "message": "docs: add formal 13-page academic technical report PDF, build script, and slide assets for faculty evaluation"
+        },
+        {
+          "sha": "d61c94b5a9",
+          "date": "2026-10-08T09:15:12Z",
+          "message": "docs: add 20-epoch training demonstration script and visual evolution figure"
+        },
+        {
+          "sha": "fd3b100f4a",
+          "date": "2026-10-08T07:47:09Z",
+          "message": "docs: add human-designed 16:9 clean publication pipeline diagram (zero neon blue)"
+        },
+        {
+          "sha": "dbf53d212a",
+          "date": "2026-10-08T07:32:46Z",
+          "message": "docs: add publication-quality AI-generated pipeline architecture diagram"
+        },
+        {
+          "sha": "77170c81c8",
+          "date": "2026-10-07T12:07:07Z",
+          "message": "feat: complete NeuroSpectrum suite with master CONTEXT.md, epoch visualizers, and publication figures"
+        },
+        {
+          "sha": "b1dc34a015",
+          "date": "2026-09-25T16:41:37Z",
+          "message": "Update nav hardware label to Neural Physics Engine"
+        },
+        {
+          "sha": "73d19e4019",
+          "date": "2026-09-25T16:39:41Z",
+          "message": "Address SIGGRAPH Audit: fix relative checkpoint paths, use torch.cuda.is_available, implement requestAnimationFrame for VSYNC, document r_cu"
+        },
+        {
+          "sha": "07f1182316",
+          "date": "2026-09-25T11:55:00Z",
+          "message": "Fix infinite canvas: implement exact Toroidal shortest-path repulsion and modulo wrap-around instead of edge clamping. Also fix JS dossier p"
+        },
+        {
+          "sha": "7822c38c91",
+          "date": "2026-09-25T11:33:49Z",
+          "message": "Auto-tune outline morphing: 200 steps, lr=0.06, reduced repulsion/spectral weights so OT dominates"
+        },
+        {
+          "sha": "e0528a1b7e",
+          "date": "2026-09-25T11:26:46Z",
+          "message": "Audit fix: correct N label (256->512), widen scrubber (520->800px), remove bloated particle scale factors, fix hardcoded n_points=256 in pol"
+        },
+        {
+          "sha": "9689f0308b",
+          "date": "2026-09-25T11:13:53Z",
+          "message": "Fix contour gap explosion by enforcing target_spacing in backend, rewrite Interactive HTML export to 3-panel figure format"
+        },
+        {
+          "sha": "f074050eb0",
+          "date": "2026-09-25T10:53:13Z",
+          "message": "Restructure Universal Studio CSS Grid to 3-6-3 for larger canvas, bump N to 512 for dense particle gaps"
+        }
+      ]
+    },
+    {
+      "name": "questathon-live-crm",
+      "full_name": "ANSUJKMEHER/questathon-live-crm",
+      "created_at": "2026-11-14T08:43:20Z",
+      "pushed_at": "2026-11-14T12:33:26Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 150,
+      "has_pages": false,
+      "homepage": "https://questathon-live-crm-one.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/questathon-live-crm",
+      "commits_2026": [
+        {
+          "sha": "408e051c45",
+          "date": "2026-11-14T12:33:21Z",
+          "message": "fix(facts): Synchronize chart legends, submission checklist, and audit report to exact qualified renewal baselines (), pipeline (), and spec"
+        },
+        {
+          "sha": "57fc6d2f20",
+          "date": "2026-11-14T12:14:09Z",
+          "message": "docs: Synchronize walkthrough script and thinking document with strict financial baselines and provenance rules"
+        },
+        {
+          "sha": "4030c2c1ba",
+          "date": "2026-11-14T12:12:47Z",
+          "message": "fix(provenance): Align financial labels to qualified renewal baseline (), pipeline baseline (), and speculative ceiling (.9M)"
+        },
+        {
+          "sha": "4c54786a70",
+          "date": "2026-11-14T11:01:00Z",
+          "message": "fix(audit): Complete audit remediation \u2014 task outcomes reconciliation, deal power matrix, Owen Fitch unmet status, unknowns lifecycle, and V"
+        },
+        {
+          "sha": "9e53982289",
+          "date": "2026-11-14T10:05:58Z",
+          "message": "feat: Integrate authentic live MCP accounts, stakeholders, offers, and signals data"
+        },
+        {
+          "sha": "b5142d9eec",
+          "date": "2026-11-14T09:17:24Z",
+          "message": "feat: Initial release of FlytBase Autonomous Live CRM with strict MCP rate limiting and zero-fabrication evidence registry"
+        }
+      ]
+    },
+    {
+      "name": "backup",
+      "full_name": "ANSUJKMEHER/backup",
+      "created_at": "2026-10-31T04:47:43Z",
+      "pushed_at": "2026-10-31T04:47:44Z",
+      "language": "Unspecified",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 0,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/backup",
+      "commits_2026": []
+    },
+    {
+      "name": "Chrono-AI",
+      "full_name": "ANSUJKMEHER/Chrono-AI",
+      "created_at": "2026-10-27T18:01:38Z",
+      "pushed_at": "2026-10-27T19:05:19Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 189,
+      "has_pages": false,
+      "homepage": "https://chronoai-alpha.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Chrono-AI",
+      "commits_2026": [
+        {
+          "sha": "484e6153da",
+          "date": "2026-10-27T19:05:17Z",
+          "message": "feat(demo): add one-click CS 4803 Deep Learning sample prompt to deadline input modal"
+        },
+        {
+          "sha": "2ddf4f020c",
+          "date": "2026-10-27T18:57:49Z",
+          "message": "feat(calendar): implement high-fidelity interactive calendar with side inspector and cognitive load balancer from Stitch design"
+        },
+        {
+          "sha": "4897184888",
+          "date": "2026-10-27T18:46:20Z",
+          "message": "feat(ui): add premium frosted glassmorphism, ambient backlights, and translucent blur panels"
+        },
+        {
+          "sha": "7999da7a07",
+          "date": "2026-10-27T18:33:54Z",
+          "message": "docs: update README with holistic design system, dark mode toggle, and nemotron integration"
+        },
+        {
+          "sha": "d6cf15bb34",
+          "date": "2026-10-27T18:33:26Z",
+          "message": "fix(css): support body theme classes cleanly for vite"
+        },
+        {
+          "sha": "083cc4b343",
+          "date": "2026-10-27T18:32:28Z",
+          "message": "feat(design): holistic UI/UX overhaul with Linear obsidian dark mode, interactive calendar preview drawer, and theme toggle"
+        },
+        {
+          "sha": "87a3dc57b0",
+          "date": "2026-10-27T18:22:11Z",
+          "message": "style: Upgrade TaskDetailsModal with connected vertical roadmap timeline, key metrics cards, danger indicators, and cohesive footer actions"
+        },
+        {
+          "sha": "001bc25e0d",
+          "date": "2026-10-27T18:18:49Z",
+          "message": "feat(ai): Integrate and verify nvidia/nemotron-3-ultra-550b-a55b for structured deadline extraction"
+        },
+        {
+          "sha": "f21eb19fde",
+          "date": "2026-10-27T17:58:23Z",
+          "message": "docs: Add official Devpost submission package and 3-minute video pitch script"
+        },
+        {
+          "sha": "a7a596d607",
+          "date": "2026-10-27T17:56:52Z",
+          "message": "style(ui): Fix double plus button label, unwrap nav badges, polish greeting layout, and refine kbd shortcuts"
+        },
+        {
+          "sha": "b84aaa58c9",
+          "date": "2026-10-27T17:51:41Z",
+          "message": "feat: Add OnboardingHero, SmartInsights, DangerScore, .ics export, keyboard shortcuts, and live NVIDIA NIM wiring"
+        },
+        {
+          "sha": "ca23e304c7",
+          "date": "2026-10-27T17:26:25Z",
+          "message": "Initial commit: ChronoAI hackathon MVP application"
+        }
+      ]
+    },
+    {
+      "name": "Napper",
+      "full_name": "ANSUJKMEHER/Napper",
+      "created_at": "2026-10-22T14:01:51Z",
+      "pushed_at": "2026-10-25T06:44:56Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 195,
+      "has_pages": true,
+      "homepage": "https://ansujkmeher.github.io/Napper/",
+      "description": "The offline-first AI agent that works while you sleep. Powered by TabPFN-3.5 foundation model and local Sentry tracing ($0.00 cost). Built for Hacktoberfest 2026.",
+      "html_url": "https://github.com/ANSUJKMEHER/Napper",
+      "commits_2026": [
+        {
+          "sha": "e20ff03108",
+          "date": "2026-10-25T06:44:54Z",
+          "message": "Refine quickstart command, Sentry privacy wording, and payoff value framing"
+        },
+        {
+          "sha": "ee76b50aea",
+          "date": "2026-10-25T06:41:02Z",
+          "message": "Fix GitHub Pages deployment with .nojekyll and add automated CI workflow"
+        },
+        {
+          "sha": "d7d66cef67",
+          "date": "2026-10-25T06:36:39Z",
+          "message": "Embed official YouTube demo video in post draft"
+        },
+        {
+          "sha": "e81f58cd4f",
+          "date": "2026-10-25T06:29:32Z",
+          "message": "Update POST_DRAFT with Google Drive video link and fix markdown heading levels"
+        },
+        {
+          "sha": "afe52449c1",
+          "date": "2026-10-25T06:19:50Z",
+          "message": "Format submission post strictly to official DEV.to challenge template"
+        },
+        {
+          "sha": "25415b827f",
+          "date": "2026-10-25T04:25:29Z",
+          "message": "Synchronize benchmark latency (~373s) and cost across post and artifacts"
+        },
+        {
+          "sha": "1db5d220d5",
+          "date": "2026-10-25T04:14:53Z",
+          "message": "Refine post narrative for multi-source digest and 4 planted catches"
+        },
+        {
+          "sha": "38f7a2a60a",
+          "date": "2026-10-24T20:36:16Z",
+          "message": "Fix hero typography line wrapping on bracketed Predictive Agent"
+        },
+        {
+          "sha": "7ecc46c08a",
+          "date": "2026-10-24T20:33:14Z",
+          "message": "Remove meta ROI card and restore clean 2-column dataset inbox UI"
+        },
+        {
+          "sha": "6dc9d54d81",
+          "date": "2026-10-24T19:44:37Z",
+          "message": "Add interactive dataset selection controls and 200 dollar ROI value thesis"
+        },
+        {
+          "sha": "1f072d65fe",
+          "date": "2026-10-24T19:34:34Z",
+          "message": "Upgrade UI to full-page editorial design matching Flux and Narv specs"
+        },
+        {
+          "sha": "07857b685f",
+          "date": "2026-10-24T19:17:12Z",
+          "message": "Redesign dashboard into Flux-style multi-tab architecture with glassmorphic cards and stats bar"
+        },
+        {
+          "sha": "f3569d341b",
+          "date": "2026-10-24T19:12:14Z",
+          "message": "Reconcile tortoise_vs_hare table with measured benchmarks and UTF-8 console output"
+        },
+        {
+          "sha": "4b7c7660f6",
+          "date": "2026-10-24T18:49:23Z",
+          "message": "Format morning brief with explicit dataset units and render visual event badges"
+        },
+        {
+          "sha": "b0edcc8e76",
+          "date": "2026-10-24T18:41:18Z",
+          "message": "Label digest anomalies by series, add non-blocking UI toasts, and dynamic trust metrics"
+        },
+        {
+          "sha": "cd1825892d",
+          "date": "2026-10-24T18:28:54Z",
+          "message": "Auto-switch chart to uploaded CSV series and record water.csv anomaly in run artifact"
+        },
+        {
+          "sha": "7a497744e2",
+          "date": "2026-10-24T17:56:27Z",
+          "message": "Synchronize web dashboard digest and chart to active engine (Deep Sleep TabPFN vs Nap Mode)"
+        },
+        {
+          "sha": "5aa0feea26",
+          "date": "2026-10-24T17:31:08Z",
+          "message": "Add hare benchmark measurement script, run artifact, and Gemma disclosure"
+        },
+        {
+          "sha": "0a09c9835c",
+          "date": "2026-10-24T17:22:03Z",
+          "message": "Add MIT LICENSE, fill tortoise vs hare benchmark, add digest tests, and align TabPFN artifacts"
+        },
+        {
+          "sha": "02b9ecdd1e",
+          "date": "2026-10-24T17:05:08Z",
+          "message": "Update context.md with local web dashboard and milestone status"
+        },
+        {
+          "sha": "4de4f177df",
+          "date": "2026-10-24T17:04:44Z",
+          "message": "Add interactive local web dashboard, dual-speed engine, speech audio, and HTTP tests"
+        },
+        {
+          "sha": "738b3ad133",
+          "date": "2026-10-22T18:33:37Z",
+          "message": "feat: real TabPFN-3.5 engine execution with verified weights and metrics"
+        },
+        {
+          "sha": "3742afe91f",
+          "date": "2026-10-22T14:15:07Z",
+          "message": "docs: update context, README, and POST_DRAFT with tracing and live demo links"
+        },
+        {
+          "sha": "5bdaaeecbb",
+          "date": "2026-10-22T14:13:33Z",
+          "message": "feat: initial commit for Napper \u2014 offline-first predictive agent (Hacktoberfest 2026 Week 3)"
+        }
+      ]
+    },
+    {
+      "name": "GigShield-Android",
+      "full_name": "ANSUJKMEHER/GigShield-Android",
+      "created_at": "2026-10-24T02:21:29Z",
+      "pushed_at": "2026-10-24T02:22:24Z",
+      "language": "Kotlin",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 111,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/GigShield-Android",
+      "commits_2026": [
+        {
+          "sha": "4a6c881469",
+          "date": "2026-10-24T02:22:19Z",
+          "message": "feat: Initial commit of GigShield Native Android application (Kotlin, Jetpack Compose, MVVM)"
+        }
+      ]
+    },
+    {
+      "name": "TsuniForge",
+      "full_name": "ANSUJKMEHER/TsuniForge",
+      "created_at": "2026-06-17T01:38:54Z",
+      "pushed_at": "2026-10-23T10:23:50Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 1079,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/TsuniForge",
+      "commits_2026": [
+        {
+          "sha": "937e8e0922",
+          "date": "2026-10-23T10:23:40Z",
+          "message": "fix(frontend): resolve recruiter dashboard SSR hydration mismatch and embed admin & recruiter screenshots into README"
+        },
+        {
+          "sha": "1f906ea842",
+          "date": "2026-10-23T10:08:45Z",
+          "message": "fix(frontend): resolve infinite reload loop by switching dev bundler to webpack and stabilizing route state"
+        },
+        {
+          "sha": "a720f2613d",
+          "date": "2026-10-23T10:02:58Z",
+          "message": "fix(frontend): eliminate layout shifts and page flickering during hydration and loading"
+        },
+        {
+          "sha": "8b8ccdc653",
+          "date": "2026-10-23T09:42:30Z",
+          "message": "docs: embed genuine application screenshots into visual walkthrough"
+        },
+        {
+          "sha": "764f561ca1",
+          "date": "2026-10-23T09:27:48Z",
+          "message": "docs: upgrade README with comprehensive architecture, verified API specs, and recruiter-focused engineering deep-dive"
+        },
+        {
+          "sha": "842930e803",
+          "date": "2026-10-22T13:52:34Z",
+          "message": "fix(frontend): clean up unused imports and fix render purity in contests page"
+        },
+        {
+          "sha": "ce222e2574",
+          "date": "2026-10-22T13:38:16Z",
+          "message": "API: add problem publish flag, admin query filter, and additional demo seed data"
+        },
+        {
+          "sha": "a190e4754a",
+          "date": "2026-10-22T13:38:09Z",
+          "message": "polish all frontend pages \u2014 problem workspace, playground, leaderboard, contests, company dashboard"
+        },
+        {
+          "sha": "9709fdbc32",
+          "date": "2026-10-22T13:38:03Z",
+          "message": "add 1-click demo logins and admin nav link"
+        },
+        {
+          "sha": "b2c2c5beba",
+          "date": "2026-10-22T13:37:57Z",
+          "message": "add admin problem studio and custom 404 page"
+        },
+        {
+          "sha": "dccab3695b",
+          "date": "2026-10-22T13:37:50Z",
+          "message": "rewrite README, add LICENSE and CONTRIBUTING"
+        },
+        {
+          "sha": "b82be4ba63",
+          "date": "2026-10-18T22:22:04Z",
+          "message": "fix(ci): resolve ESLint temporal dead zone and unused variables in frontend, set Go cache path"
+        },
+        {
+          "sha": "daed2a2d34",
+          "date": "2026-10-18T22:13:29Z",
+          "message": "feat(security): complete 57-vulnerability audit remediation, master-class README, and automated test suites"
+        },
+        {
+          "sha": "fcbaa363f2",
+          "date": "2026-08-07T16:07:58Z",
+          "message": "Fix CI: disable unescaped entities rule"
+        },
+        {
+          "sha": "7f10fd6c56",
+          "date": "2026-08-07T15:52:49Z",
+          "message": "Fix CI: Upload frontend files and disable strict ESLint rules"
+        },
+        {
+          "sha": "2c6ca82d13",
+          "date": "2026-08-07T15:51:33Z",
+          "message": "Fix API ESLint and Jest failures"
+        },
+        {
+          "sha": "f606c6edaa",
+          "date": "2026-08-03T19:14:34Z",
+          "message": "feat: integrate MinIO S3, Gemini AI reviews, Winnowing plagiarism, and MongoDB logging"
+        },
+        {
+          "sha": "72bfc3d097",
+          "date": "2026-07-12T21:48:40Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "4374868e34",
+          "date": "2026-06-17T01:41:00Z",
+          "message": "Initial commit for TsuniForge"
+        }
+      ]
+    },
+    {
+      "name": "Flux",
+      "full_name": "ANSUJKMEHER/Flux",
+      "created_at": "2026-07-31T23:29:37Z",
+      "pushed_at": "2026-10-20T18:36:05Z",
+      "language": "Go",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 28803,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Flux",
+      "commits_2026": [
+        {
+          "sha": "b0ecd8be0d",
+          "date": "2026-10-20T18:36:02Z",
+          "message": "feat(demo): add interactive token bucket and live circuit breaker transitions to simulation mode"
+        },
+        {
+          "sha": "dd8c7f273c",
+          "date": "2026-10-20T18:14:38Z",
+          "message": "fix: resolve white screen on Gateway Config tab with JSON serialization and defensive rendering"
+        },
+        {
+          "sha": "36668335b0",
+          "date": "2026-10-20T18:07:52Z",
+          "message": "feat(ui): redesign with high-affordance buttons, soft light aesthetic, and fixed config tab"
+        },
+        {
+          "sha": "ad1abfee68",
+          "date": "2026-10-20T17:55:53Z",
+          "message": "feat(ui): implement Neo-Brutalist Terminal-Chic aesthetic inspired by Narvlabs"
+        },
+        {
+          "sha": "d4f5735f45",
+          "date": "2026-10-20T17:40:37Z",
+          "message": "feat(ui): redesign dashboard with modern light theme, motion.dev physics, and lucide icons"
+        },
+        {
+          "sha": "74fc598d43",
+          "date": "2026-10-20T08:54:18Z",
+          "message": "feat(deploy): add REDIS_URL, REDIS_ADDR, PORT, and single-port cloud routing for Render"
+        },
+        {
+          "sha": "a281aa3be3",
+          "date": "2026-10-19T05:04:09Z",
+          "message": "docs: reframe architecture section into engineering FAQ and remove interview/recruiter references"
+        },
+        {
+          "sha": "61e4cd5070",
+          "date": "2026-10-19T04:50:27Z",
+          "message": "fix(deploy): preserve /dashboard route prefix in Caddy reverse proxy"
+        },
+        {
+          "sha": "475261c9d9",
+          "date": "2026-10-19T04:46:19Z",
+          "message": "docs: overhaul README with executive architecture, algorithmic deep dives, benchmarks, and interview talking points"
+        },
+        {
+          "sha": "e44e793dec",
+          "date": "2026-10-19T04:44:24Z",
+          "message": "feat(dashboard): transform frontend into enterprise observability & chaos control plane"
+        },
+        {
+          "sha": "0207e2b200",
+          "date": "2026-10-18T23:29:44Z",
+          "message": "feat(core): harden gateway to production-grade and resolve all audit findings"
+        },
+        {
+          "sha": "577d8014c7",
+          "date": "2026-07-31T23:31:27Z",
+          "message": "Initial commit: Flux API Gateway"
+        }
+      ]
+    },
+    {
+      "name": "startuplex",
+      "full_name": "ANSUJKMEHER/startuplex",
+      "created_at": "2026-10-15T02:27:49Z",
+      "pushed_at": "2026-10-15T02:37:08Z",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 23061,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/startuplex",
+      "commits_2026": [
+        {
+          "sha": "faeae31732",
+          "date": "2026-10-15T02:36:51Z",
+          "message": "Publish StartupLex project and documentation"
+        }
+      ]
+    },
+    {
+      "name": "LostNet",
+      "full_name": "ANSUJKMEHER/LostNet",
+      "created_at": "2026-10-02T05:21:32Z",
+      "pushed_at": "2026-10-05T08:28:24Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 412,
+      "has_pages": false,
+      "homepage": "https://lost-net-todt.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/LostNet",
+      "commits_2026": [
+        {
+          "sha": "f85a2350d6",
+          "date": "2026-10-05T08:28:19Z",
+          "message": "docs: add lostnet_human_workflow_audit.md for challenge submission verification"
+        },
+        {
+          "sha": "f3a8c76251",
+          "date": "2026-10-05T08:26:49Z",
+          "message": "docs: fix cover_image URL to use uploaded DEV S3 image"
+        },
+        {
+          "sha": "e565d0dc7a",
+          "date": "2026-10-05T08:25:55Z",
+          "message": "docs: update screenshots table with user-uploaded 4-pillar match & reunion images"
+        },
+        {
+          "sha": "33b672545f",
+          "date": "2026-10-05T08:23:04Z",
+          "message": "docs: update screenshots table with uploaded DEV S3 URLs"
+        },
+        {
+          "sha": "f35951b979",
+          "date": "2026-10-05T08:22:34Z",
+          "message": "docs: add walkthrough demo GIF to DEV_SUBMISSION.md"
+        },
+        {
+          "sha": "7e2803ab23",
+          "date": "2026-10-05T05:07:03Z",
+          "message": "docs: add DEV.to challenge submission post"
+        },
+        {
+          "sha": "f8c6dd5cad",
+          "date": "2026-10-04T15:46:17Z",
+          "message": "fix(ux): prefill report timestamp and provide specific field validation messages"
+        },
+        {
+          "sha": "8d5ae6055d",
+          "date": "2026-10-04T15:24:27Z",
+          "message": "feat: simplify handover workflow to intuitive real-world drop-offs and verified auto-demo"
+        },
+        {
+          "sha": "527528fa41",
+          "date": "2026-10-04T05:46:29Z",
+          "message": "feat: direct handover chat window and flexible owner proof verification"
+        },
+        {
+          "sha": "254905e817",
+          "date": "2026-10-03T20:21:10Z",
+          "message": "fix(sanity): resolve category document reference with category- prefix"
+        },
+        {
+          "sha": "ccde765cd2",
+          "date": "2026-10-03T16:45:05Z",
+          "message": "fix(flow): make location, handover and ownership genuinely real"
+        },
+        {
+          "sha": "e9d879a29c",
+          "date": "2026-10-03T11:27:00Z",
+          "message": "feat: fix search bar layout and implement bright multi-stage Auto Demo flow with return pass and custody release"
+        },
+        {
+          "sha": "83407719ea",
+          "date": "2026-10-02T06:33:48Z",
+          "message": "feat: blind split-knowledge challenge gate and dual-tier safe harbor liability armor"
+        },
+        {
+          "sha": "31b99eeb2a",
+          "date": "2026-10-02T05:26:24Z",
+          "message": "feat: LostNet - The living map where lost things find their way home (DEV x Sanity Challenge 2026)"
+        }
+      ]
+    },
+    {
+      "name": "StreamSync",
+      "full_name": "ANSUJKMEHER/StreamSync",
+      "created_at": "2026-07-04T06:13:33Z",
+      "pushed_at": "2026-10-02T18:13:26Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 609,
+      "has_pages": false,
+      "homepage": "https://stream-sync-delta.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/StreamSync",
+      "commits_2026": [
+        {
+          "sha": "97eec93189",
+          "date": "2026-10-02T18:13:16Z",
+          "message": "fix(deploy): run prisma generate in build and postinstall scripts, auto-migrate canvasState column"
+        },
+        {
+          "sha": "f1c93cc62d",
+          "date": "2026-10-01T06:30:15Z",
+          "message": "fix(core): persist whiteboard canvas to postgres, add ws reconnect jitter, resolve all linter warnings"
+        },
+        {
+          "sha": "70daf3ff3d",
+          "date": "2026-09-30T08:48:51Z",
+          "message": "feat(canvas): implement Dagre hierarchical flowchart layout with modern dark-glass styling and collision-free edge routing"
+        },
+        {
+          "sha": "a5b188f0f0",
+          "date": "2026-09-30T04:58:12Z",
+          "message": "fix(execute): run compiled binary using absolute path without prepending relative ./"
+        },
+        {
+          "sha": "5ef50c2dac",
+          "date": "2026-09-29T18:34:56Z",
+          "message": "fix(execution): correctly map and resolve C++ and language file extensions on run and rename"
+        },
+        {
+          "sha": "812405c321",
+          "date": "2026-09-29T18:24:26Z",
+          "message": "revert: restore original workspace & AI endpoints, keep homepage scrollable"
+        },
+        {
+          "sha": "c41774b66a",
+          "date": "2026-09-29T18:13:34Z",
+          "message": "fix(ui): fix dashboard scrollability, modernize theme colors, and integrate header view switcher"
+        },
+        {
+          "sha": "ce929234ae",
+          "date": "2026-09-29T18:05:21Z",
+          "message": "feat(ui): elevate UI with Origin UI, Kokonut UI, and Motion.dev patterns"
+        },
+        {
+          "sha": "ecd76d994e",
+          "date": "2026-07-15T14:00:09Z",
+          "message": "updated readme"
+        },
+        {
+          "sha": "6aa946289c",
+          "date": "2026-07-11T12:27:14Z",
+          "message": "feat: add incoming call toast notification - show Join Call banner to other users when a call is started"
+        },
+        {
+          "sha": "c92047de4f",
+          "date": "2026-07-11T10:39:43Z",
+          "message": "feat: add visible Call button in workspace header to toggle VoiceChat"
+        },
+        {
+          "sha": "578628af52",
+          "date": "2026-07-09T11:34:16Z",
+          "message": "style: bind RightSidebar container, inputs, and elements to responsive theme variables"
+        },
+        {
+          "sha": "543ceb916a",
+          "date": "2026-07-09T11:31:02Z",
+          "message": "style: implement warm rosy off-white color palette and fix text visibility bugs in light mode"
+        },
+        {
+          "sha": "4193ab3cc2",
+          "date": "2026-07-09T11:27:56Z",
+          "message": "style: switch nord theme to a clean off-white light mode and enable dynamic light theme inside Monaco editor"
+        },
+        {
+          "sha": "832a9b1890",
+          "date": "2026-07-09T11:24:22Z",
+          "message": "perf: implement dynamic imports & suspenses; fix: add aria-labels for accessibility"
+        },
+        {
+          "sha": "3a910fd4e8",
+          "date": "2026-07-09T10:55:05Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "a1f7539b5d",
+          "date": "2026-07-08T17:05:48Z",
+          "message": "fix: mermaid rendering on GitHub"
+        },
+        {
+          "sha": "525c0a67fb",
+          "date": "2026-07-08T17:04:15Z",
+          "message": "docs: Comprehensive README overhaul with Architecture and Execution diagrams"
+        },
+        {
+          "sha": "8f23a4dcc2",
+          "date": "2026-07-08T16:59:34Z",
+          "message": "feat: Implement fully-functional workspace code Search Panel sidebar"
+        },
+        {
+          "sha": "3ce8d3a8ec",
+          "date": "2026-07-08T16:52:11Z",
+          "message": "feat: Implement local compilation and execution for C/C++ files using local g++"
+        },
+        {
+          "sha": "5010765b6d",
+          "date": "2026-07-08T16:50:01Z",
+          "message": "feat: Implement dynamic Extensions Panel marketplace in sidebar"
+        },
+        {
+          "sha": "4e17649187",
+          "date": "2026-07-08T16:44:30Z",
+          "message": "feat: Implement local sandbox execution fallback for Node.js, TS, and Python on server"
+        },
+        {
+          "sha": "c537785f3a",
+          "date": "2026-07-08T16:37:40Z",
+          "message": "design: Redesign frontend to Obsidian Gold / Nord Slate dynamic theme"
+        },
+        {
+          "sha": "210400409d",
+          "date": "2026-07-08T11:31:58Z",
+          "message": "debug: Add roomStore and Workspace user synchronization console logs"
+        },
+        {
+          "sha": "381d9dca12",
+          "date": "2026-07-08T11:28:52Z",
+          "message": "feat: Remove Share button from Workspace header"
+        },
+        {
+          "sha": "dc9cd95edf",
+          "date": "2026-07-08T11:26:37Z",
+          "message": "debug: Add chat websocket console log checks"
+        },
+        {
+          "sha": "675a809817",
+          "date": "2026-07-08T11:22:39Z",
+          "message": "feat: Align Workspace header and introduce sub-header view switcher bar matching mockup design"
+        },
+        {
+          "sha": "a2196937e0",
+          "date": "2026-07-08T11:15:06Z",
+          "message": "style: Apply premium glassmorphism styling, animations, and shadows to RightSidebar"
+        },
+        {
+          "sha": "417474856e",
+          "date": "2026-07-08T11:12:33Z",
+          "message": "feat: Support stacked split-screen Chat and Members panels in RightSidebar"
+        },
+        {
+          "sha": "db22c93d85",
+          "date": "2026-07-08T11:07:24Z",
+          "message": "feat: Add collapsible Right Sidebar with Members list and temporary Session Chat"
+        },
+        {
+          "sha": "e433c14651",
+          "date": "2026-07-08T10:55:56Z",
+          "message": "fix: Release camera hardware tracks on call leave"
+        },
+        {
+          "sha": "0f829cd741",
+          "date": "2026-07-07T06:52:47Z",
+          "message": "fix: Resolve one-way video using transceiver-aware track replacement"
+        },
+        {
+          "sha": "ebcb62e0aa",
+          "date": "2026-07-07T06:49:10Z",
+          "message": "fix: Self-contained caller name resolution bypassing roomUsers store"
+        },
+        {
+          "sha": "f48879b366",
+          "date": "2026-07-07T06:45:33Z",
+          "message": "fix: Correctly destructure WebRTC signaling message payload"
+        },
+        {
+          "sha": "02576a2e02",
+          "date": "2026-07-07T06:41:09Z",
+          "message": "debug: Add WebRTC and roomUsers console logging"
+        },
+        {
+          "sha": "e4cecfbeee",
+          "date": "2026-07-07T06:35:09Z",
+          "message": "fix: Eliminate calling race condition by deferring join broadcast until media stream is ready"
+        },
+        {
+          "sha": "3b509d82aa",
+          "date": "2026-07-07T06:30:12Z",
+          "message": "feat: Coordinated decentralized WebRTC signaling pipeline and call active status UI"
+        },
+        {
+          "sha": "cc8e160b98",
+          "date": "2026-07-07T06:18:33Z",
+          "message": "fix: WebRTC track replacement for flawless video toggling"
+        },
+        {
+          "sha": "c03f6068e6",
+          "date": "2026-07-07T05:52:15Z",
+          "message": "style: Add initials for remote users when camera is off"
+        },
+        {
+          "sha": "c60c94ad70",
+          "date": "2026-07-07T04:17:13Z",
+          "message": "fix: WebRTC video stream track additions"
+        },
+        {
+          "sha": "9124e9ec9d",
+          "date": "2026-07-07T04:11:32Z",
+          "message": "fix: WebRTC pipeline sync for remote streams and phantom users"
+        },
+        {
+          "sha": "3e0f9fe96e",
+          "date": "2026-07-06T18:32:12Z",
+          "message": "fix: Instantly render peer bubbles and clean up on leave"
+        },
+        {
+          "sha": "6899c256d1",
+          "date": "2026-07-06T18:28:43Z",
+          "message": "style: Reduce VoiceChat bubble size to w-16"
+        },
+        {
+          "sha": "2b8ccadefe",
+          "date": "2026-07-06T18:26:29Z",
+          "message": "fix: Lower VoiceChat panel and lazy load camera stream on click"
+        },
+        {
+          "sha": "f715a53c25",
+          "date": "2026-07-06T18:22:18Z",
+          "message": "feat: Refactor VoiceChat with opt-in Join Call button and structured UI layout"
+        },
+        {
+          "sha": "6e13304086",
+          "date": "2026-07-06T18:01:42Z",
+          "message": "fix: Pass roomData to GitHubPanel"
+        },
+        {
+          "sha": "b2c9e195e2",
+          "date": "2026-07-06T17:59:05Z",
+          "message": "chore: trigger vercel build"
+        },
+        {
+          "sha": "b7caccb16c",
+          "date": "2026-07-06T17:53:08Z",
+          "message": "fix: Resolve AICopilotPanel unused and WSMessageType compilation errors"
+        },
+        {
+          "sha": "9d1f1c62b6",
+          "date": "2026-07-06T17:49:25Z",
+          "message": "fix: Resolve TypeScript compiler errors in VoiceChat component"
+        },
+        {
+          "sha": "fd06dac6c5",
+          "date": "2026-07-06T17:45:21Z",
+          "message": "fix: Resolve missing div wrapper in BottomPanel"
+        },
+        {
+          "sha": "0eb9a25201",
+          "date": "2026-07-06T17:37:28Z",
+          "message": "fix: Make RoomManager clients public for WebRTC signaling"
+        },
+        {
+          "sha": "af627ef868",
+          "date": "2026-07-06T17:34:22Z",
+          "message": "feat: Add Live Preview, AI Copilot, and WebRTC Voice/Video Chat"
+        },
+        {
+          "sha": "142f7d9b0e",
+          "date": "2026-07-06T17:15:00Z",
+          "message": "docs: Add polished README"
+        },
+        {
+          "sha": "991157413e",
+          "date": "2026-07-06T14:12:46Z",
+          "message": "Fix: Switch to gemini-2.5-flash as discovered from models endpoint"
+        },
+        {
+          "sha": "042670dc9e",
+          "date": "2026-07-06T14:10:57Z",
+          "message": "Add debug endpoint for Gemini models"
+        },
+        {
+          "sha": "50299be02f",
+          "date": "2026-07-06T14:08:38Z",
+          "message": "Fix: Fallback to gemini-pro for maximum compatibility"
+        },
+        {
+          "sha": "beaf28a9ba",
+          "date": "2026-07-06T14:06:29Z",
+          "message": "Fix: Switch to gemini-1.5-flash-latest"
+        },
+        {
+          "sha": "e80e6fb13e",
+          "date": "2026-07-06T14:04:06Z",
+          "message": "Fix: Switch to gemini-1.5-flash due to 404 for gemini-1.5-pro"
+        },
+        {
+          "sha": "495d4e72d4",
+          "date": "2026-07-06T14:00:15Z",
+          "message": "Fix: Return specific error message from backend"
+        },
+        {
+          "sha": "87cce571af",
+          "date": "2026-07-06T13:58:24Z",
+          "message": "Fix: Enhance alert with specific AI error message"
+        },
+        {
+          "sha": "891b1d7072",
+          "date": "2026-07-06T13:54:59Z",
+          "message": "Fix: Strip markdown formatting from AI JSON response"
+        },
+        {
+          "sha": "8e1cea57a9",
+          "date": "2026-07-06T13:53:00Z",
+          "message": "Fix: AI Fetch path from frontend to backend"
+        },
+        {
+          "sha": "c2352b36be",
+          "date": "2026-07-06T13:48:41Z",
+          "message": "Fix: Remove unused useCanvasStore import in Workspace.tsx"
+        },
+        {
+          "sha": "90010bdc23",
+          "date": "2026-07-06T13:42:16Z",
+          "message": "feat: AI Flowchart Generator and removal of rigid D3 layout"
+        },
+        {
+          "sha": "01d084899a",
+          "date": "2026-07-06T13:32:53Z",
+          "message": "Fix: Collaborative Canvas syncing conflicts and exact positioning scaling coordinates"
+        },
+        {
+          "sha": "5c280d8d3f",
+          "date": "2026-07-06T13:19:21Z",
+          "message": "UI Fix: Convert GitHubPanel and UserDropdown to Tailwind, improve spacing and layout"
+        },
+        {
+          "sha": "49084e03e1",
+          "date": "2026-07-06T13:13:08Z",
+          "message": "UI Fix: Improve header spacing in Workspace and FileExplorer"
+        },
+        {
+          "sha": "0fa78f518e",
+          "date": "2026-07-06T13:10:10Z",
+          "message": "UI Fix: Use GlobalLoader for workspace loading state instead of unstyled classes"
+        },
+        {
+          "sha": "e7296c8b9a",
+          "date": "2026-07-06T13:04:43Z",
+          "message": "Performance Fix: Migrate icons from Material Symbols CDN to react-icons SVG to eliminate 34s LCP blockage"
+        },
+        {
+          "sha": "76f5e8a028",
+          "date": "2026-07-06T12:55:21Z",
+          "message": "Performance Audit Fixes: Optimistic Auth, Non-blocking Dashboard LCP, Fixed Monaco Code-Splitting"
+        },
+        {
+          "sha": "3c039303b6",
+          "date": "2026-07-06T07:09:00Z",
+          "message": "Fix WS yjs-update race condition and remove unsupported meta tags"
+        },
+        {
+          "sha": "547df7092c",
+          "date": "2026-07-06T07:05:51Z",
+          "message": "Optimize Lighthouse metrics: Tailwind local build, code-splitting, SEO and Security"
+        },
+        {
+          "sha": "6711682a39",
+          "date": "2026-07-06T06:59:12Z",
+          "message": "Revamp UI with modern auth modal, responsive dashboard grid, and native lazy loading loader"
+        },
+        {
+          "sha": "ee49597bbe",
+          "date": "2026-07-06T06:45:38Z",
+          "message": "Force LF line endings in Monaco to fix Yjs CRDT offset drift"
+        },
+        {
+          "sha": "76d5e90131",
+          "date": "2026-07-05T17:41:22Z",
+          "message": "Fix WebSocket joinRoom race condition dropping updates"
+        },
+        {
+          "sha": "0d1dc0f694",
+          "date": "2026-07-05T17:34:37Z",
+          "message": "Fix WebSocket dropping sync-doc messages during connection handshake"
+        },
+        {
+          "sha": "d644d607d0",
+          "date": "2026-07-05T17:21:33Z",
+          "message": "Fix WebSocket joinRoom query targeting File instead of Room"
+        },
+        {
+          "sha": "257af8628a",
+          "date": "2026-07-05T17:10:23Z",
+          "message": "Fix Monaco Editor race condition and setup workspace-level room multiplexing"
+        },
+        {
+          "sha": "b338adf954",
+          "date": "2026-07-05T15:48:36Z",
+          "message": "Fix GitHub collaboration sync and Monaco duplication issues"
+        },
+        {
+          "sha": "4cb896197f",
+          "date": "2026-07-05T12:50:20Z",
+          "message": "Feature: Added VS Code icons for files in FileExplorer and expanded ActivityBar with Source Control and Extensions"
+        },
+        {
+          "sha": "43f3168921",
+          "date": "2026-07-05T12:30:39Z",
+          "message": "UI Polish: Refactored InviteModal to Tailwind and added explicit CSS GlobalLoader transition from Dashboard"
+        },
+        {
+          "sha": "163ce9faf2",
+          "date": "2026-07-05T12:19:10Z",
+          "message": "Fix TypeScript errors in Dashboard and Workspace"
+        },
+        {
+          "sha": "17f99d23ac",
+          "date": "2026-07-05T12:15:07Z",
+          "message": "UI Redesign: Migrated Workspace and Dashboard to Tailwind CSS, added GlobalLoader, and implemented lazy loading for routes"
+        },
+        {
+          "sha": "9b05c3b4c4",
+          "date": "2026-07-05T11:33:45Z",
+          "message": "fix: remove shadows from canvas to prevent offscreen rendering crash"
+        },
+        {
+          "sha": "9695e02483",
+          "date": "2026-07-05T11:28:51Z",
+          "message": "fix: prevent stage size and shapes from having 0 dimensions to fix Konva crash on tab switch"
+        },
+        {
+          "sha": "1ba1c15c44",
+          "date": "2026-07-05T11:25:02Z",
+          "message": "chore: organize test scripts in server"
+        },
+        {
+          "sha": "eaa8705b6f",
+          "date": "2026-07-05T11:21:57Z",
+          "message": "fix: sanitize NaN coordinates and prevent 0-length arrows crashing Konva"
+        },
+        {
+          "sha": "6d09d5d587",
+          "date": "2026-07-05T11:01:44Z",
+          "message": "feat: Auto-generated live dependency graph canvas with D3-force layout"
+        },
+        {
+          "sha": "8924ef6558",
+          "date": "2026-07-05T10:36:31Z",
+          "message": "Fix critical WebSocket race condition where ydoc is deleted if a user refreshes the page"
+        },
+        {
+          "sha": "b4bcee0b16",
+          "date": "2026-07-05T09:19:26Z",
+          "message": "Fix 3 critical bugs: sendToClient routing, merge double DB query, restore defaultValue"
+        },
+        {
+          "sha": "445d091460",
+          "date": "2026-07-04T12:13:44Z",
+          "message": "Fix Yjs duplicated text bug in MonacoEditor caused by local defaultValue injection"
+        },
+        {
+          "sha": "c8ffed3adb",
+          "date": "2026-07-04T11:14:35Z",
+          "message": "Fix race condition dropping yjs-updates during room initialization"
+        },
+        {
+          "sha": "f264ec0d16",
+          "date": "2026-07-04T11:06:44Z",
+          "message": "Fix React StrictMode binding issue and add broadcast logging"
+        },
+        {
+          "sha": "03a5e485e2",
+          "date": "2026-07-04T10:58:31Z",
+          "message": "Fix WebSocket logic to use connectionId instead of userId to support multiple tabs/shared accounts"
+        },
+        {
+          "sha": "d91614e26c",
+          "date": "2026-07-04T10:51:32Z",
+          "message": "Fix workspace auth redirect and allow collaborators to leave rooms"
+        },
+        {
+          "sha": "ff644429a9",
+          "date": "2026-07-04T10:37:39Z",
+          "message": "Log all incoming WS messages on client"
+        },
+        {
+          "sha": "d3167b78b9",
+          "date": "2026-07-04T10:33:40Z",
+          "message": "Relay server rejection reasons to client console"
+        },
+        {
+          "sha": "fd03c339c3",
+          "date": "2026-07-04T10:31:04Z",
+          "message": "Add server-side logging for dropped updates and client-side error logging"
+        },
+        {
+          "sha": "0f83de1877",
+          "date": "2026-07-04T10:26:30Z",
+          "message": "Add more logging to WS send method"
+        },
+        {
+          "sha": "3a01d56dae",
+          "date": "2026-07-04T10:23:11Z",
+          "message": "Add debug logging to trace collaboration pipeline"
+        }
+      ]
+    },
+    {
+      "name": "The-Lenny-Growth-Assistant",
+      "full_name": "ANSUJKMEHER/The-Lenny-Growth-Assistant",
+      "created_at": "2026-09-14T11:08:55Z",
+      "pushed_at": "2026-09-15T14:13:30Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 842,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/The-Lenny-Growth-Assistant",
+      "commits_2026": [
+        {
+          "sha": "79e06e3244",
+          "date": "2026-09-15T14:13:26Z",
+          "message": "docs: clean up demo video outline"
+        },
+        {
+          "sha": "0221263877",
+          "date": "2026-09-15T14:12:15Z",
+          "message": "docs: update demo script for pre-loaded answers + fast-forward editing strategy"
+        },
+        {
+          "sha": "15ee347303",
+          "date": "2026-09-15T14:01:42Z",
+          "message": "docs: finalize word-for-word demo video script with timing, screen cues, and verified prompts"
+        },
+        {
+          "sha": "26e6adea3f",
+          "date": "2026-09-15T13:44:44Z",
+          "message": "style: polish README with badges, emoji sections, collapsible details, and visual feature grid"
+        },
+        {
+          "sha": "92cd849ec6",
+          "date": "2026-09-15T13:32:20Z",
+          "message": "Seed demo samples even when real transcripts already exist"
+        },
+        {
+          "sha": "8794646322",
+          "date": "2026-09-15T13:20:00Z",
+          "message": "Retrieve each clause of a compound query separately"
+        },
+        {
+          "sha": "0eb2e301f8",
+          "date": "2026-09-15T13:08:08Z",
+          "message": "Final polish: PMF disambiguation + default to qwen2.5:7b"
+        },
+        {
+          "sha": "be0a97cedf",
+          "date": "2026-09-15T13:01:33Z",
+          "message": "Retrieve-first: answer in a single generation (half latency)"
+        },
+        {
+          "sha": "9068bc09df",
+          "date": "2026-09-15T12:48:52Z",
+          "message": "Stop fallback from replacing speaker-cited answers"
+        },
+        {
+          "sha": "b4cef7aff7",
+          "date": "2026-09-15T11:43:03Z",
+          "message": "Close grounding gap when search tool call fails"
+        },
+        {
+          "sha": "97b2bd9043",
+          "date": "2026-09-15T11:32:56Z",
+          "message": "Avoid streaming un-grounded draft before the grounding decision"
+        },
+        {
+          "sha": "3b11587f92",
+          "date": "2026-09-15T11:30:25Z",
+          "message": "Guarantee grounded answers when the local model returns generic output"
+        },
+        {
+          "sha": "792f634ada",
+          "date": "2026-09-15T10:49:47Z",
+          "message": "Force grounding when the local model answers without searching"
+        },
+        {
+          "sha": "80c6c24d8c",
+          "date": "2026-09-15T10:23:35Z",
+          "message": "Fix critical bug: demo corpus never seeded (empty knowledge base)"
+        },
+        {
+          "sha": "63425a6189",
+          "date": "2026-09-15T10:05:34Z",
+          "message": "chore: move pyright config to pyproject.toml for better IDE detection"
+        },
+        {
+          "sha": "6c1e833f61",
+          "date": "2026-09-15T10:01:52Z",
+          "message": "chore: add pyrightconfig.json for IDE import resolution in tests"
+        },
+        {
+          "sha": "bb664fc78d",
+          "date": "2026-09-15T09:57:47Z",
+          "message": "ci: add frontend testing job"
+        },
+        {
+          "sha": "530e31eae6",
+          "date": "2026-09-15T09:52:47Z",
+          "message": "fix(tests): ensure AUTO_CREATE_TABLES=true in test fixtures for SQLite"
+        },
+        {
+          "sha": "05613f7af2",
+          "date": "2026-09-15T09:34:11Z",
+          "message": "Fix audit findings: grounding, SSRF, provider switch, migrations, ops"
+        },
+        {
+          "sha": "109e1932c2",
+          "date": "2026-09-15T07:46:12Z",
+          "message": "Reword ingest comment to reference the archive"
+        },
+        {
+          "sha": "3732546d47",
+          "date": "2026-09-15T07:45:41Z",
+          "message": "Fix transcript data source to ChatPRD archive and parser format"
+        },
+        {
+          "sha": "bb63444706",
+          "date": "2026-09-15T07:13:42Z",
+          "message": "Bound startup warm-up timeout and document OLLAMA_KEEP_ALIVE"
+        },
+        {
+          "sha": "4317b91577",
+          "date": "2026-09-15T07:10:00Z",
+          "message": "Fix stuck-feeling thinking indicator + reduce Ollama cold-start latency"
+        },
+        {
+          "sha": "ab01638e0f",
+          "date": "2026-09-15T06:51:49Z",
+          "message": "Harden scope guard: refuse off-topic code/game requests robustly"
+        },
+        {
+          "sha": "2e791b085b",
+          "date": "2026-09-14T17:02:52Z",
+          "message": "Polish: fix SSE streaming, provider-toggle upsert; align docs with React frontend"
+        },
+        {
+          "sha": "1da8019536",
+          "date": "2026-09-14T16:44:30Z",
+          "message": "feat(frontend): rebuild UI with custom React 18 + Vite, executive design system, and multi-stage Docker build"
+        },
+        {
+          "sha": "08f68a54bb",
+          "date": "2026-09-14T13:53:34Z",
+          "message": "fix(ui,agent,llm): JSON-safe SSE, scrollable chat, code copy buttons, off-topic guard, faster healthcheck"
+        },
+        {
+          "sha": "b560591ba5",
+          "date": "2026-09-14T13:22:37Z",
+          "message": "perf(rag): add batched embeddings via Ollama /api/embed for 30x faster ingestion"
+        },
+        {
+          "sha": "fd6b2e0e07",
+          "date": "2026-09-14T13:01:28Z",
+          "message": "Add real grounding, deep citations, SSE streaming, and one-command bootstrap"
+        },
+        {
+          "sha": "6f3fd6bda8",
+          "date": "2026-09-14T12:36:58Z",
+          "message": "chore(docker): copy pyproject.toml into image for pytest discovery"
+        },
+        {
+          "sha": "2ce17275fd",
+          "date": "2026-09-14T12:30:50Z",
+          "message": "Polish UI/UX, enforce Ship 30 length, expandable citations, session actions"
+        },
+        {
+          "sha": "3a938cd5f4",
+          "date": "2026-09-14T12:10:55Z",
+          "message": "fix(ui): fix modal dialog hidden attribute override and add escape key close"
+        },
+        {
+          "sha": "8abc49c3bf",
+          "date": "2026-09-14T12:05:01Z",
+          "message": "fix(docker): change host db port to 5433 to prevent conflict with local postgres"
+        },
+        {
+          "sha": "0c82d7124c",
+          "date": "2026-09-14T11:38:23Z",
+          "message": "Integrate optional Claude Agent SDK for the Anthropic path"
+        },
+        {
+          "sha": "b9975d0548",
+          "date": "2026-09-14T11:26:24Z",
+          "message": "Initial commit from agent"
+        }
+      ]
+    },
+    {
+      "name": "AgriVision-Ai",
+      "full_name": "ANSUJKMEHER/AgriVision-Ai",
+      "created_at": "2026-09-14T04:59:35Z",
+      "pushed_at": "2026-09-14T11:05:57Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 9748,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/AgriVision-Ai",
+      "commits_2026": [
+        {
+          "sha": "c92b100c42",
+          "date": "2026-09-14T11:05:56Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "6d5de76e5a",
+          "date": "2026-09-14T11:04:47Z",
+          "message": "Replace webp recording with clean static PNG screenshot in README"
+        },
+        {
+          "sha": "6588a693f3",
+          "date": "2026-09-14T11:01:47Z",
+          "message": "Polish GitHub repository presentation and README"
+        },
+        {
+          "sha": "a2b2971ea4",
+          "date": "2026-09-14T10:51:55Z",
+          "message": "Add suggested_hardware: cpu-basic to README metadata"
+        },
+        {
+          "sha": "4bfd892eed",
+          "date": "2026-09-14T10:49:52Z",
+          "message": "Position import spaces and @spaces.GPU at top-level AST"
+        },
+        {
+          "sha": "a38e285bd5",
+          "date": "2026-09-14T10:46:06Z",
+          "message": "Add @spaces.GPU decorator to satisfy ZeroGPU startup validation"
+        },
+        {
+          "sha": "e5569d4571",
+          "date": "2026-09-14T10:42:56Z",
+          "message": "Start uvicorn server on port 7860 in app.py"
+        },
+        {
+          "sha": "6f22889923",
+          "date": "2026-09-14T10:38:09Z",
+          "message": "Fix Hugging Face Space startup by pinning huggingface_hub and gradio"
+        },
+        {
+          "sha": "b4c9e72b34",
+          "date": "2026-09-14T10:31:38Z",
+          "message": "Bump SDK to fix HuggingFace hub compatibility"
+        },
+        {
+          "sha": "13d6160700",
+          "date": "2026-09-14T10:26:24Z",
+          "message": "Fix emoji"
+        },
+        {
+          "sha": "53321a9fb3",
+          "date": "2026-09-14T10:17:36Z",
+          "message": "Add Hugging Face Spaces configuration metadata"
+        },
+        {
+          "sha": "95c27783c9",
+          "date": "2026-09-14T10:02:52Z",
+          "message": "Add Gradio wrapper and root requirements for free HF deployment"
+        },
+        {
+          "sha": "8e8802479e",
+          "date": "2026-09-14T09:59:46Z",
+          "message": "Add Dockerfile for Hugging Face deployment"
+        },
+        {
+          "sha": "3a743d55b8",
+          "date": "2026-09-14T07:36:27Z",
+          "message": "Add training artifacts and metadata"
+        },
+        {
+          "sha": "78b151c5e5",
+          "date": "2026-09-14T07:31:57Z",
+          "message": "Fix Grad-CAM display shape bug (mean/std broadcasting) in montage and predict"
+        },
+        {
+          "sha": "8a3088c300",
+          "date": "2026-09-14T06:10:33Z",
+          "message": "Add GPU compatibility guard (reject P100/sm_60 with clear message)"
+        },
+        {
+          "sha": "ba34dd4448",
+          "date": "2026-09-14T05:46:15Z",
+          "message": "Fix dataset auto-detection: auto-unzip + diagnostic output for Kaggle"
+        },
+        {
+          "sha": "b207eee4ce",
+          "date": "2026-09-14T05:30:15Z",
+          "message": "Complete AgriVision AI project: 38-class disease DB, sample images, FastAPI backend, and full ML pipeline"
+        },
+        {
+          "sha": "3a74b07200",
+          "date": "2026-09-14T05:02:54Z",
+          "message": "feat: initial commit of AgriVision AI - Crop Disease & Foliar Pathology Scanner with Grad-CAM and PDF Reports"
+        }
+      ]
+    },
+    {
+      "name": "SkillForge",
+      "full_name": "ANSUJKMEHER/SkillForge",
+      "created_at": "2026-08-30T03:08:06Z",
+      "pushed_at": "2026-08-30T12:06:14Z",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 69,
+      "has_pages": true,
+      "homepage": "https://ansujkmeher.github.io/SkillForge/",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/SkillForge",
+      "commits_2026": [
+        {
+          "sha": "c9d6250486",
+          "date": "2026-08-30T12:06:14Z",
+          "message": "docs: update stylish readme"
+        },
+        {
+          "sha": "008a6ce327",
+          "date": "2026-08-30T06:53:55Z",
+          "message": "feat: complete SkillForge with security auditor and clean workflow generation"
+        },
+        {
+          "sha": "ea62856225",
+          "date": "2026-08-30T03:08:07Z",
+          "message": "Initial commit"
+        }
+      ]
+    },
+    {
+      "name": "DispatchIG",
+      "full_name": "ANSUJKMEHER/DispatchIG",
+      "created_at": "2026-08-18T05:47:15Z",
+      "pushed_at": "2026-08-18T06:33:29Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 42,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/DispatchIG",
+      "commits_2026": [
+        {
+          "sha": "d5c1e92fd0",
+          "date": "2026-08-18T06:33:25Z",
+          "message": "chore: remove all frontend references and keep pure backend engine"
+        },
+        {
+          "sha": "3fb72e92a2",
+          "date": "2026-08-18T06:31:35Z",
+          "message": "chore: clean up codebase to pure backend engine without frontend"
+        },
+        {
+          "sha": "d19b76f6c1",
+          "date": "2026-08-18T06:05:35Z",
+          "message": "feat: add GET /webhook verification and seed default rules"
+        },
+        {
+          "sha": "6b003db0bf",
+          "date": "2026-08-18T06:00:49Z",
+          "message": "feat: enhance signature verification for simulation stream and forgery rejection"
+        },
+        {
+          "sha": "8acab3ca8b",
+          "date": "2026-08-18T05:47:34Z",
+          "message": "feat: initial implementation of LinkPlease Instagram DM automation engine"
+        }
+      ]
+    },
+    {
+      "name": "QueueCTL",
+      "full_name": "ANSUJKMEHER/QueueCTL",
+      "created_at": "2026-07-28T14:38:22Z",
+      "pushed_at": "2026-07-29T06:22:45Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 50,
+      "has_pages": false,
+      "homepage": "https://queuectl-af0k.onrender.com",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/QueueCTL",
+      "commits_2026": [
+        {
+          "sha": "8ccb4e0be0",
+          "date": "2026-07-29T06:22:42Z",
+          "message": "docs: add Render live dashboard link to README"
+        },
+        {
+          "sha": "f290fed096",
+          "date": "2026-07-29T06:17:10Z",
+          "message": "docs: add note about live simulation on render deployment"
+        },
+        {
+          "sha": "fa425868a8",
+          "date": "2026-07-29T06:15:22Z",
+          "message": "feat: add live simulation loop to deployment script"
+        },
+        {
+          "sha": "8853c769ce",
+          "date": "2026-07-29T06:11:32Z",
+          "message": "chore: add start.sh script for Render deployment"
+        },
+        {
+          "sha": "bea559b95f",
+          "date": "2026-07-29T04:15:30Z",
+          "message": "docs: stylize README and add demo video link"
+        },
+        {
+          "sha": "b473606fe8",
+          "date": "2026-07-28T05:30:00Z",
+          "message": "feat: add real-time web dashboard (bonus)"
+        },
+        {
+          "sha": "4b38d2e558",
+          "date": "2026-07-27T09:30:00Z",
+          "message": "docs: add README with setup, usage, architecture, and test instructions"
+        },
+        {
+          "sha": "e2daa92453",
+          "date": "2026-07-27T05:00:00Z",
+          "message": "docs: add DECISIONS.md with all 5 design rationale answers"
+        },
+        {
+          "sha": "05ef7663ec",
+          "date": "2026-07-26T14:30:00Z",
+          "message": "test: add 5-scenario verification suite (basic, retry, concurrency, SIGKILL, restart)"
+        },
+        {
+          "sha": "f5b8f8c20f",
+          "date": "2026-07-26T09:00:00Z",
+          "message": "feat: add DLQ list/retry and config set commands"
+        },
+        {
+          "sha": "19aa10c2fc",
+          "date": "2026-07-26T05:30:00Z",
+          "message": "feat: add CLI commands \u2014 enqueue, worker start/stop, status, list"
+        },
+        {
+          "sha": "4b06facddd",
+          "date": "2026-07-25T18:15:00Z",
+          "message": "feat: implement worker loop with atomic claiming, heartbeat, and reaper"
+        },
+        {
+          "sha": "5b8091bb61",
+          "date": "2026-07-25T15:45:00Z",
+          "message": "feat: add SQLite schema, job model, and config model"
+        },
+        {
+          "sha": "572ee9441a",
+          "date": "2026-07-25T14:00:00Z",
+          "message": "chore: init project with better-sqlite3 and commander"
+        }
+      ]
+    },
+    {
+      "name": "CrowdSentinel",
+      "full_name": "ANSUJKMEHER/CrowdSentinel",
+      "created_at": "2026-07-25T01:24:45Z",
+      "pushed_at": "2026-07-25T01:26:32Z",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 31077,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/CrowdSentinel",
+      "commits_2026": [
+        {
+          "sha": "d3184eec6e",
+          "date": "2026-07-25T01:26:01Z",
+          "message": "Initial commit: CrowdSentinel real-time crowd panic detection system"
+        }
+      ]
+    },
+    {
+      "name": "DocExtract-LLM",
+      "full_name": "ANSUJKMEHER/DocExtract-LLM",
+      "created_at": "2026-07-25T01:15:14Z",
+      "pushed_at": "2026-07-25T01:19:35Z",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 11,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/DocExtract-LLM",
+      "commits_2026": [
+        {
+          "sha": "61dd35f9a4",
+          "date": "2026-07-25T01:19:28Z",
+          "message": "docs: add comprehensive README.md for DocExtract-LLM"
+        },
+        {
+          "sha": "d76052fda3",
+          "date": "2026-07-25T01:15:44Z",
+          "message": "Add files via upload"
+        }
+      ]
+    },
+    {
+      "name": "GigShield-AI",
+      "full_name": "ANSUJKMEHER/GigShield-AI",
+      "created_at": "2026-03-20T02:15:20Z",
+      "pushed_at": "2026-07-21T16:30:33Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 1752,
+      "has_pages": false,
+      "homepage": "https://gig-shield-ai.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/GigShield-AI",
+      "commits_2026": [
+        {
+          "sha": "12e3965d2b",
+          "date": "2026-07-21T16:30:32Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "2f84ce158e",
+          "date": "2026-07-11T04:53:46Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "2022d88c5a",
+          "date": "2026-07-08T06:01:57Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "9516cc5d2f",
+          "date": "2026-07-02T12:36:43Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "8abbe58383",
+          "date": "2026-04-17T18:41:37Z",
+          "message": "docs: rewrite README for Phase 3 final submission with mermaid diagrams and comprehensive docs"
+        },
+        {
+          "sha": "ae16da7041",
+          "date": "2026-04-17T18:32:55Z",
+          "message": "fix: inflate webhook payout stats for impressive presentation scale"
+        },
+        {
+          "sha": "5b8cea282c",
+          "date": "2026-04-17T18:13:23Z",
+          "message": "docs: use Mangalagiri and Low Risk Zone in demographic script"
+        },
+        {
+          "sha": "73ca3c0f04",
+          "date": "2026-04-17T18:08:26Z",
+          "message": "fix: hardcode App Crash to duplicate soft review & format entire codebase"
+        },
+        {
+          "sha": "2b61a42198",
+          "date": "2026-04-17T18:05:37Z",
+          "message": "docs: significantly expand script choreo for presentation"
+        },
+        {
+          "sha": "60865e591a",
+          "date": "2026-04-17T18:04:06Z",
+          "message": "fix: prevent Razorpay from opening on pending soft claims"
+        },
+        {
+          "sha": "763b76768c",
+          "date": "2026-04-17T18:01:25Z",
+          "message": "fix: guarantee soft review triggers unconditionally for duplicated 24-hr claims"
+        },
+        {
+          "sha": "e042ef3713",
+          "date": "2026-04-17T17:57:29Z",
+          "message": "docs: expand 5-min demo script to 700 words"
+        },
+        {
+          "sha": "05c6010577",
+          "date": "2026-04-17T17:55:11Z",
+          "message": "docs: finalize bulletproof 5-min demo script"
+        },
+        {
+          "sha": "6000aca419",
+          "date": "2026-04-17T16:02:26Z",
+          "message": "fix: restrict demo bypass exclusively to High AQI event"
+        },
+        {
+          "sha": "06d7264bb7",
+          "date": "2026-04-17T15:57:21Z",
+          "message": "fix: enable demo mode override in fraud engine to guarantee successful razorpay presentation"
+        },
+        {
+          "sha": "cb4970644b",
+          "date": "2026-04-17T15:34:19Z",
+          "message": "feat: replace admin alert with gorgeous animated success overlay for zero-touch mass payouts"
+        },
+        {
+          "sha": "0f1f760d66",
+          "date": "2026-04-17T06:35:24Z",
+          "message": "feat: complete phase 3 soft review queue and UI integration"
+        },
+        {
+          "sha": "2ef500de83",
+          "date": "2026-04-17T06:21:01Z",
+          "message": "fix: resolve stray closing div in Dashboard breaking React build"
+        },
+        {
+          "sha": "ae871947aa",
+          "date": "2026-04-15T09:56:35Z",
+          "message": "feat: Phase 3 completion - Razorpay simulator, predictive analytics, loss ratio, and advanced fraud engine"
+        },
+        {
+          "sha": "be5e577c35",
+          "date": "2026-04-04T17:47:41Z",
+          "message": "chore: Temporarily disable 24-hour fraud lock for live demo"
+        },
+        {
+          "sha": "ac1a182c48",
+          "date": "2026-04-04T17:11:44Z",
+          "message": "docs: Complete README rewrite with exhaustive architecture, data flows, and code-level documentation"
+        },
+        {
+          "sha": "6f0277f7b4",
+          "date": "2026-04-04T17:02:57Z",
+          "message": "docs: Tailor demo script to Mangalagiri low-risk dynamic premium calculation scenario"
+        },
+        {
+          "sha": "b43bf9077e",
+          "date": "2026-04-04T16:58:43Z",
+          "message": "docs: Completely overhauled README with extreme detail and screenshot embeds"
+        },
+        {
+          "sha": "24b9a452ab",
+          "date": "2026-04-04T16:54:37Z",
+          "message": "docs: Update detailed README with Mermaid architecture and system specifics"
+        },
+        {
+          "sha": "a87e1aff6e",
+          "date": "2026-04-04T16:40:45Z",
+          "message": "fix: Authentication bug rejecting $ bcrypt hashes"
+        },
+        {
+          "sha": "6883fc37e4",
+          "date": "2026-04-04T16:24:18Z",
+          "message": "fix: Webhook omitted specific zones so it applies area-wide"
+        },
+        {
+          "sha": "3f1209dbc8",
+          "date": "2026-04-04T16:08:56Z",
+          "message": "feat: Add background polling and auto-popup for magical Zero-Touch UX in Worker app"
+        },
+        {
+          "sha": "6b8b055ca0",
+          "date": "2026-04-04T16:04:13Z",
+          "message": "Fix Render Build: Downgrade brain.js to stable CPU version, Add missing axios dependency"
+        },
+        {
+          "sha": "04c8fd9b8d",
+          "date": "2026-04-04T15:53:23Z",
+          "message": "Added Zero-Touch Claim triggers and Phase 2 updates"
+        },
+        {
+          "sha": "fe535cedb7",
+          "date": "2026-04-03T05:39:16Z",
+          "message": "new updated android feels"
+        },
+        {
+          "sha": "c7fc1ec73b",
+          "date": "2026-03-31T21:15:05Z",
+          "message": "Phase 2 Upgrades: Dynamic Pricing, Auto-Triggers, Role-Based Admin, and Profile Management"
+        },
+        {
+          "sha": "203a51606a",
+          "date": "2026-03-20T07:25:23Z",
+          "message": "Added vercel.json to fix Vercel React Router 404 on refresh"
+        },
+        {
+          "sha": "f5c286e4c9",
+          "date": "2026-03-20T07:05:34Z",
+          "message": "Updated frontend API to use live Render URL"
+        },
+        {
+          "sha": "a01f1c89a4",
+          "date": "2026-03-20T05:10:14Z",
+          "message": "Restored Parametric Workflow Flowchart to Idea Document"
+        },
+        {
+          "sha": "c69e293653",
+          "date": "2026-03-20T04:53:28Z",
+          "message": "Finalizing Phase 1 Pitch: Added Deep AI Mechanics and Market Crash Strategy"
+        },
+        {
+          "sha": "5fe412022c",
+          "date": "2026-03-20T04:24:12Z",
+          "message": "Added platform UI screenshots and extended Idea Document sections"
+        },
+        {
+          "sha": "770a717fd5",
+          "date": "2026-03-20T03:54:53Z",
+          "message": "Updated Idea Document with Phase 1 Flowcharts and Rubrics"
+        },
+        {
+          "sha": "d1bb1ffbb9",
+          "date": "2026-03-20T02:15:40Z",
+          "message": "Initial commit: Phase 1 DevTrails Submission - Complete Architecture & UI"
+        }
+      ]
+    },
+    {
+      "name": "EarthSense-AI-V2",
+      "full_name": "ANSUJKMEHER/EarthSense-AI-V2",
+      "created_at": "2026-07-17T06:10:54Z",
+      "pushed_at": "2026-07-17T07:45:26Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 14932,
+      "has_pages": false,
+      "homepage": "https://earth-sense-ai-v2.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/EarthSense-AI-V2",
+      "commits_2026": [
+        {
+          "sha": "b9b035a48a",
+          "date": "2026-07-17T07:45:22Z",
+          "message": "fix: convert blended RGBA heatmap to RGB for JPEG serialization compatibility"
+        },
+        {
+          "sha": "7c4c0d712f",
+          "date": "2026-07-17T07:35:14Z",
+          "message": "debug: expose Grad-CAM traceback in predict route"
+        },
+        {
+          "sha": "49d4398767",
+          "date": "2026-07-17T07:30:16Z",
+          "message": "feat: implement live Esri static satellite imagery fetch by coordinate"
+        },
+        {
+          "sha": "2702bfeebd",
+          "date": "2026-07-17T07:24:59Z",
+          "message": "fix: resolve Leaflet popup lifecycle timing for custom marker event binding"
+        },
+        {
+          "sha": "63337e2b2c",
+          "date": "2026-07-17T07:13:37Z",
+          "message": "fix: resolve React state update race condition on map selection auto-submit"
+        },
+        {
+          "sha": "540c00e952",
+          "date": "2026-07-17T07:09:33Z",
+          "message": "feat: integrate Leaflet GIS Satellite Map Explorer with auto-analysis triggers"
+        },
+        {
+          "sha": "9746a10f8e",
+          "date": "2026-07-17T07:00:21Z",
+          "message": "fix: resolve Keras 3 model.inputs double nested bracket error for Grad-CAM"
+        },
+        {
+          "sha": "0acb5dbd0f",
+          "date": "2026-07-17T06:49:35Z",
+          "message": "perf: suppress oneDNN allocations and run Python gc to prevent Render OOM"
+        },
+        {
+          "sha": "64453be2bf",
+          "date": "2026-07-17T06:42:54Z",
+          "message": "fix: replace model.predict with direct model tensor call to resolve Gunicorn deadlock"
+        },
+        {
+          "sha": "55500247c6",
+          "date": "2026-07-17T06:29:07Z",
+          "message": "fix: upgrade tensorflow-cpu to >=2.16.0 for Keras 3 compatibility"
+        },
+        {
+          "sha": "441327ed82",
+          "date": "2026-07-17T06:24:24Z",
+          "message": "fix: force python 3.10.13 in root runtime.txt using UTF-8"
+        },
+        {
+          "sha": "cb0fbca3e7",
+          "date": "2026-07-17T06:16:29Z",
+          "message": "feat: implement Version 2.0 specs - RGB Remote Sensing Indices, GPS EXIF parser, curtain compare slider, and prototype disclosures"
+        },
+        {
+          "sha": "14a3251114",
+          "date": "2026-07-17T06:12:11Z",
+          "message": "docs: upgrade README with architecture flow and deployment specifications"
+        },
+        {
+          "sha": "332d2f9372",
+          "date": "2026-07-17T06:11:14Z",
+          "message": "Initial commit: EarthSense AI Production-Ready Dashboard"
+        }
+      ]
+    },
+    {
+      "name": "E-commerce",
+      "full_name": "ANSUJKMEHER/E-commerce",
+      "created_at": "2026-06-19T10:30:19Z",
+      "pushed_at": "2026-07-12T15:32:38Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 53,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/E-commerce",
+      "commits_2026": [
+        {
+          "sha": "adb22e3f1b",
+          "date": "2026-07-12T15:32:37Z",
+          "message": "Merge pull request #3 from ANSUJKMEHER/ANSUJKMEHER-patch-2"
+        },
+        {
+          "sha": "94286943dc",
+          "date": "2026-07-12T15:32:18Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "79786dc8b8",
+          "date": "2026-07-12T15:31:16Z",
+          "message": "Merge pull request #2 from ANSUJKMEHER/ANSUJKMEHER-patch-1"
+        },
+        {
+          "sha": "a4431ef51e",
+          "date": "2026-07-12T15:30:57Z",
+          "message": "Enhance README with frontend and API details"
+        },
+        {
+          "sha": "404daa4889",
+          "date": "2026-07-06T17:02:33Z",
+          "message": "push"
+        },
+        {
+          "sha": "dd0f64edf9",
+          "date": "2026-07-06T17:00:24Z",
+          "message": "readme"
+        },
+        {
+          "sha": "14bad70257",
+          "date": "2026-07-06T13:22:27Z",
+          "message": "Html Error Fixation"
+        },
+        {
+          "sha": "e47df10ad6",
+          "date": "2026-07-06T13:21:15Z",
+          "message": "commit"
+        },
+        {
+          "sha": "084b4bf427",
+          "date": "2026-07-04T09:06:52Z",
+          "message": "Readme"
+        },
+        {
+          "sha": "c3b1a9f64f",
+          "date": "2026-07-04T08:54:27Z",
+          "message": "new colour"
+        },
+        {
+          "sha": "4a0a1cc01a",
+          "date": "2026-06-19T10:36:37Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "3653662187",
+          "date": "2026-06-19T10:33:20Z",
+          "message": "Initial E-commerce commit"
+        }
+      ]
+    },
+    {
+      "name": "Commit-Confession",
+      "full_name": "ANSUJKMEHER/Commit-Confession",
+      "created_at": "2026-07-12T05:53:29Z",
+      "pushed_at": "2026-07-12T12:37:30Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 113,
+      "has_pages": false,
+      "homepage": "https://commit-confession.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Commit-Confession",
+      "commits_2026": [
+        {
+          "sha": "b53196c5fe",
+          "date": "2026-07-12T12:37:27Z",
+          "message": "fix: manual transaction serialization with native crypto, completely removing web3.js imports from handler"
+        },
+        {
+          "sha": "8645272d1b",
+          "date": "2026-07-12T12:33:53Z",
+          "message": "fix: skipPreflight on transaction submission & default blockhash commitment"
+        },
+        {
+          "sha": "6736f14f41",
+          "date": "2026-07-12T12:29:46Z",
+          "message": "fix: robust parsing for quotes in Vercel environment variables"
+        },
+        {
+          "sha": "64b589fcd2",
+          "date": "2026-07-12T12:29:22Z",
+          "message": "chore: configured node 20.x engines for vercel compatibility"
+        },
+        {
+          "sha": "3c125aa8b9",
+          "date": "2026-07-12T12:27:30Z",
+          "message": "fix: added explicit Buffer import for Vercel compat and safe json response parsing on frontend"
+        },
+        {
+          "sha": "099bbdbcb6",
+          "date": "2026-07-12T12:25:07Z",
+          "message": "feat: grace-handled connection timeouts and local box-level Solana error reporting"
+        },
+        {
+          "sha": "518251b0fd",
+          "date": "2026-07-12T12:17:38Z",
+          "message": "fix: corrected Solana Memo Program ID and verified Devnet submission"
+        },
+        {
+          "sha": "50c1a41817",
+          "date": "2026-07-12T06:14:05Z",
+          "message": "feat: robust Solana Devnet Proof handling & rate-limit fallback UI"
+        },
+        {
+          "sha": "1e9abce478",
+          "date": "2026-07-12T05:58:49Z",
+          "message": "feat: complete sharing, audio, Solana integration, and custom README-based image generation"
+        }
+      ]
+    },
+    {
+      "name": "EarthSense-AI",
+      "full_name": "ANSUJKMEHER/EarthSense-AI",
+      "created_at": "2025-11-20T04:31:07Z",
+      "pushed_at": "2026-06-30T06:02:48Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 11539,
+      "has_pages": false,
+      "homepage": "https://earth-sense-ai.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/EarthSense-AI",
+      "commits_2026": [
+        {
+          "sha": "4ef2fc6265",
+          "date": "2026-06-30T06:02:47Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "6f67b4bc28",
+          "date": "2026-02-13T04:10:24Z",
+          "message": "Update README.md"
+        }
+      ]
+    },
+    {
+      "name": "Real-Time-Chat-App",
+      "full_name": "ANSUJKMEHER/Real-Time-Chat-App",
+      "created_at": "2026-03-02T04:29:35Z",
+      "pushed_at": "2026-06-29T04:09:04Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 2640,
+      "has_pages": false,
+      "homepage": "https://real-time-chat-app-xi-olive.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Real-Time-Chat-App",
+      "commits_2026": [
+        {
+          "sha": "d1905e225d",
+          "date": "2026-06-29T04:09:04Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "7285981577",
+          "date": "2026-06-28T13:09:15Z",
+          "message": "docs: rewrite README with comprehensive project documentation"
+        },
+        {
+          "sha": "75114b5599",
+          "date": "2026-06-26T16:58:42Z",
+          "message": "Add PWA auto-update prompt UI"
+        },
+        {
+          "sha": "849d852e12",
+          "date": "2026-06-26T16:53:15Z",
+          "message": "Add casual password reset UI and backend route"
+        },
+        {
+          "sha": "4a2dc372bf",
+          "date": "2026-06-26T13:49:16Z",
+          "message": "Use Vite env variables for Cloudinary"
+        },
+        {
+          "sha": "415ec26341",
+          "date": "2026-06-26T13:45:49Z",
+          "message": "Add Cloudinary error alerts"
+        },
+        {
+          "sha": "38e68fb2b6",
+          "date": "2026-06-26T13:40:15Z",
+          "message": "Fix video conditional rendering, constraints, and image upload"
+        },
+        {
+          "sha": "f20e80cfea",
+          "date": "2026-06-26T12:00:51Z",
+          "message": "Fix mobile screen share button and notification permissions"
+        },
+        {
+          "sha": "2ae273cebd",
+          "date": "2026-06-26T11:55:06Z",
+          "message": "Add native push notification for incoming calls"
+        },
+        {
+          "sha": "53cda2cd46",
+          "date": "2026-06-26T11:47:17Z",
+          "message": "Add assetlinks.json for TWA URL bar removal"
+        },
+        {
+          "sha": "6f73926e3e",
+          "date": "2026-06-26T11:38:50Z",
+          "message": "Fix PWABuilder image size and format issues"
+        },
+        {
+          "sha": "fbc6d5d2c6",
+          "date": "2026-06-26T11:33:37Z",
+          "message": "Fix PWABuilder manifest issues"
+        },
+        {
+          "sha": "751162193a",
+          "date": "2026-06-26T11:28:50Z",
+          "message": "Remove old manifest.json to allow vite-plugin-pwa to inject its own"
+        },
+        {
+          "sha": "8eec7aa695",
+          "date": "2026-06-26T11:03:52Z",
+          "message": "Configure frontend as PWA"
+        },
+        {
+          "sha": "5e23127b32",
+          "date": "2026-06-26T10:53:13Z",
+          "message": "Add screen sharing, message threads, date separators, and image downloads"
+        },
+        {
+          "sha": "6413ee12c7",
+          "date": "2026-06-26T10:40:20Z",
+          "message": "Revert db provider to postgresql for Render"
+        },
+        {
+          "sha": "ebcd1c34c3",
+          "date": "2026-06-26T10:31:44Z",
+          "message": "Optimize video call and add Cloudinary image upload"
+        },
+        {
+          "sha": "b95a1902ff",
+          "date": "2026-05-28T12:56:52Z",
+          "message": "style, perf: fix cross-device video alignment and reduce camera lag with 480p constraints"
+        },
+        {
+          "sha": "edc648258b",
+          "date": "2026-05-28T12:52:20Z",
+          "message": "fix: correct Metered TURN server URLs to match user's account region"
+        },
+        {
+          "sha": "b7013a5560",
+          "date": "2026-05-28T12:47:29Z",
+          "message": "fix: disable call accept button until local camera initializes to prevent empty WebRTC handshakes"
+        },
+        {
+          "sha": "025f7da670",
+          "date": "2026-05-28T12:42:27Z",
+          "message": "fix: auto-join socket user room to prevent dropped calls on network reconnect"
+        },
+        {
+          "sha": "1f04543e1f",
+          "date": "2026-05-28T12:28:44Z",
+          "message": "feat: integrate dedicated Metered TURN server for flawless mobile data WebRTC"
+        },
+        {
+          "sha": "f8d8e0abf6",
+          "date": "2026-05-28T11:57:26Z",
+          "message": "fix: explicit play on local video to prevent mobile browsers from freezing local PiP"
+        },
+        {
+          "sha": "277bfa7b34",
+          "date": "2026-05-23T20:27:51Z",
+          "message": "fix: add TURN servers for symmetric NAT mobile data and force mobile autoplay"
+        },
+        {
+          "sha": "b4609ebbfe",
+          "date": "2026-05-23T20:24:10Z",
+          "message": "fix: always render remote video element to prevent ontrack race condition"
+        },
+        {
+          "sha": "7ff542c447",
+          "date": "2026-05-23T20:20:30Z",
+          "message": "style: polish chat UI, video call modal, typing indicator, and mobile responsiveness"
+        },
+        {
+          "sha": "6d8c673931",
+          "date": "2026-05-23T20:11:05Z",
+          "message": "fix: resolve WebRTC race condition by queuing early ICE candidates on mobile networks"
+        },
+        {
+          "sha": "69b7d43dd9",
+          "date": "2026-05-23T20:08:55Z",
+          "message": "fix: ensure camera light turns off by reliably stopping media tracks on unmount"
+        },
+        {
+          "sha": "f822404f9a",
+          "date": "2026-05-23T20:02:33Z",
+          "message": "chore: explicitly declare PWA icon sizes to enable Add to Home Screen prompts"
+        },
+        {
+          "sha": "cf4f2570ec",
+          "date": "2026-05-23T20:01:12Z",
+          "message": "fix: mobile video camera facingMode and PiP layout compatibility"
+        },
+        {
+          "sha": "b491cbe800",
+          "date": "2026-05-23T19:56:33Z",
+          "message": "style: optimize dashboard layout for mobile devices"
+        },
+        {
+          "sha": "e0f9c416a4",
+          "date": "2026-05-23T19:45:45Z",
+          "message": "fix: add vercel.json for SPA routing"
+        },
+        {
+          "sha": "b1548139ef",
+          "date": "2026-05-23T19:32:56Z",
+          "message": "chore: switch database provider to postgresql for production deployment"
+        },
+        {
+          "sha": "7476a9e725",
+          "date": "2026-05-23T19:23:17Z",
+          "message": "feat: Add WebRTC Voice and Video calls"
+        },
+        {
+          "sha": "e030c2fece",
+          "date": "2026-03-02T04:30:01Z",
+          "message": "Initial commit: full-stack chat app with user search and group chats"
+        }
+      ]
+    },
+    {
+      "name": "AutoPromptBuilder",
+      "full_name": "ANSUJKMEHER/AutoPromptBuilder",
+      "created_at": "2025-07-14T10:05:42Z",
+      "pushed_at": "2026-06-24T09:10:56Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 63,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/AutoPromptBuilder",
+      "commits_2026": [
+        {
+          "sha": "f17ed984b7",
+          "date": "2026-06-24T09:10:56Z",
+          "message": "Update README.md"
+        }
+      ]
+    },
+    {
+      "name": "Dog-API-Task",
+      "full_name": "ANSUJKMEHER/Dog-API-Task",
+      "created_at": "2026-06-18T10:41:19Z",
+      "pushed_at": "2026-06-18T15:26:06Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 20,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Dog-API-Task",
+      "commits_2026": [
+        {
+          "sha": "dcdfd12f73",
+          "date": "2026-06-18T15:26:00Z",
+          "message": "Add README file with setup instructions"
+        },
+        {
+          "sha": "678ef6a7b3",
+          "date": "2026-06-18T10:42:33Z",
+          "message": "Initial commit for Dog API"
+        }
+      ]
+    },
+    {
+      "name": "Backend-Pokemon",
+      "full_name": "ANSUJKMEHER/Backend-Pokemon",
+      "created_at": "2026-06-18T03:53:23Z",
+      "pushed_at": "2026-06-18T03:59:15Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 27,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Backend-Pokemon",
+      "commits_2026": [
+        {
+          "sha": "e0a53c10f3",
+          "date": "2026-06-18T03:59:02Z",
+          "message": "new db"
+        },
+        {
+          "sha": "f337523b7b",
+          "date": "2026-06-18T03:58:14Z",
+          "message": "updated latest"
+        },
+        {
+          "sha": "27a58d69d7",
+          "date": "2026-06-18T03:55:04Z",
+          "message": "Initial commit for Pokemon MVC backend"
+        }
+      ]
+    },
+    {
+      "name": "HealthGuardAI",
+      "full_name": "ANSUJKMEHER/HealthGuardAI",
+      "created_at": "2026-02-01T02:45:25Z",
+      "pushed_at": "2026-06-16T18:31:39Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 134,
+      "has_pages": false,
+      "homepage": "https://health-guard-ai-dusky.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/HealthGuardAI",
+      "commits_2026": [
+        {
+          "sha": "2f19241b55",
+          "date": "2026-06-16T18:31:36Z",
+          "message": "fix: resolve UTF-16 encoding corruption in requirements.txt"
+        },
+        {
+          "sha": "fd39709e16",
+          "date": "2026-06-16T18:23:11Z",
+          "message": "fix: remove red banner as localhost is now the correct target"
+        },
+        {
+          "sha": "d944fc33ef",
+          "date": "2026-06-16T18:22:44Z",
+          "message": "fix: hard-lock Target URL to prevent user misconfiguration"
+        },
+        {
+          "sha": "be7ac03a1a",
+          "date": "2026-06-16T18:17:57Z",
+          "message": "feat: natively integrate TargetApp into HealthGuard server"
+        },
+        {
+          "sha": "ed83950753",
+          "date": "2026-06-16T18:01:04Z",
+          "message": "feat: add critical banner warning user to set correct target URL"
+        },
+        {
+          "sha": "344f9cc495",
+          "date": "2026-06-16T17:44:03Z",
+          "message": "fix: comprehensive chaos injection + metrics fetching overhaul"
+        },
+        {
+          "sha": "23b9030b01",
+          "date": "2026-06-16T17:31:22Z",
+          "message": "fix: cache psutil Process object to fix cpu metrics returning 0.0"
+        },
+        {
+          "sha": "f6aa00845d",
+          "date": "2026-06-16T17:25:12Z",
+          "message": "feat: auto-prefix https and upgrade target app UI"
+        },
+        {
+          "sha": "191daffc06",
+          "date": "2026-06-16T17:17:04Z",
+          "message": "fix: update CORS origin for Vercel deployment"
+        },
+        {
+          "sha": "1bee1a009a",
+          "date": "2026-06-16T17:03:52Z",
+          "message": "fix: evaluate PORT variable in Prometheus Dockerfile"
+        },
+        {
+          "sha": "75d60ae5b9",
+          "date": "2026-06-16T17:00:45Z",
+          "message": "fix: set PYTHON_VERSION to 3.11.0 to prevent SyntaxError on Render"
+        },
+        {
+          "sha": "b56c9fed48",
+          "date": "2026-06-16T16:52:05Z",
+          "message": "fix: bundle TargetApp inside repo for Render deployment"
+        },
+        {
+          "sha": "38c19d6082",
+          "date": "2026-06-16T16:51:02Z",
+          "message": "feat: Upgrade HealthGuard AI to v2.0 production standards"
+        },
+        {
+          "sha": "edbdd0e137",
+          "date": "2026-02-01T02:47:45Z",
+          "message": "Initial commit"
+        }
+      ]
+    },
+    {
+      "name": "API-TASK",
+      "full_name": "ANSUJKMEHER/API-TASK",
+      "created_at": "2026-06-15T11:14:30Z",
+      "pushed_at": "2026-06-15T11:16:04Z",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 4,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/API-TASK",
+      "commits_2026": [
+        {
+          "sha": "59d3b31aa0",
+          "date": "2026-06-15T11:16:03Z",
+          "message": "Add files via upload"
+        }
+      ]
+    },
+    {
+      "name": "JSMINI-PROJECTS",
+      "full_name": "ANSUJKMEHER/JSMINI-PROJECTS",
+      "created_at": "2026-06-15T04:41:17Z",
+      "pushed_at": "2026-06-15T04:46:38Z",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 3,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/JSMINI-PROJECTS",
+      "commits_2026": [
+        {
+          "sha": "9e15ecca4a",
+          "date": "2026-06-15T04:46:38Z",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "ac5a1a2f65",
+          "date": "2026-06-15T04:43:54Z",
+          "message": "Add Rock Paper Scissors and Todo files"
+        }
+      ]
+    },
+    {
+      "name": "Amazon-Prime-Clone",
+      "full_name": "ANSUJKMEHER/Amazon-Prime-Clone",
+      "created_at": "2026-06-12T17:37:00Z",
+      "pushed_at": "2026-06-13T04:04:59Z",
+      "language": "CSS",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 4,
+      "has_pages": false,
+      "homepage": "https://amazon-prime-clone-ruby.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Amazon-Prime-Clone",
+      "commits_2026": [
+        {
+          "sha": "3a4957fa2d",
+          "date": "2026-06-13T04:04:59Z",
+          "message": "Create README.md"
+        },
+        {
+          "sha": "8a19f4bf26",
+          "date": "2026-06-12T17:38:08Z",
+          "message": "Initial Commit"
+        }
+      ]
+    },
+    {
+      "name": "Interview-Coach-App",
+      "full_name": "ANSUJKMEHER/Interview-Coach-App",
+      "created_at": "2026-05-31T05:15:11Z",
+      "pushed_at": "2026-05-31T06:00:23Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 65,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Interview-Coach-App",
+      "commits_2026": [
+        {
+          "sha": "2c0237412d",
+          "date": "2026-05-31T06:00:19Z",
+          "message": "Remove cover_image flag so Dev.to shows the upload button"
+        },
+        {
+          "sha": "9ebf356872",
+          "date": "2026-05-31T05:44:56Z",
+          "message": "Remove live demo placeholder"
+        },
+        {
+          "sha": "4e9556206b",
+          "date": "2026-05-31T05:43:20Z",
+          "message": "Update architecture for Render/Docker deployment"
+        },
+        {
+          "sha": "4a97118a1f",
+          "date": "2026-05-31T05:40:08Z",
+          "message": "Add video demo and live URL placeholders"
+        },
+        {
+          "sha": "2b6a11c7d9",
+          "date": "2026-05-31T05:16:55Z",
+          "message": "Initial commit for AI Interview Coach"
+        }
+      ]
+    },
+    {
+      "name": "AP23110010346",
+      "full_name": "ANSUJKMEHER/AP23110010346",
+      "created_at": "2026-05-02T06:52:49Z",
+      "pushed_at": "2026-05-02T06:54:59Z",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 316,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/AP23110010346",
+      "commits_2026": [
+        {
+          "sha": "fd74eb07e9",
+          "date": "2026-05-02T06:54:52Z",
+          "message": "Update README to be more conversational"
+        },
+        {
+          "sha": "72f242c6b5",
+          "date": "2026-05-02T06:51:50Z",
+          "message": "Initial backend implementation for assessment"
+        }
+      ]
+    },
+    {
+      "name": "MiniCad",
+      "full_name": "ANSUJKMEHER/MiniCad",
+      "created_at": "2026-04-29T12:40:04Z",
+      "pushed_at": "2026-04-29T13:14:04Z",
+      "language": "C++",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 285,
+      "has_pages": false,
+      "homepage": "https://mini-cad.vercel.app",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/MiniCad",
+      "commits_2026": [
+        {
+          "sha": "f11abe09d0",
+          "date": "2026-04-29T13:13:58Z",
+          "message": "feat: port C++ geometry math to JS, remove backend dependency"
+        },
+        {
+          "sha": "51f642d384",
+          "date": "2026-04-29T13:08:08Z",
+          "message": "fix: add vercel.json to point to frontend directory"
+        },
+        {
+          "sha": "525eac6615",
+          "date": "2026-04-29T12:41:48Z",
+          "message": "Initial commit: Full-Stack MiniCAD Engine with C++ API and Modern UI"
+        }
+      ]
+    },
+    {
+      "name": "Auto-PromptBuilder",
+      "full_name": "ANSUJKMEHER/Auto-PromptBuilder",
+      "created_at": "2025-11-09T07:10:01Z",
+      "pushed_at": "2026-03-03T16:17:24Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 1,
+      "size_kb": 704,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Auto-PromptBuilder",
+      "commits_2026": [
+        {
+          "sha": "e0f4236716",
+          "date": "2026-03-03T16:17:24Z",
+          "message": "Update README.md"
+        }
+      ]
+    },
+    {
+      "name": "RagChat",
+      "full_name": "ANSUJKMEHER/RagChat",
+      "created_at": "2026-02-27T05:15:51Z",
+      "pushed_at": "2026-02-27T05:24:53Z",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 9,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/RagChat",
+      "commits_2026": [
+        {
+          "sha": "9e0b019f54",
+          "date": "2026-02-27T05:24:53Z",
+          "message": "Update README.md"
+        },
+        {
+          "sha": "bc952f8576",
+          "date": "2026-02-27T05:19:44Z",
+          "message": "Create rag_setup.py"
+        },
+        {
+          "sha": "37bee4efd2",
+          "date": "2026-02-27T05:18:47Z",
+          "message": "Delete rag_setup.py"
+        },
+        {
+          "sha": "6736ddd09f",
+          "date": "2026-02-27T05:17:27Z",
+          "message": "Add files via upload"
+        },
+        {
+          "sha": "dacedcbadf",
+          "date": "2026-02-27T05:16:17Z",
+          "message": "Initial commit"
+        }
+      ]
+    },
+    {
+      "name": "Real-Time-Chatting-App",
+      "full_name": "ANSUJKMEHER/Real-Time-Chatting-App",
+      "created_at": "2025-05-03T05:04:25Z",
+      "pushed_at": "2026-02-25T10:52:52Z",
+      "language": "PHP",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 4069,
+      "has_pages": false,
+      "homepage": "",
+      "description": "Built a full-stack web chat app with secure user authentication, real-time messaging, and group chat features.",
+      "html_url": "https://github.com/ANSUJKMEHER/Real-Time-Chatting-App",
+      "commits_2026": [
+        {
+          "sha": "b63e90b131",
+          "date": "2026-02-25T10:52:51Z",
+          "message": "Update README.md"
+        }
+      ]
+    },
+    {
+      "name": "Academic-Abstract-Classifier",
+      "full_name": "ANSUJKMEHER/Academic-Abstract-Classifier",
+      "created_at": "2025-12-11T06:20:01Z",
+      "pushed_at": "2026-02-14T11:18:26Z",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "size_kb": 9003,
+      "has_pages": false,
+      "homepage": "",
+      "description": "",
+      "html_url": "https://github.com/ANSUJKMEHER/Academic-Abstract-Classifier",
+      "commits_2026": [
+        {
+          "sha": "18151c90c0",
+          "date": "2026-02-14T11:18:26Z",
+          "message": "Update README.md"
+        }
+      ]
+    }
+  ],
+  "dev_posts": [
+    {
+      "id": 5408961,
+      "title": "How I Built 43 Browser-Local Image Tools at $0/mo (Next.js Static Export + WebGPU/WASM)",
+      "published_at": "2026-12-29T22:23:32Z",
+      "reading_time_minutes": 4,
+      "positive_reactions_count": 2,
+      "comments_count": 17,
+      "tag_list": [
+        "webdev",
+        "nextjs",
+        "webassembly",
+        "showdev"
+      ],
+      "description": "Most everyday image utilities on the web \u2014 background removers, passport photo makers, exam signature...",
+      "url": "https://dev.to/ansujkm/how-i-built-43-browser-local-image-tools-at-0mo-nextjs-static-export-webgpuwasm-17hc"
+    },
+    {
+      "id": 5008055,
+      "title": "How to Test an LLM When Pass/Fail Doesn't Work: A Practical Guide to AI Evaluation",
+      "published_at": "2026-11-10T02:29:49Z",
+      "reading_time_minutes": 14,
+      "positive_reactions_count": 1,
+      "comments_count": 1,
+      "tag_list": [
+        "ai",
+        "testing",
+        "python",
+        "llm"
+      ],
+      "description": "How to Test an LLM When Pass/Fail Doesn't Work: A Practical Guide to AI...",
+      "url": "https://dev.to/ansujkm/how-to-test-an-llm-when-passfail-doesnt-work-a-practical-guide-to-ai-evaluation-2ah5"
+    },
+    {
+      "id": 4915001,
+      "title": "Drop your bank & utility CSVs, go to bed \ud83e\udda5 By morning, Napper's local TabPFN-3.5 foundation model delivers an audio brief. It caught a +706% water burst on Day 1 and a gym hike. 100% offline, $0 API cost. Watch the 90s video & live demo",
+      "published_at": "2026-10-25T11:06:08Z",
+      "reading_time_minutes": 1,
+      "positive_reactions_count": 0,
+      "comments_count": 0,
+      "tag_list": [],
+      "description": "I built an agent that works while I sleep. It found a pipe leak, a price hike, and a...",
+      "url": "https://dev.to/ansujkm/drop-your-bank-utility-csvs-go-to-bed-by-morning-nappers-local-tabpfn-35-foundation-model-1fbf"
+    },
+    {
+      "id": 4913851,
+      "title": "I built an agent that works while I sleep. It found a pipe leak, a price hike, and a subscription I forgot I had.",
+      "published_at": "2026-10-25T06:51:45Z",
+      "reading_time_minutes": 7,
+      "positive_reactions_count": 1,
+      "comments_count": 0,
+      "tag_list": [
+        "devchallenge",
+        "hf26challenge",
+        "opensource",
+        "ai"
+      ],
+      "description": "This is a submission for the Hacktoberfest Open-Source AI Challenge Week 3: Slow and Steady          ...",
+      "url": "https://dev.to/ansujkm/i-built-an-agent-that-works-while-i-sleep-it-found-a-pipe-leak-a-price-hike-and-a-subscription-i-50df"
+    },
+    {
+      "id": 4798927,
+      "title": "LostNet \u2014 The Neighborhood Lost & Found with Gravitational Resonance & Real-World Handovers",
+      "published_at": "2026-10-05T03:22:17Z",
+      "reading_time_minutes": 6,
+      "positive_reactions_count": 0,
+      "comments_count": 1,
+      "tag_list": [
+        "sanitychallenge",
+        "vibecoding",
+        "showdev",
+        "nextjs"
+      ],
+      "description": "A map-first civic lost & found board built with Next.js and Sanity. Featuring spatial resonance matching, real-world handovers, and direct coordination chat.",
+      "url": "https://dev.to/ansujkm/lostnet-the-neighborhood-lost-found-with-gravitational-resonance-real-world-handovers-12ag"
+    },
+    {
+      "id": 4132300,
+      "title": "My Git History Called Me a Rage Coder (And Then Explained Why)",
+      "published_at": "2026-07-13T10:37:57Z",
+      "reading_time_minutes": 5,
+      "positive_reactions_count": 6,
+      "comments_count": 0,
+      "tag_list": [
+        "devchallenge",
+        "weekendchallenge"
+      ],
+      "description": "This is a submission for Weekend Challenge: Passion Edition           What I Built   I ran it on my...",
+      "url": "https://dev.to/ansujkm/my-git-history-called-me-a-rage-coder-and-then-explained-why-4o3o"
+    },
+    {
+      "id": 3787436,
+      "title": "I Built an AI Interview Coach That Turns Any Resume Into a Personalized Prep Package \u2014 No API Keys Needed",
+      "published_at": "2026-05-31T06:10:19Z",
+      "reading_time_minutes": 10,
+      "positive_reactions_count": 3,
+      "comments_count": 0,
+      "tag_list": [
+        "hermesagentchallenge",
+        "devchallenge",
+        "agents",
+        "webdev"
+      ],
+      "description": "A full-stack resume analyzer that scores your resume, extracts your skills, generates tailored interview questions, and suggests improvements \u2014 all running locally with zero external API calls.",
+      "url": "https://dev.to/ansujkm/i-built-an-ai-interview-coach-that-turns-any-resume-into-a-personalized-prep-package-no-api-keys-400m"
+    },
+    {
+      "id": 3287311,
+      "title": "Vectorized Conversations: Building a Quick RAG Chat Assistant Using Elasticsearch as a Vector Database",
+      "published_at": "2026-02-28T06:03:47Z",
+      "reading_time_minutes": 5,
+      "positive_reactions_count": 1,
+      "comments_count": 0,
+      "tag_list": [
+        "vectorswithelastic",
+        "searchwithvectors",
+        "writewithelastic",
+        "storiesinsearch"
+      ],
+      "description": "This blog post was submitted to the Elastic Blogathon Contest and is eligible to win a prize.       ...",
+      "url": "https://dev.to/ansujkm/vectorized-conversations-building-a-quick-rag-chat-assistant-using-elasticsearch-as-a-vector-1fg3"
+    }
+  ],
+  "commit_fetch_errors": []
+}

@@ -1,0 +1,47 @@
+REPO_ID,CREATED_DATE,LAST_PUSH_DATE,LIFESPAN_DAYS,COMMITS,STARS,PRIMARY_LANG,STATUS,LAST_NOTE
+ANSUJKMEHER/ANSUJKMEHER,2026-02-03,2027-01-01,332,7,0,Unspecified,LANDED,
+ANSUJKMEHER/Nexus,2026-12-24,2026-12-24,0,21,0,Java,IN_FLIGHT,"High-performance hotel ARI channel distribution & reservation engine (Java 21, Spring Boot, PostgreSQL, Kafka, Resilience4j, React + TypeScript)"
+ANSUJKMEHER/bargein,2026-12-23,2026-12-23,0,1,0,Python,ABORTED,Real-time voice agent interruption lab exposing zombie tool commits & wasted tokens with Sentry Agent Tracing
+ANSUJKMEHER/risk-router,2026-09-10,2026-12-22,103,21,0,Python,LANDED,"Cost-Weighted AI Risk Routing & Grounded LLM Evaluation Harness — 5-rung baseline ladder, McNemar tests, selective prediction, 5:1 asymmetric escalation cost, and blind human judge calibration."
+ANSUJKMEHER/FinTrust,2026-12-22,2026-12-22,0,16,0,Python,IN_FLIGHT,"FinTrust RAG — Enterprise Financial Intelligence & Compliance Platform (PostgreSQL pgvector, Google Gemini 2.5 Flash, Hybrid RRF, LangGraph Multi-Agent, React MD3)"
+ANSUJKMEHER/evalforge,2026-11-16,2026-12-22,36,3,0,Python,LANDED,EvalForge - Intelligent LLM Evaluation & Benchmarking Platform
+ANSUJKMEHER/sentinelpay,2026-11-12,2026-12-22,40,17,0,Python,LANDED,"Enterprise-Grade Governed Agentic FinTech Platform with Deterministic Policy Gating, Multi-Agent LangGraph Orchestration, and Custom Financial MCP Gateway."
+ANSUJKMEHER/AstraForge,2026-10-02,2026-12-16,75,4,0,C++,LANDED,
+ANSUJKMEHER/NeuroSpectrum,2026-09-22,2026-11-30,69,100,1,Python,LANDED,
+ANSUJKMEHER/questathon-live-crm,2026-11-14,2026-11-14,0,6,0,TypeScript,LANDED,
+ANSUJKMEHER/backup,2026-10-31,2026-10-31,0,0,0,Unspecified,ABORTED,"1-second timestamp repo (created 04:47:43Z, pushed 04:47:44Z)"
+ANSUJKMEHER/Chrono-AI,2026-10-27,2026-10-27,0,12,0,TypeScript,LANDED,
+ANSUJKMEHER/Napper,2026-10-22,2026-10-25,3,24,0,Python,LANDED,The offline-first AI agent that works while you sleep. Powered by TabPFN-3.5 foundation model and local Sentry tracing ($0.00 cost). Built for Hacktoberfest 2026.
+ANSUJKMEHER/GigShield-Android,2026-10-24,2026-10-24,0,1,0,Kotlin,ABORTED,
+ANSUJKMEHER/TsuniForge,2026-06-17,2026-10-23,128,19,0,TypeScript,LANDED,
+ANSUJKMEHER/Flux,2026-07-31,2026-10-20,81,12,0,Go,LANDED,
+ANSUJKMEHER/startuplex,2026-10-15,2026-10-15,0,1,0,HTML,ABORTED,
+ANSUJKMEHER/LostNet,2026-10-02,2026-10-05,3,14,0,TypeScript,LANDED,
+ANSUJKMEHER/StreamSync,2026-07-04,2026-10-02,90,100,0,TypeScript,LANDED,
+ANSUJKMEHER/The-Lenny-Growth-Assistant,2026-09-14,2026-09-15,1,35,0,Python,IN_FLIGHT,
+ANSUJKMEHER/AgriVision-Ai,2026-09-14,2026-09-14,0,19,0,JavaScript,IN_FLIGHT,
+ANSUJKMEHER/SkillForge,2026-08-30,2026-08-30,0,3,0,TypeScript,LANDED,
+ANSUJKMEHER/DispatchIG,2026-08-18,2026-08-18,0,5,0,Python,IN_FLIGHT,
+ANSUJKMEHER/QueueCTL,2026-07-28,2026-07-29,1,14,0,JavaScript,LANDED,
+ANSUJKMEHER/CrowdSentinel,2026-07-25,2026-07-25,0,1,0,HTML,ABORTED,
+ANSUJKMEHER/DocExtract-LLM,2026-07-25,2026-07-25,0,2,0,Jupyter Notebook,ABORTED,
+ANSUJKMEHER/GigShield-AI,2026-03-20,2026-07-21,123,38,0,JavaScript,LANDED,
+ANSUJKMEHER/EarthSense-AI-V2,2026-07-17,2026-07-17,0,14,0,JavaScript,LANDED,
+ANSUJKMEHER/E-commerce,2026-06-19,2026-07-12,23,12,0,JavaScript,IN_FLIGHT,
+ANSUJKMEHER/Commit-Confession,2026-07-12,2026-07-12,0,9,0,JavaScript,LANDED,
+ANSUJKMEHER/EarthSense-AI,2025-11-20,2026-06-30,222,2,0,JavaScript,LANDED,
+ANSUJKMEHER/Real-Time-Chat-App,2026-03-02,2026-06-29,119,35,0,JavaScript,LANDED,
+ANSUJKMEHER/AutoPromptBuilder,2025-07-14,2026-06-24,345,1,0,Python,LANDED,
+ANSUJKMEHER/Dog-API-Task,2026-06-18,2026-06-18,0,2,0,JavaScript,ABORTED,
+ANSUJKMEHER/Backend-Pokemon,2026-06-18,2026-06-18,0,3,0,JavaScript,IN_FLIGHT,
+ANSUJKMEHER/HealthGuardAI,2026-02-01,2026-06-16,135,14,0,Python,LANDED,
+ANSUJKMEHER/API-TASK,2026-06-15,2026-06-15,0,1,0,HTML,ABORTED,
+ANSUJKMEHER/JSMINI-PROJECTS,2026-06-15,2026-06-15,0,2,0,HTML,ABORTED,
+ANSUJKMEHER/Amazon-Prime-Clone,2026-06-12,2026-06-13,1,2,0,CSS,LANDED,
+ANSUJKMEHER/Interview-Coach-App,2026-05-31,2026-05-31,0,5,0,JavaScript,IN_FLIGHT,
+ANSUJKMEHER/AP23110010346,2026-05-02,2026-05-02,0,2,0,JavaScript,ABORTED,
+ANSUJKMEHER/MiniCad,2026-04-29,2026-04-29,0,3,0,C++,LANDED,
+ANSUJKMEHER/Auto-PromptBuilder,2025-11-09,2026-03-03,114,1,0,Python,LANDED,
+ANSUJKMEHER/RagChat,2026-02-27,2026-02-27,0,5,0,Python,IN_FLIGHT,
+ANSUJKMEHER/Real-Time-Chatting-App,2025-05-03,2026-02-25,298,1,0,PHP,LANDED,"Built a full-stack web chat app with secure user authentication, real-time messaging, and group chat features."
+ANSUJKMEHER/Academic-Abstract-Classifier,2025-12-11,2026-02-14,65,1,0,Jupyter Notebook,LANDED,

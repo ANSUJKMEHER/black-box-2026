@@ -1,0 +1,51 @@
+-- =====================================================================
+-- BLACK BOX 2026 (v2) — 05 / MATCH_RECOGNIZE REGIMES & ZERO-COPY CLONE
+-- 100% Card-Free Snowflake Enterprise Showcase!
+-- =====================================================================
+USE DATABASE BLACKBOX_2026;
+USE SCHEMA TELEMETRY;
+
+-- 1. Build continuous 365-day daily event spine for pattern matching
+CREATE OR REPLACE VIEW DAILY_EVENTS AS
+WITH cal AS (
+  SELECT DATEADD(day, SEQ4(), '2026-01-01'::DATE) AS FLIGHT_DATE
+    FROM TABLE(GENERATOR(ROWCOUNT => 365))
+),
+agg AS (
+  SELECT EVENT_DATE_IST, COUNT(*) AS EVENTS
+    FROM DT_SILVER_EVENTS
+   GROUP BY 1
+)
+SELECT c.FLIGHT_DATE, COALESCE(a.EVENTS, 0) AS EVENTS
+  FROM cal c
+  LEFT JOIN agg a ON a.EVENT_DATE_IST = c.FLIGHT_DATE;
+
+-- 2. Detect real SPRINT / STALL flight regimes with MATCH_RECOGNIZE!
+SELECT *
+  FROM DAILY_EVENTS
+MATCH_RECOGNIZE (
+  ORDER BY FLIGHT_DATE
+  MEASURES
+    FIRST(FLIGHT_DATE) AS REGIME_START,
+    LAST(FLIGHT_DATE)  AS REGIME_END,
+    CLASSIFIER()       AS REGIME_TYPE,
+    COUNT(*)           AS DURATION_DAYS,
+    SUM(EVENTS)        AS TOTAL_EVENTS
+  ONE ROW PER MATCH
+  PATTERN (STALL+ | SPRINT+)
+  DEFINE
+    STALL  AS EVENTS = 0,
+    SPRINT AS EVENTS >= 5
+)
+ WHERE DURATION_DAYS >= 3
+ ORDER BY DURATION_DAYS DESC;
+
+-- 3. Zero-Copy Clone for safe destructive testing (0 extra storage bytes!)
+CREATE OR REPLACE DATABASE BLACKBOX_2026_SANDBOX
+  CLONE BLACKBOX_2026
+  COMMENT = 'Zero-copy sandbox clone proving safe Time Travel drills';
+
+-- Verify clone parity
+SELECT 'PROD' AS ENV, COUNT(*) AS REPOS FROM BLACKBOX_2026.TELEMETRY.REPO_LIFECYCLE
+UNION ALL
+SELECT 'CLONE', COUNT(*) FROM BLACKBOX_2026_SANDBOX.TELEMETRY.REPO_LIFECYCLE;
