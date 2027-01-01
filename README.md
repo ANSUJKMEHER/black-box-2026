@@ -19,6 +19,7 @@ An interactive, aviation archival year in review for the DEV New Year Challengeâ
 - Open the orange recorder and follow the year with **Auto-Play Year** or the month chart.
 - Read 11 real project stories and all 8 DEV posts.
 - In Data Proof, switch **GitHub (UTC)** and **India (IST)** to compare the actual hourly distribution, then replay the Delete â†’ Restore demo.
+- Play **Query Rush**, a 40-second Snowflake arcade sprint: match verified query targets, dodge simulated credit spills, and build a streak multiplier.
 - Inspect the SQL and the seven verified Snowflake query IDs below.
 - Generate a 2026 ticket from any public GitHub username.
 

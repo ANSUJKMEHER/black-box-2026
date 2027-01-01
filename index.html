@@ -218,7 +218,7 @@
         <span><strong>Drag the chart</strong> or hit Auto-Play to fly</span>
         <div class="decoder-actions">
           <button type="button" class="btn-tape" id="btn-play-tape" aria-pressed="false">&#9654; AUTO-PLAY YEAR</button>
-          <button type="button" class="btn-tape game-jump" data-jump="#recovery-game">PLAY BONUS GAME ↓</button>
+          <button type="button" class="btn-tape game-jump" data-jump="#query-rush">PLAY BONUS GAME ↓</button>
         </div>
       </div>
 
@@ -293,22 +293,25 @@
       </div>
     </section>
 
-    <section class="section section-dark recovery-game-section" id="recovery-game" aria-labelledby="game-heading">
+    <section class="section section-dark query-rush-section" id="query-rush" aria-labelledby="game-heading">
       <div class="section-head">
-        <div class="section-index index-dark">BONUS / FLIGHT SIMULATOR</div>
+        <div class="section-index index-dark">BONUS / SNOWFLAKE ARCADE</div>
         <div class="section-title-block">
-          <h2 id="game-heading" class="display-lg">RECOVER THE<br />FLIGHT DATA</h2>
-          <p class="section-sub sub-dark">A quick runway rescue. Catch the orange recorders, dodge storm cells, and see how much data you can bring home in 35 seconds.</p>
+          <h2 id="game-heading" class="display-lg">QUERY<br />RUSH</h2>
+          <p class="section-sub sub-dark">A 40-second warehouse sprint. Switch lanes to catch the requested Snowflake query, dodge credit spills, and build a streak multiplier. Query labels connect to the project’s verified proof; the game is an arcade simulation.</p>
         </div>
       </div>
-      <div class="recovery-game" id="recovery-game-panel">
-        <div class="game-status-row"><span class="game-kicker">RECOVERY RUN</span><span class="game-clock" id="game-clock">TIME 35</span><span class="game-score" id="game-score">SCORE 00</span><span class="game-lives" id="game-lives">HULL 3 / 3</span></div>
-        <canvas id="recovery-canvas" width="760" height="300" tabindex="0" role="img" aria-label="Game area. Move the rescue aircraft left and right to catch orange data recorders and avoid storm clouds."></canvas>
+      <div class="query-rush-game" id="query-rush-panel">
+        <div class="query-game-top">
+          <div><span class="game-kicker">ACTIVE REQUEST</span><strong id="game-target">ASOF JOIN</strong><span class="game-qid" id="game-qid">VERIFIED QUERY · 01c975f9…6135</span></div>
+          <div class="query-game-stats"><span class="game-clock" id="game-clock">TIME 40</span><span class="game-score" id="game-score">SCORE 0000</span><span class="game-combo" id="game-combo">STREAK ×1</span><span class="game-best" id="game-best">BEST 0000</span></div>
+        </div>
+        <canvas id="query-rush-canvas" width="760" height="320" tabindex="0" role="img" aria-label="Query Rush game. Switch among three lanes to collect the requested Snowflake query token and avoid credit spills."></canvas>
         <div class="game-controls">
-          <p id="game-status" class="game-status" aria-live="polite">Press Start Run, then use ← → or A / D. On touch, drag across the runway.</p>
+          <p id="game-status" class="game-status" aria-live="polite">Match the request at the top. Catch the same query token; avoid red credit spills. ← → / A D or tap a lane.</p>
           <div class="game-buttons">
             <button type="button" class="game-move" id="game-left" aria-label="Move aircraft left">←</button>
-            <button type="button" class="btn-primary btn-compact" id="game-start">START RUN</button>
+            <button type="button" class="btn-primary btn-compact" id="game-start">START QUERY RUSH</button>
             <button type="button" class="game-move" id="game-right" aria-label="Move aircraft right">→</button>
           </div>
         </div>

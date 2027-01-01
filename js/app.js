@@ -9,7 +9,7 @@ import { renderFleetBars, renderSnowflakeMeta, renderQueryPanel, setTimezoneMode
 import { renderComms } from './comms.js';
 import { fetchGitHubFlight, drawBoardingPass, downloadBoardingPass, ensureCanvasFonts } from './boarding-pass.js';
 import { isAudioEnabled, setAudioEnabled, playClick, playLatch } from './audio.js';
-import { initRecoveryGame } from './recovery-game.js';
+import { initQueryRush } from './query-rush.js';
 
 const STORAGE_KEY = 'bb26_prefs_v1';
 
@@ -544,7 +544,7 @@ function bindEvents() {
 
   window.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target instanceof Element && e.target.closest('#recovery-game-panel')) return;
+    if (e.target instanceof Element && e.target.closest('#query-rush-panel')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
@@ -615,7 +615,7 @@ async function init() {
     drawBoardingPass(state.pendingLiveArchive || state.archive);
 
     bindEvents();
-    initRecoveryGame();
+    initQueryRush();
     updateScrollTelemetry();
 
     // Shareable ?user=<github> deep-link support!
