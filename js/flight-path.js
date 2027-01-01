@@ -83,9 +83,18 @@ function interpolatePoint(pos) {
   const x = x0 + (x1 - x0) * t;
   const y = y0 + (y1 - y0) * t;
 
-  // Compute nose pitch smoothly across adjacent segment slope (clamped to realistic bank limits)
-  const rawAngle = Math.atan2(y1 - y0, x1 - x0) * (180 / Math.PI);
-  const angle = Math.max(-34, Math.min(34, rawAngle * 0.72));
+  // Compute nose pitch smoothly (central difference near vertices so the plane levels at peaks & valleys!)
+  let dx = x1 - x0;
+  let dy = y1 - y0;
+  if (t < 0.15 && i0 > 0) {
+    dx = x1 - pts[i0 - 1][0];
+    dy = y1 - pts[i0 - 1][1];
+  } else if (t > 0.85 && i1 < pts.length - 1) {
+    dx = pts[i1 + 1][0] - x0;
+    dy = pts[i1 + 1][1];
+  }
+  const rawAngle = Math.atan2(dy, dx) * (180 / Math.PI);
+  const angle = Math.max(-32, Math.min(32, rawAngle * 0.68));
   const turb = (months[i0].turbulence || 0) * (1 - t) + (months[i1].turbulence || 0) * t;
   const idx = Math.round(clamped);
 
